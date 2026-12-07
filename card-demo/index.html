@@ -307,59 +307,73 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 @media (min-width:700px){.themes .dot{width:24px;height:24px}.themes{margin-top:10px}}
 
 body[data-theme="rose"]{
-  --bg:#ffeef4;--ink:#5c0a26;--muted:#9b3f5e;--acc:#e6135a;--glow-c:rgba(230,19,90,.35);
-  --soft:rgba(230,19,90,.055);--tint:rgba(230,19,90,.10);--line:rgba(230,19,90,.22);--dots-line:rgba(230,19,90,.32);
-  --stamp:linear-gradient(160deg,#ff8fba 0%,#ff2d7a 60%,#e00e5c 100%);
-  --stamp-shadow:inset 0 2px 5px rgba(255,255,255,.70),0 10px 22px rgba(230,19,90,.30),0 0 22px rgba(255,45,122,.35);
-  --stamp-mark:#ffffff;--off-mark:rgba(230,19,90,.40);
-  --bar:linear-gradient(90deg,#ff9dc2,#ff2d7a);
-  --btn1:#ff6fa8;--btn2:#e6135a;--btn-ink:#ffffff;--btn-shadow:rgba(230,19,90,.28);--btn-glow:rgba(255,45,122,.35);
-  --won:linear-gradient(140deg,rgba(255,157,194,.30),rgba(230,19,90,.14));--on-acc:#ffffff;--err:#b3123f;
-  --card-glow:0 12px 30px rgba(230,19,90,.16);--qr-ink:#5c0a26;--qr-sub:#a4597a;
-  --mark1:#ff8fba;--mark2:#e6135a;
-  --sheet-bg:#ffffff;--sheet-ink:#5c0a26;--sheet-sub:#9b3f5e;--sheet-line:rgba(230,19,90,.22);--sheet-soft:#fff2f7;--step-bg:#ffe3ee}
+  --bg:#ffdcea;--ink:#ffffff;--muted:rgba(255,255,255,.90);--acc:#ffd9e6;--glow-c:rgba(255,45,122,.45);
+  --soft:rgba(255,255,255,.13);--tint:rgba(255,255,255,.18);--line:rgba(255,255,255,.26);--dots-line:rgba(255,255,255,.34);
+  --stamp:linear-gradient(160deg,#ff9ec4 0%,#ff3d84 60%,#e0105c 100%);
+  --stamp-shadow:inset 0 2px 5px rgba(255,255,255,.75),0 10px 22px rgba(180,0,60,.35),0 0 22px rgba(255,61,132,.45);
+  --stamp-mark:#ffffff;--off-mark:rgba(255,255,255,.50);
+  --bar:linear-gradient(90deg,#ffd0e2,#fff2f7);
+  --btn1:#e51d6d;--btn2:#b00f56;--btn-ink:#ffffff;--btn-shadow:rgba(120,0,40,.40);--btn-glow:rgba(255,61,132,.45);
+  --won:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,61,132,.18));--on-acc:#ffffff;--err:#ffd0d8;
+  --card-glow:0 12px 30px rgba(80,0,26,.30);--qr-ink:#5c0a26;--qr-sub:#a4597a;
+  --mark1:#ffffff;--mark2:#ffd0e2;
+  --sheet-bg:#b00f56;--sheet-ink:#ffffff;--sheet-sub:rgba(255,255,255,.90);--sheet-line:rgba(255,255,255,.26);--sheet-soft:rgba(255,255,255,.13);--step-bg:rgba(255,255,255,.18)}
 body[data-theme="rose"] .panel-own{
-  background:radial-gradient(120% 74% at 50% -14%, rgba(255,138,180,.75) 0%, rgba(255,138,180,0) 62%),
-             radial-gradient(90% 50% at 50% 112%, rgba(255,45,122,.18) 0%, rgba(255,45,122,0) 66%),
-             linear-gradient(172deg,#fff8fb 0%,#ffe9f1 56%,#ffd9e7 100%)}
-/* rose: light glossy pink, rounder and roomier */
-body[data-theme="rose"] .panel-inner{text-shadow:0 1px 0 rgba(255,255,255,.90),0 1px 2px rgba(92,10,38,.14)}
-body[data-theme="rose"] .section-label h2,body[data-theme="rose"] .svc-head h2,
-body[data-theme="rose"] .reward .v,body[data-theme="rose"] .member-name{text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 3px rgba(92,10,38,.18)}
+  background:radial-gradient(110% 70% at 50% -10%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 60%),
+             linear-gradient(172deg,#fff2f8 0%,#ffdcea 58%,#ffc9dd 100%)}
+/* rose: light glossy pink around a deep glossy pink card */
+body[data-theme="rose"] .panel-inner{
+  background:linear-gradient(168deg,#e21b74 0%,#b00f56 58%,#c91564 100%);
+  border-radius:30px;padding:14px 12px;
+  box-shadow:0 26px 60px rgba(150,10,70,.34),inset 0 2px 4px rgba(255,255,255,.30),inset 0 -18px 40px rgba(0,0,0,.18);
+  text-shadow:0 2px 2px rgba(60,0,22,.65),0 5px 14px rgba(60,0,22,.40)}
 body[data-theme="rose"] .reward,body[data-theme="rose"] .qrbox,body[data-theme="rose"] .stat,
 body[data-theme="rose"] .svc{border-radius:26px}
-body[data-theme="rose"] .install{border-radius:999px;box-shadow:0 12px 26px var(--btn-shadow),0 0 22px var(--btn-glow),inset 0 2px 4px rgba(255,255,255,.55)}
+body[data-theme="rose"] .install{border-radius:999px;box-shadow:0 12px 26px var(--btn-shadow),0 0 22px var(--btn-glow),inset 0 2px 5px rgba(255,255,255,.45)}
 body[data-theme="rose"] .card-code,body[data-theme="rose"] .tag,body[data-theme="rose"] .pill{border-radius:999px}
 body[data-theme="rose"] .stamps{grid-template-columns:repeat(3,1fr);gap:11px 12px}
 body[data-theme="rose"] .stamp{max-width:94px}
 body[data-theme="rose"] .bar{height:10px}
-body[data-theme="rose"] .reward{background:rgba(255,255,255,.72);border-color:rgba(230,19,90,.30)}
-body[data-theme="rose"] .svc{background:rgba(255,255,255,.62)}
+body[data-theme="rose"] .reward{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26)}
+body[data-theme="rose"] .svc{background:rgba(255,255,255,.12)}
 body[data-theme="rose"] .svc-edit-btn{border-radius:999px}
+body[data-theme="rose"] .actions a,body[data-theme="mint"] .actions a{font-size:13px;padding:12px 5px;gap:6px;white-space:nowrap}
+body[data-theme="rose"] .qrbox,body[data-theme="rose"] .qr-wrap{background:#fff}
+body[data-theme="rose"] .qr-cap,body[data-theme="rose"] .qrbox .qr-cap,body[data-theme="rose"] .qr-en,body[data-theme="rose"] .qrbox .qr-en{text-shadow:none}
 
 body[data-theme="mint"]{
-  --bg:#0e3a2c;--ink:#ffffff;--muted:rgba(255,255,255,.88);--acc:#5cf0bd;--glow-c:rgba(92,240,189,.55);
-  --soft:rgba(255,255,255,.06);--tint:rgba(255,255,255,.10);--line:rgba(255,255,255,.16);--dots-line:rgba(255,255,255,.24);
-  --stamp:linear-gradient(150deg,#8ff5d2,#12b183 78%);--stamp-shadow:0 8px 20px rgba(18,177,131,.30),0 0 22px rgba(92,240,189,.42);
-  --stamp-mark:#05301f;--off-mark:rgba(92,240,189,.45);--bar:linear-gradient(90deg,#8ff5d2,#12b183);--mark1:#b6ffe4;--mark2:#2ed9a4;
-  --btn1:#4fe6b4;--btn2:#0f8a63;--btn-ink:#05301f;--btn-shadow:rgba(15,138,99,.30);--btn-glow:rgba(92,240,189,.40);
-  --won:linear-gradient(140deg,rgba(143,245,210,.22),rgba(18,177,131,.16));--on-acc:#05301f;--err:#ff9d9d;
-  --card-glow:0 12px 30px rgba(45,212,160,.18);--qr-ink:#0e3a2c;--qr-sub:#5d8578;
-  --sheet-bg:#12442f;--sheet-ink:#ffffff;--sheet-sub:rgba(255,255,255,.88);--sheet-line:rgba(255,255,255,.16);--sheet-soft:rgba(255,255,255,.06);--step-bg:rgba(255,255,255,.10)}
+  --bg:#c9f6e4;--ink:#ffffff;--muted:rgba(255,255,255,.90);--acc:#c9ffe9;--glow-c:rgba(63,224,171,.50);
+  --soft:rgba(255,255,255,.12);--tint:rgba(255,255,255,.17);--line:rgba(255,255,255,.24);--dots-line:rgba(255,255,255,.32);
+  --stamp:linear-gradient(160deg,#a6f7d6,#2fd39c 62%,#0f9e74 100%);
+  --stamp-shadow:inset 0 2px 5px rgba(255,255,255,.65),0 8px 20px rgba(9,80,58,.30),0 0 22px rgba(63,224,171,.45);
+  --stamp-mark:#033a28;--off-mark:rgba(255,255,255,.50);--bar:linear-gradient(90deg,#c9ffe9,#7cf0c8);
+  --btn1:#2ecf9b;--btn2:#12a67c;--btn-ink:#ffffff;--btn-shadow:rgba(6,60,44,.38);--btn-glow:rgba(63,224,171,.45);
+  --won:linear-gradient(140deg,rgba(255,255,255,.20),rgba(63,224,171,.18));--on-acc:#033a28;--err:#ffd0d0;
+  --card-glow:0 12px 30px rgba(4,50,36,.28);--qr-ink:#0a3a2c;--qr-sub:#5d8578;
+  --mark1:#ffffff;--mark2:#b6ffe4;
+  --sheet-bg:#0f5c44;--sheet-ink:#ffffff;--sheet-sub:rgba(255,255,255,.90);--sheet-line:rgba(255,255,255,.24);--sheet-soft:rgba(255,255,255,.12);--step-bg:rgba(255,255,255,.17)}
 body[data-theme="mint"] .panel-own{
-  background:radial-gradient(112% 70% at 50% -12%, rgba(52,226,170,.40) 0%, rgba(52,226,170,0) 62%),
-             linear-gradient(172deg,#1a6b4e 0%,#0e3a2c 58%,#14513c 100%)}
-/* mint: airy blocks, square-ish stamps */
+  background:radial-gradient(110% 70% at 50% -10%, rgba(255,255,255,.80) 0%, rgba(255,255,255,0) 60%),
+             linear-gradient(172deg,#e6fff5 0%,#c9f6e4 58%,#a9eed6 100%)}
+/* mint: pale mint around a deep green card */
+body[data-theme="mint"] .panel-inner{
+  background:linear-gradient(168deg,#137a58 0%,#0a4b37 58%,#0f6247 100%);
+  border-radius:28px;padding:14px 12px;
+  box-shadow:0 26px 60px rgba(4,50,36,.34),inset 0 2px 4px rgba(255,255,255,.22),inset 0 -18px 40px rgba(0,0,0,.16);
+  text-shadow:0 2px 2px rgba(0,34,24,.65),0 5px 14px rgba(0,34,24,.40)}
 body[data-theme="mint"] .reward,body[data-theme="mint"] .qrbox,body[data-theme="mint"] .stat,
-body[data-theme="mint"] .svc{border-radius:16px;background:rgba(255,255,255,.055)}
-body[data-theme="mint"] .install{border-radius:14px}
+body[data-theme="mint"] .svc{border-radius:16px;background:rgba(255,255,255,.10)}
+body[data-theme="mint"] .install{border-radius:14px;box-shadow:0 12px 26px var(--btn-shadow),0 0 22px var(--btn-glow),inset 0 2px 5px rgba(255,255,255,.40)}
 body[data-theme="mint"] .card-code,body[data-theme="mint"] .tag,body[data-theme="mint"] .pill{border-radius:10px}
 body[data-theme="mint"] .stamp{border-radius:14px}
-body[data-theme="mint"] .stamp.off{border:1px solid var(--line);background:rgba(255,255,255,.05)}
+body[data-theme="mint"] .stamp.off{border:1px solid var(--line);background:rgba(255,255,255,.08)}
 body[data-theme="mint"] .bar{height:6px}
 body[data-theme="mint"] .reward{border-inline-start:3px solid var(--acc)}
 body[data-theme="mint"] .svc-edit-btn{border-radius:10px}
 body[data-theme="mint"] .svc-item .dots{border-bottom-style:solid;border-bottom-width:1px}
+body[data-theme="rose"] .actions a,body[data-theme="mint"] .actions a{font-size:13px;padding:12px 5px;gap:6px;white-space:nowrap}
+body[data-theme="mint"] .qrbox,body[data-theme="mint"] .qr-wrap{background:#fff}
+body[data-theme="mint"] .qr-cap,body[data-theme="mint"] .qrbox .qr-cap,body[data-theme="mint"] .qr-en,body[data-theme="mint"] .qrbox .qr-en{text-shadow:none}
 body[data-theme="mint"] .themes .dot{border-color:var(--line)}
 </style>
 </head>
@@ -2918,7 +2932,7 @@ var qrcode = function() {
   function setTheme(t,skipSave){
     if(THEMES.indexOf(t)<0)t='gold';
     document.body.setAttribute('data-theme',t);
-    var _tc={gold:'#0d1b3d',rose:'#ffeef4',mint:'#0e3a2c'},_m=document.querySelector('meta[name="theme-color"]');
+    var _tc={gold:'#0d1b3d',rose:'#ffdcea',mint:'#c9f6e4'},_m=document.querySelector('meta[name="theme-color"]');
     if(_m)_m.setAttribute('content',_tc[t]||_tc.gold);
     var ds=document.querySelectorAll('#themes .dot');
     for(var i=0;i<ds.length;i++){var _on=ds[i].getAttribute('data-theme')===t;ds[i].className='dot '+ds[i].className.split(' ').filter(function(c){return c.indexOf('d-')===0}).join(' ')+(_on?' on':'');ds[i].setAttribute('aria-pressed',_on?'true':'false')}
