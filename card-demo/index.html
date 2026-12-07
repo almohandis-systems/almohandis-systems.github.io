@@ -2674,6 +2674,15 @@ var qrcode = function() {
 <script>
 (function(){
   var KEY='almohandis_card_demo_v1', MAX=6;
+  /* ---------- counters: four counts only, nothing else leaves the device ---------- */
+  var COUNT_NS='almohandis-card-demo';
+  function track(ev){
+    try{
+      if(!window.fetch)return;
+      var u='https://abacus.jasoncameron.dev/hit/'+COUNT_NS+'/'+ev;
+      fetch(u,{mode:'cors',credentials:'omit',keepalive:true,cache:'no-store'}).catch(function(){});
+    }catch(e){}
+  }
   var $=function(i){return document.getElementById(i)};
   var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>', STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.9l6.1-.8z"/></svg>';
   function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
@@ -2730,16 +2739,16 @@ var qrcode = function() {
     if(!nm){$('err').textContent='اكتب اسمك أولًا';$('nm').focus();return}
     $('err').textContent='';
     card={name:nm,phone:$('ph').value.trim(),code:'AS-'+String(Math.floor(1000+Math.random()*9000)),stamps:0,visits:0,last:null,redeemed:0};
-    save(card);render();
+    save(card);render();track('card');
   });
   $('nm').addEventListener('input',function(){$('err').textContent=''});
   $('form').addEventListener('submit',function(e){e.preventDefault();$('btnCreate').click()});
   $('btnStamp').addEventListener('click',function(){
     if(!card||card.stamps>=MAX)return;
-    card.stamps++;card.visits++;card.last=Date.now();save(card);render(card.stamps-1);
+    card.stamps++;card.visits++;card.last=Date.now();save(card);render(card.stamps-1);track('stamp');
   });
   function resetStamps(){card.stamps=0;save(card);render()}
-  $('btnRedeem').addEventListener('click',function(){card.redeemed=(card.redeemed||0)+1;resetStamps()});
+  $('btnRedeem').addEventListener('click',function(){card.redeemed=(card.redeemed||0)+1;resetStamps();track('redeem')});
   $('btnReset').addEventListener('click',function(){if(confirm('إعادة الأختام إلى الصفر؟'))resetStamps()});
   $('btnDelete').addEventListener('click',function(){if(confirm('حذف البطاقة من هذا الجهاز؟')){card=null;try{localStorage.removeItem(KEY)}catch(e){}$('nm').value='';$('ph').value='';render()}});
 
@@ -2826,6 +2835,7 @@ var qrcode = function() {
   $('svcReset').addEventListener('click',function(){if(confirm('استعادة قائمة الخدمات التجريبية؟')){services=svcClone(SVC_DEFAULT);saveSvc();renderSvc()}});
   renderSvc();
 
+  track('open');
   render();
 })();
 </script>
