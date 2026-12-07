@@ -299,10 +299,10 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 .themes .lbl{font-size:9px;letter-spacing:1.6px;color:var(--muted);font-weight:800;direction:ltr}
 .themes .dot{width:21px;height:21px;border-radius:50%;border:1px solid rgba(255,255,255,.30);padding:0;cursor:pointer;transition:box-shadow .18s ease,transform .18s ease}
 .themes .dot:active{transform:scale(1.08)}
-.themes .dot.on{box-shadow:0 0 0 2px rgba(255,255,255,.80),0 0 0 4px rgba(255,255,255,.18)}
+.themes .dot.on{box-shadow:0 0 0 2px var(--ink),0 0 0 4px rgba(127,127,127,.22)}
 .themes .d-gold{background:linear-gradient(140deg,#f4dc9f,#c9a24a)}
 .themes .d-rose{background:linear-gradient(140deg,#ffa3cd,#ff1f74)}
-.themes .d-noir{background:linear-gradient(140deg,#eec49b,#8a5a33)}
+.themes .d-mint{background:linear-gradient(140deg,#57dfae,#0b7d5b)}
 @media (min-width:700px){.themes .dot{width:24px;height:24px}.themes{margin-top:10px}}
 
 body[data-theme="rose"]{
@@ -330,30 +330,32 @@ body[data-theme="rose"] .reward{background:rgba(255,255,255,.075);border-color:r
 body[data-theme="rose"] .svc-edit-btn{border-radius:999px}
 body[data-theme="rose"] .brand-name{text-shadow:0 0 22px rgba(255,61,139,.75)}
 
-body[data-theme="noir"]{
-  --bg:#0a0908;--ink:#f8f3ec;--muted:#b6a596;--acc:#d9a06a;--glow-c:rgba(217,160,106,.55);
-  --soft:rgba(255,255,255,.045);--tint:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--dots-line:rgba(217,160,106,.30);
-  --stamp:linear-gradient(150deg,#eec49b,#b8794a 78%);--stamp-shadow:0 6px 14px rgba(184,121,74,.26),0 0 18px rgba(217,160,106,.34);
-  --stamp-mark:#14100c;--off-mark:rgba(217,160,106,.42);--bar:linear-gradient(90deg,#eec49b,#b8794a);
-  --btn1:#e8bd94;--btn2:#b8794a;--btn-ink:#14100c;--btn-shadow:rgba(184,121,74,.24);--btn-glow:rgba(217,160,106,.30);
-  --won:linear-gradient(140deg,rgba(238,196,155,.18),rgba(184,121,74,.12));--on-acc:#14100c;--err:#ffb4a8;
-  --card-glow:0 10px 26px rgba(217,160,106,.14);--qr-ink:#14100c;--qr-sub:#7d6a58;
-  --sheet-bg:#14100c;--sheet-ink:#f8f3ec;--sheet-sub:#b6a596;--sheet-line:rgba(255,255,255,.13);--sheet-soft:rgba(255,255,255,.045);--step-bg:rgba(255,255,255,.075)}
-body[data-theme="noir"] .panel-own{
-  background:radial-gradient(90% 62% at 15% -10%, rgba(217,160,106,.17) 0%, rgba(217,160,106,0) 60%),
-             linear-gradient(180deg,#16120f 0%,#0b0a09 60%,#12100d 100%)}
-/* noir: sharp edges, copper light */
-body[data-theme="noir"] .reward,body[data-theme="noir"] .qrbox,body[data-theme="noir"] .stat,
-body[data-theme="noir"] .svc,body[data-theme="noir"] .install,body[data-theme="noir"] .card-code,
-body[data-theme="noir"] .tag,body[data-theme="noir"] .pill{border-radius:8px}
-body[data-theme="noir"] .reward{border-inline-start:3px solid var(--acc);background:rgba(255,255,255,.035)}
-body[data-theme="noir"] .stamp{border-radius:9px}
-body[data-theme="noir"] .stamp.off{border:1px solid var(--dots-line);background:transparent}
-body[data-theme="noir"] .bar{height:6px;border-radius:2px}
-body[data-theme="noir"] .bar i{border-radius:2px}
-body[data-theme="noir"] .install{letter-spacing:.3px}
-body[data-theme="noir"] .tag,body[data-theme="noir"] .pill{letter-spacing:.6px}
-body[data-theme="noir"] .svc-item .amt{letter-spacing:.6px}
+body[data-theme="mint"]{
+  --bg:#eaf8f2;--ink:#0c2a21;--muted:#4e7a6b;--acc:#0e8f68;--glow-c:rgba(16,169,120,.45);
+  --soft:rgba(14,143,104,.06);--tint:rgba(14,143,104,.11);--line:rgba(14,143,104,.22);--dots-line:rgba(14,143,104,.35);
+  --stamp:linear-gradient(150deg,#57dfae,#0e8f68 78%);--stamp-shadow:0 8px 20px rgba(14,143,104,.26),0 0 20px rgba(16,185,129,.30);
+  --stamp-mark:#03301f;--off-mark:rgba(14,143,104,.40);--bar:linear-gradient(90deg,#57dfae,#0e8f68);
+  --btn1:#0fa476;--btn2:#0a6b4f;--btn-ink:#032a1e;--btn-shadow:rgba(11,125,91,.24);--btn-glow:rgba(16,185,129,.30);
+  --won:linear-gradient(140deg,rgba(87,223,174,.22),rgba(14,143,104,.14));--on-acc:#032a1e;--err:#c0392b;
+  --card-glow:0 10px 26px rgba(11,125,91,.14);--qr-ink:#0c2a21;--qr-sub:#5d8578;
+  --sheet-bg:#ffffff;--sheet-ink:#0c2a21;--sheet-sub:#4e7a6b;--sheet-line:rgba(14,143,104,.22);--sheet-soft:#f2fbf7;--step-bg:#e6f6ef}
+body[data-theme="mint"] .panel-own{
+  background:radial-gradient(120% 66% at 50% -12%, rgba(87,223,174,.50) 0%, rgba(87,223,174,0) 62%),
+             linear-gradient(172deg,#f5fdf9 0%,#e6f7ef 58%,#d9f0e7 100%)}
+/* mint: light and airy, outline blocks, square-ish stamps */
+body[data-theme="mint"] .reward,body[data-theme="mint"] .qrbox,body[data-theme="mint"] .stat,
+body[data-theme="mint"] .svc{border-radius:16px;background:rgba(255,255,255,.66)}
+body[data-theme="mint"] .install{border-radius:14px}
+body[data-theme="mint"] .card-code,body[data-theme="mint"] .tag,body[data-theme="mint"] .pill{border-radius:10px}
+body[data-theme="mint"] .stamp{border-radius:14px}
+body[data-theme="mint"] .stamp.off{border:1px solid var(--line);background:rgba(255,255,255,.55)}
+body[data-theme="mint"] .bar{height:6px}
+body[data-theme="mint"] .reward{border-inline-start:3px solid var(--acc)}
+body[data-theme="mint"] .svc-edit-btn{border-radius:10px}
+body[data-theme="mint"] .qr-cap,body[data-theme="mint"] .qrbox .qr-cap{color:var(--qr-ink)}
+body[data-theme="mint"] .svc-item .dots{border-bottom-style:solid;border-bottom-width:1px}
+body[data-theme="mint"] .themes .dot{border-color:var(--line)}
+body[data-theme="mint"] .sig{opacity:.7}
 </style>
 </head>
 <body>
@@ -366,7 +368,7 @@ body[data-theme="noir"] .svc-item .amt{letter-spacing:.6px}
             <span class="lbl">THEME</span>
             <button class="dot d-gold" type="button" data-theme="gold" aria-label="ذهبي وأزرق"></button>
             <button class="dot d-rose" type="button" data-theme="rose" aria-label="وردي"></button>
-            <button class="dot d-noir" type="button" data-theme="noir" aria-label="أسود ونحاسي"></button>
+            <button class="dot d-mint" type="button" data-theme="mint" aria-label="نعناعي · Mint"></button>
           </div>
   </div>
 
@@ -2907,11 +2909,11 @@ var qrcode = function() {
 
 
   /* ---------- theme switcher (saved on this device) ---------- */
-  var THEME_KEY='almohandis_theme_v1', THEMES=['gold','rose','noir'];
+  var THEME_KEY='almohandis_theme_v1', THEMES=['gold','rose','mint'];
   function setTheme(t,skipSave){
     if(THEMES.indexOf(t)<0)t='gold';
     document.body.setAttribute('data-theme',t);
-    var _tc={gold:'#0d1b3d',rose:'#1d0713',noir:'#0a0908'},_m=document.querySelector('meta[name="theme-color"]');
+    var _tc={gold:'#0d1b3d',rose:'#1d0713',mint:'#eaf8f2'},_m=document.querySelector('meta[name="theme-color"]');
     if(_m)_m.setAttribute('content',_tc[t]||_tc.gold);
     var ds=document.querySelectorAll('#themes .dot');
     for(var i=0;i<ds.length;i++){ds[i].className='dot '+ds[i].className.split(' ').filter(function(c){return c.indexOf('d-')===0}).join(' ')+(ds[i].getAttribute('data-theme')===t?' on':'')}
