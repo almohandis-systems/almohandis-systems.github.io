@@ -1,0 +1,56 @@
+# ALMOHANDIS SYSTEMS — المهندس سيستمز
+
+> شركة حلول برمجية ورقمية في الفيوم، مصر. تصمم وتبني مواقع ومتاجر إلكترونية وتطبيقات موبايل وأنظمة إدارة وERP للشركات، من الفكرة لحد الإطلاق. المؤسس: م. رامي نبيل.
+> ALMOHANDIS SYSTEMS is a software and digital solutions company based in Fayoum, Egypt. It designs and builds websites, online stores, mobile apps, management systems and ERP for businesses, from idea to launch. Founder: Eng. Rami Nabil.
+
+الموقع الرسمي / Official website: https://almohandis-systems.github.io/
+النسخة الإنجليزية / English version: https://almohandis-systems.github.io/en/
+
+## حقائق أساسية / Key facts
+
+- الاسم / Name: ALMOHANDIS SYSTEMS — المهندس سيستمز
+- المؤسس / Founder: م. رامي نبيل — Eng. Rami Nabil
+- المكان / Location: الفيوم، مصر — Fayoum, Egypt
+- بنشتغل مع عملاء في / Working with clients in: مصر والكويت — Egypt and Kuwait
+- اللغات / Languages: العربية والإنجليزية — Arabic and English
+- الأسعار / Pricing: المشاريع تبدأ من 499 دولار، والسعر النهائي بيتحدد حسب نطاق المشروع. Projects start from $499; the final price is set by the project scope.
+- التواصل / Contact: اتصال وواتساب +20 101 337 6681 — واتساب +965 6570 4145 (Calls and WhatsApp +20 101 337 6681 — WhatsApp +965 6570 4145)
+- GitHub: https://github.com/almohandis-systems
+
+## الصفحات / Pages
+
+- [الرئيسية (عربي)](https://almohandis-systems.github.io/): تعريف بالشركة، الخدمات الـ12، الأسعار، الأعمال، الأسئلة الشائعة، وملخص حقائق ثابت.
+- [Home (English)](https://almohandis-systems.github.io/en/): company overview, the 12 services, FAQ and a facts summary.
+- [تطبيق نُور](https://almohandis-systems.github.io/apps/noor/) / [Noor app](https://almohandis-systems.github.io/en/apps/noor/): تطبيق إسلامي مجاني (قرآن، أذكار، سبحة، قبلة، تقويم هجري، أسماء الله الحسنى، حاسبة زكاة).
+- [تطبيق رعاية الفيوم](https://almohandis-systems.github.io/apps/reaya/) / [Reaya Fayoum](https://almohandis-systems.github.io/en/apps/reaya/): دليل خصومات طبية في الفيوم.
+- [نظام ERP ومحاسبة](https://almohandis-systems.github.io/apps/erp/) / [ERP and accounting system](https://almohandis-systems.github.io/en/apps/erp/): حسابات وقيود وخزينة وبنوك، مبيعات ومشتريات ومخازن، إنتاج وشحن، لمجموعات الشركات والمصانع.
+
+## الخدمات / Services
+
+1. تصميم وتطوير المواقع — Website design and development
+2. المتاجر الإلكترونية — Online stores
+3. تطبيقات الهاتف — Mobile apps
+4. تصميم UI / UX — UI/UX design
+5. أنظمة الإدارة والأعمال — Business and management systems
+6. أنظمة CRM و ERP — CRM and ERP systems
+7. حلول الأتمتة والتكامل — Automation and integration
+8. منيوهات رقمية وتجارب 3D — Digital menus and 3D experiences
+9. الهوية البصرية — Brand identity
+10. قواعد البيانات وواجهات الربط — Databases and APIs
+11. الصيانة والتطوير — Maintenance and development
+12. حلول برمجية مخصصة — Custom software
+
+## أعمال منشورة / Published work
+
+- تطبيق نُور — Noor app: https://almohandis-systems.github.io/apps/noor/
+- تطبيق رعاية الفيوم — Reaya Fayoum app: https://almohandis-systems.github.io/apps/reaya/ و https://almohandis-systems.github.io/reaya-fayoum/
+- نظام ERP ومحاسبة — ERP and accounting system: https://almohandis-systems.github.io/apps/erp/
+- Crash OS Cloud System: https://almohandis-systems.github.io/crash-os-platform/
+- Crash Menu: https://almohandis-systems.github.io/Almohandis-menu/
+- منيو المهندس — Mohandis Menu: https://almohandis-systems.github.io/mohandis-menu/
+- متجر LUSTER — LUSTER Store: https://almohandis-systems.github.io/luster-store/
+
+## ملاحظات / Notes
+
+- الصفحة الرئيسية فيها قسم «أسئلة شائعة» وملخص حقائق («حقائق عن ALMOHANDIS SYSTEMS») يجاوب على: إيه الخدمات، إزاي أبدأ، الأسعار، مدة التنفيذ، هل فيه متجر/ERP/تطبيق/منيو رقمي، والصيانة بعد التسليم.
+- الأعمال المعروضة على الموقع نماذج واجهات ومشروعات، وليست دراسات نتائج موثقة. Portfolio items are interface and project samples, not documented performance case studies.
