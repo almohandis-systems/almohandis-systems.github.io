@@ -245,7 +245,7 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 .svc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .svc-head h2{font-size:16px;font-weight:900;color:var(--ink)}
 .svc-head span{font-size:10px;letter-spacing:1.6px;color:var(--muted);direction:ltr;white-space:nowrap}
-.svc-note{font-size:11px;color:var(--muted);margin-top:5px}
+.svc-note{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:11px;color:var(--muted);margin-top:5px}
 .svc-group{margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
 .svc-group.first{border-top:0;padding-top:9px}
 .svc-gt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -261,6 +261,30 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
   .svc-item{font-size:14.5px;padding:7px 0}
   .svc-gt h3{font-size:14.5px}
   .svc-head h2{font-size:17px}
+}
+
+/* editable price list */
+.svc-head h2{white-space:nowrap}
+.svc-note .svc-en{letter-spacing:1.4px;font-size:10px;direction:ltr;unicode-bidi:isolate}
+.svc-edit-btn{font-family:inherit;font-size:11.5px;font-weight:800;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.svc.edit .svc-edit-btn{background:var(--acc);color:#0b1733}
+.svc-item .nm{max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.svc-ops{display:flex;gap:5px;margin-inline-start:7px}
+.svc-ops .op{width:27px;height:27px;flex:0 0 27px;border-radius:9px;border:1px solid var(--line);background:var(--tint);color:var(--acc);display:grid;place-items:center;padding:0;cursor:pointer}
+.svc-ops .op svg{width:14px;height:14px}
+.svc-ops .op.del{color:#ffb4a8}
+.svc.edit .dots{display:none}
+.svc.edit .svc-item .nm{max-width:none;white-space:normal;flex:1;overflow:visible;text-overflow:clip}
+.svc-add{width:100%;margin-top:7px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--acc);background:transparent;border:1px dashed var(--line);border-radius:12px;padding:9px;cursor:pointer}
+.svc-reset{margin-top:9px;text-align:center}
+.field select{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;appearance:none;-webkit-appearance:none}
+.field select:focus{border-color:var(--acc)}
+.sheet .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.sheet .btns .close{margin-top:0}
+.sheet .btns .primary{background:linear-gradient(140deg,#f0d69a,#c9a24a 85%);border:0;color:#0b1733}
+@media (min-width:700px){
+  .svc-item .nm{max-width:72%}
+  .svc-ops .op{width:30px;height:30px;flex:0 0 30px}
 }
 .row2{display:flex;justify-content:center;gap:14px}
 .bar i{transition:width .3s ease}
@@ -323,14 +347,14 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 </div>
 
 <div class="p-services svc" id="services">
-  <div class="svc-head"><h2>خدماتنا وأسعارنا</h2><span>OUR SERVICES &amp; PRICES</span></div>
-  <div class="svc-note">الأسعار بالدينار الكويتي · All prices in KWD</div>
-  <div class="svc-group first"><div class="svc-gt"><h3>الشعر</h3><em>HAIR</em></div><div class="svc-item"><span class="nm">قص وتصفيف</span><span class="dots"></span><span class="amt">12<i>د.ك</i></span></div><div class="svc-item"><span class="nm">سشوار وتصفيف</span><span class="dots"></span><span class="amt">7<i>د.ك</i></span></div><div class="svc-item"><span class="nm">صبغة كاملة</span><span class="dots"></span><span class="amt">35<i>د.ك</i></span></div><div class="svc-item"><span class="nm">هايلايت / بلياج</span><span class="dots"></span><span class="amt">45<i>د.ك</i></span></div><div class="svc-item"><span class="nm">بروتين علاجي</span><span class="dots"></span><span class="amt">60<i>د.ك</i></span></div><div class="svc-item"><span class="nm">تسريحة مناسبات</span><span class="dots"></span><span class="amt">20<i>د.ك</i></span></div></div>
-  <div class="svc-group"><div class="svc-gt"><h3>الأظافر</h3><em>NAILS</em></div><div class="svc-item"><span class="nm">مانيكير كلاسيك</span><span class="dots"></span><span class="amt">6<i>د.ك</i></span></div><div class="svc-item"><span class="nm">بديكير كلاسيك</span><span class="dots"></span><span class="amt">8<i>د.ك</i></span></div><div class="svc-item"><span class="nm">جل مانيكير وبديكير</span><span class="dots"></span><span class="amt">15<i>د.ك</i></span></div><div class="svc-item"><span class="nm">تركيب أظافر</span><span class="dots"></span><span class="amt">20<i>د.ك</i></span></div><div class="svc-item"><span class="nm">فن الأظافر</span><span class="dots"></span><span class="amt">5<i>د.ك</i></span></div></div>
-  <div class="svc-group"><div class="svc-gt"><h3>البشرة</h3><em>SKIN</em></div><div class="svc-item"><span class="nm">تنظيف بشرة عميق</span><span class="dots"></span><span class="amt">18<i>د.ك</i></span></div><div class="svc-item"><span class="nm">هيدرافيشيال</span><span class="dots"></span><span class="amt">25<i>د.ك</i></span></div><div class="svc-item"><span class="nm">ماسك كولاجين</span><span class="dots"></span><span class="amt">12<i>د.ك</i></span></div><div class="svc-item"><span class="nm">علاج حب الشباب</span><span class="dots"></span><span class="amt">22<i>د.ك</i></span></div></div>
-  <div class="svc-group"><div class="svc-gt"><h3>المكياج</h3><em>MAKEUP</em></div><div class="svc-item"><span class="nm">مكياج ناعم</span><span class="dots"></span><span class="amt">20<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مكياج سواريه</span><span class="dots"></span><span class="amt">35<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مكياج عروس</span><span class="dots"></span><span class="amt">120<i>د.ك</i></span></div><div class="svc-item"><span class="nm">تركيب رموش</span><span class="dots"></span><span class="amt">15<i>د.ك</i></span></div></div>
-  <div class="svc-group"><div class="svc-gt"><h3>الجسم والمساج</h3><em>BODY & MASSAGE</em></div><div class="svc-item"><span class="nm">إزالة شعر كامل</span><span class="dots"></span><span class="amt">18<i>د.ك</i></span></div><div class="svc-item"><span class="nm">إزالة شعر الوجه</span><span class="dots"></span><span class="amt">5<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مساج استرخائي ٦٠ دقيقة</span><span class="dots"></span><span class="amt">25<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مساج علاجي</span><span class="dots"></span><span class="amt">30<i>د.ك</i></span></div></div>
+  <div class="svc-head">
+    <h2>خدماتنا وأسعارنا</h2>
+    <button class="svc-edit-btn" id="svcToggle" type="button">تعديل · Edit</button>
+  </div>
+  <div class="svc-note"><span class="svc-en">OUR SERVICES &amp; PRICES</span><span>الأسعار بالدينار الكويتي · Prices in KWD</span></div>
+  <div id="svcList"></div>
   <div class="svc-foot">الأسعار لا تشمل الإضافات، وتُحسب عند الزيارة. بطاقة الولاء: بعد ٦ أختام تحصل على خصم ١٥٪ على الخدمة التالية.</div>
+  <div class="svc-reset" id="svcResetRow" hidden><button class="linkbtn" id="svcReset" type="button">استعادة القائمة التجريبية · Restore example list</button></div>
 </div>
 
   <div class="sig">ALMOHANDIS SYSTEMS</div>
@@ -2636,6 +2660,17 @@ var qrcode = function() {
 }));
 
 </script>
+<div class="sheet-back" id="svcBack"></div>
+<div class="sheet" id="svcSheet" role="dialog" aria-modal="true" aria-labelledby="svcSheetTitle">
+  <h3 id="svcSheetTitle">خدمة جديدة · New service</h3>
+  <div class="field"><label for="svcGroupSel">المجموعة <span>GROUP</span></label><select id="svcGroupSel"></select></div>
+  <div class="field"><label for="svcName">الخدمة <span>SERVICE</span></label><input id="svcName" maxlength="34" autocomplete="off" placeholder="مثال: قص وتصفيف"><div class="err" id="svcErr"></div></div>
+  <div class="field"><label for="svcPrice">السعر بالدينار <span>PRICE · KWD</span></label><input id="svcPrice" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="12"></div>
+  <div class="btns">
+    <button class="close" id="svcCancel" type="button">إلغاء · Cancel</button>
+    <button class="close primary" id="svcSave" type="button">حفظ · Save</button>
+  </div>
+</div>
 <script>
 (function(){
   var KEY='almohandis_card_demo_v1', MAX=6;
@@ -2707,8 +2742,93 @@ var qrcode = function() {
   $('btnRedeem').addEventListener('click',function(){card.redeemed=(card.redeemed||0)+1;resetStamps()});
   $('btnReset').addEventListener('click',function(){if(confirm('إعادة الأختام إلى الصفر؟'))resetStamps()});
   $('btnDelete').addEventListener('click',function(){if(confirm('حذف البطاقة من هذا الجهاز؟')){card=null;try{localStorage.removeItem(KEY)}catch(e){}$('nm').value='';$('ph').value='';render()}});
+
+  /* ---------- services / price list: editable by the card holder, saved on this device ---------- */
+  var SVC_KEY='almohandis_services_demo_v1';
+  var SVC_DEFAULT=[
+    {ar:'الشعر',en:'HAIR',items:[{n:'قص وتصفيف',p:'12'},{n:'سشوار وتصفيف',p:'7'},{n:'صبغة كاملة',p:'35'},{n:'هايلايت / بلياج',p:'45'},{n:'بروتين علاجي',p:'60'},{n:'تسريحة مناسبات',p:'20'}]},
+    {ar:'الأظافر',en:'NAILS',items:[{n:'مانيكير كلاسيك',p:'6'},{n:'بديكير كلاسيك',p:'8'},{n:'جل مانيكير وبديكير',p:'15'},{n:'تركيب أظافر',p:'20'},{n:'فن الأظافر',p:'5'}]},
+    {ar:'البشرة',en:'SKIN',items:[{n:'تنظيف بشرة عميق',p:'18'},{n:'هيدرافيشيال',p:'25'},{n:'ماسك كولاجين',p:'12'},{n:'علاج حب الشباب',p:'22'}]},
+    {ar:'المكياج',en:'MAKEUP',items:[{n:'مكياج ناعم',p:'20'},{n:'مكياج سواريه',p:'35'},{n:'مكياج عروس',p:'120'},{n:'تركيب رموش',p:'15'}]},
+    {ar:'الجسم والمساج',en:'BODY & MASSAGE',items:[{n:'إزالة شعر كامل',p:'18'},{n:'إزالة شعر الوجه',p:'5'},{n:'مساج استرخائي ٦٠ دقيقة',p:'25'},{n:'مساج علاجي',p:'30'}]}
+  ];
+  function svcClone(o){return JSON.parse(JSON.stringify(o))}
+  function loadSvc(){
+    try{
+      var d=JSON.parse(localStorage.getItem(SVC_KEY));
+      if(d&&d.length===5&&d.every(function(g){return g&&typeof g.ar==='string'&&Array.isArray(g.items)&&g.items.every(function(it){return it&&typeof it.n==='string'&&typeof it.p==='string'})}))return d;
+    }catch(e){}
+    return svcClone(SVC_DEFAULT);
+  }
+  function saveSvc(){try{localStorage.setItem(SVC_KEY,JSON.stringify(services))}catch(e){}}
+  var services=loadSvc(), svcEdit=false, svcAt=null;
+  var ICON_EDIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+  var ICON_DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>';
+  function svcEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function renderSvc(){
+    var h='', shown=0;
+    services.forEach(function(g,gi){
+      if(!g.items.length&&!svcEdit)return;
+      h+='<div class="svc-group'+(shown===0?' first':'')+'">';
+      h+='<div class="svc-gt"><h3>'+svcEsc(g.ar)+'</h3><em>'+svcEsc(g.en)+'</em></div>';
+      g.items.forEach(function(it,ii){
+        h+='<div class="svc-item"><span class="nm" title="'+svcEsc(it.n)+'">'+svcEsc(it.n)+'</span><span class="dots"></span><span class="amt">'+svcEsc(it.p)+'<i>د.ك</i></span>';
+        if(svcEdit)h+='<span class="svc-ops"><button class="op" type="button" data-a="edit" data-g="'+gi+'" data-i="'+ii+'" aria-label="تعديل الخدمة">'+ICON_EDIT+'</button><button class="op del" type="button" data-a="del" data-g="'+gi+'" data-i="'+ii+'" aria-label="حذف الخدمة">'+ICON_DEL+'</button></span>';
+        h+='</div>';
+      });
+      if(svcEdit)h+='<button class="svc-add" type="button" data-a="add" data-g="'+gi+'">+ إضافة خدمة · Add service</button>';
+      h+='</div>';
+      shown++;
+    });
+    if(!shown)h='<div class="svc-group first"><div class="svc-gt"><h3>لا توجد خدمات بعد</h3><em>NO SERVICES YET</em></div></div>';
+    $('svcList').innerHTML=h;
+    $('svcToggle').textContent=svcEdit?'تم · Done':'تعديل · Edit';
+    $('services').className='p-services svc'+(svcEdit?' edit':'');
+    $('svcResetRow').hidden=!svcEdit;
+  }
+  function openSvcSheet(gi,ii){
+    svcAt={g:gi,i:ii};
+    var sel=$('svcGroupSel');
+    sel.innerHTML=services.map(function(g,k){return '<option value="'+k+'">'+svcEsc(g.ar)+'</option>'}).join('');
+    sel.value=String(gi);
+    if(ii==null){$('svcSheetTitle').textContent='خدمة جديدة · New service';$('svcName').value='';$('svcPrice').value=''}
+    else{$('svcSheetTitle').textContent='تعديل الخدمة · Edit service';$('svcName').value=services[gi].items[ii].n;$('svcPrice').value=services[gi].items[ii].p}
+    $('svcErr').textContent='';
+    $('svcSheet').classList.add('open');$('svcBack').classList.add('open');
+    setTimeout(function(){try{$('svcName').focus()}catch(e){}},180);
+  }
+  function closeSvcSheet(){$('svcSheet').classList.remove('open');$('svcBack').classList.remove('open')}
+  $('svcToggle').addEventListener('click',function(){svcEdit=!svcEdit;renderSvc()});
+  $('svcCancel').addEventListener('click',closeSvcSheet);
+  $('svcBack').addEventListener('click',closeSvcSheet);
+  $('svcList').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-a]'):null;if(!b)return;
+    var a=b.getAttribute('data-a'), gi=parseInt(b.getAttribute('data-g'),10);
+    if(a==='add'){openSvcSheet(gi,null);return}
+    var ii=parseInt(b.getAttribute('data-i'),10);
+    if(a==='edit'){openSvcSheet(gi,ii);return}
+    if(a==='del'){var it=services[gi].items[ii];if(confirm('حذف «'+it.n+'» من القائمة؟')){services[gi].items.splice(ii,1);saveSvc();renderSvc()}}
+  });
+  $('svcSave').addEventListener('click',function(){
+    var nm=$('svcName').value.trim().replace(/\s+/g,' ');
+    var pr=$('svcPrice').value.replace(/[^\d.]/g,'').replace(/^\./,'');
+    if(!nm){$('svcErr').textContent='اكتب اسم الخدمة';$('svcName').focus();return}
+    if(!pr||pr==='.'){$('svcErr').textContent='اكتب السعر بالدينار';$('svcPrice').focus();return}
+    var gi=parseInt($('svcGroupSel').value,10);if(isNaN(gi))gi=0;
+    if(svcAt.i==null){services[gi].items.push({n:nm,p:pr})}
+    else{
+      var it=services[svcAt.g].items[svcAt.i];
+      it.n=nm;it.p=pr;
+      if(gi!==svcAt.g){services[svcAt.g].items.splice(svcAt.i,1);services[gi].items.push(it)}
+    }
+    saveSvc();renderSvc();closeSvcSheet();
+  });
+  $('svcReset').addEventListener('click',function(){if(confirm('استعادة قائمة الخدمات التجريبية؟')){services=svcClone(SVC_DEFAULT);saveSvc();renderSvc()}});
+  renderSvc();
+
   render();
 })();
 </script>
+
 </body>
 </html>
