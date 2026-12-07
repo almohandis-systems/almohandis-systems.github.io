@@ -2966,7 +2966,7 @@ var qrcode = function() {
     if(a==='edit'){openSvcSheet(gi,ii);return}
     if(a==='del'){var it=services[gi].items[ii];if(confirm('حذف «'+it.n+'» من القائمة؟')){services[gi].items.splice(ii,1);saveSvc();renderSvc()}}
   });
-  $('svcSave').addEventListener('click',function(){
+  $('svcSave').addEventListener('click',function(){if(!svcAt)svcAt={g:0,i:null};
     var nm=$('svcName').value.trim().replace(/\s+/g,' ');
     var pr=$('svcPrice').value.replace(/[^\d.]/g,'').replace(/^\./,'');
     if(!nm){$('svcErr').textContent='اكتب اسم الخدمة';$('svcName').focus();return}
