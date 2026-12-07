@@ -164,10 +164,15 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 }
 /* wide screens: each screen lays out in two columns so it fills the height */
 @media (min-width:1200px){
-  .panel-inner{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-template-areas:"a b" "f f";gap:26px 32px;max-width:940px;align-content:center}
+  .panel-inner{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"a b" "f f" "s s";gap:26px 32px;max-width:940px;align-content:center}
   .col-a{grid-area:a;gap:20px;justify-content:flex-start}
   .col-b{grid-area:b;gap:18px;justify-content:flex-start}
   .p-bottom{grid-area:f}
+  .p-services{grid-area:s}
+  .svc{padding:18px 20px;border-radius:22px}
+  .svc-item{font-size:15px;padding:8px 0}
+  .svc-gt h3{font-size:15px}
+  .svc-head h2{font-size:19px}
   .p-cap{font-size:12px}
   .logo-lockup img{max-width:350px;width:78%}
   .brand-name{font-size:29px}
@@ -234,8 +239,33 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 .actions svg{width:18px;height:18px;flex:0 0 18px}
 .actions .wa{background:linear-gradient(140deg,#f0d69a,#c9a24a 85%);color:#0b1733}
 .actions .call{background:var(--soft);color:var(--ink);border:1px solid var(--acc)}
+
+/* services / price list */
+.svc{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:14px 15px}
+.svc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.svc-head h2{font-size:16px;font-weight:900;color:var(--ink)}
+.svc-head span{font-size:10px;letter-spacing:1.6px;color:var(--muted);direction:ltr;white-space:nowrap}
+.svc-note{font-size:11px;color:var(--muted);margin-top:5px}
+.svc-group{margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.svc-group.first{border-top:0;padding-top:9px}
+.svc-gt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.svc-gt h3{font-size:13.5px;font-weight:900;color:var(--acc)}
+.svc-gt em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:1.8px;color:var(--muted);direction:ltr}
+.svc-item{display:flex;align-items:baseline;gap:7px;padding:6px 0;font-size:13.5px;color:var(--ink)}
+.svc-item .nm{white-space:nowrap}
+.svc-item .dots{flex:1;min-width:10px;border-bottom:1px dotted rgba(255,255,255,.22);transform:translateY(-3px)}
+.svc-item .amt{font-weight:900;font-size:14px;color:var(--acc);white-space:nowrap;direction:ltr}
+.svc-item .amt i{font-style:normal;font-size:10px;font-weight:800;margin-left:2px;opacity:.85}
+.svc-foot{font-size:11px;color:var(--muted);margin-top:11px;padding-top:10px;border-top:1px solid var(--line);line-height:1.6}
+@media (min-width:700px){
+  .svc-item{font-size:14.5px;padding:7px 0}
+  .svc-gt h3{font-size:14.5px}
+  .svc-head h2{font-size:17px}
+}
 .row2{display:flex;justify-content:center;gap:14px}
 .bar i{transition:width .3s ease}
+/* one panel only on this page: keep it full width instead of half of a two-panel grid */
+.panels.panels{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -290,8 +320,20 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
   <button class="install" id="btnRedeem" type="button" hidden>استلمت المكافأة · Redeem &amp; reset</button>
   <div class="row2" id="row2" hidden><button class="linkbtn" id="btnReset" type="button">إعادة الأختام · Reset stamps</button><button class="linkbtn" id="btnDelete" type="button">حذف البطاقة · Delete card</button></div>
   <div class="hint" id="hint">نموذج تجريبي. لا حاجة لحساب أو كلمة مرور.</div>
-  <div class="sig">ALMOHANDIS SYSTEMS</div>
 </div>
+
+<div class="p-services svc" id="services">
+  <div class="svc-head"><h2>خدماتنا وأسعارنا</h2><span>OUR SERVICES &amp; PRICES</span></div>
+  <div class="svc-note">الأسعار بالدينار الكويتي · All prices in KWD</div>
+  <div class="svc-group first"><div class="svc-gt"><h3>الشعر</h3><em>HAIR</em></div><div class="svc-item"><span class="nm">قص وتصفيف</span><span class="dots"></span><span class="amt">12<i>د.ك</i></span></div><div class="svc-item"><span class="nm">سشوار وتصفيف</span><span class="dots"></span><span class="amt">7<i>د.ك</i></span></div><div class="svc-item"><span class="nm">صبغة كاملة</span><span class="dots"></span><span class="amt">35<i>د.ك</i></span></div><div class="svc-item"><span class="nm">هايلايت / بلياج</span><span class="dots"></span><span class="amt">45<i>د.ك</i></span></div><div class="svc-item"><span class="nm">بروتين علاجي</span><span class="dots"></span><span class="amt">60<i>د.ك</i></span></div><div class="svc-item"><span class="nm">تسريحة مناسبات</span><span class="dots"></span><span class="amt">20<i>د.ك</i></span></div></div>
+  <div class="svc-group"><div class="svc-gt"><h3>الأظافر</h3><em>NAILS</em></div><div class="svc-item"><span class="nm">مانيكير كلاسيك</span><span class="dots"></span><span class="amt">6<i>د.ك</i></span></div><div class="svc-item"><span class="nm">بديكير كلاسيك</span><span class="dots"></span><span class="amt">8<i>د.ك</i></span></div><div class="svc-item"><span class="nm">جل مانيكير وبديكير</span><span class="dots"></span><span class="amt">15<i>د.ك</i></span></div><div class="svc-item"><span class="nm">تركيب أظافر</span><span class="dots"></span><span class="amt">20<i>د.ك</i></span></div><div class="svc-item"><span class="nm">فن الأظافر</span><span class="dots"></span><span class="amt">5<i>د.ك</i></span></div></div>
+  <div class="svc-group"><div class="svc-gt"><h3>البشرة</h3><em>SKIN</em></div><div class="svc-item"><span class="nm">تنظيف بشرة عميق</span><span class="dots"></span><span class="amt">18<i>د.ك</i></span></div><div class="svc-item"><span class="nm">هيدرافيشيال</span><span class="dots"></span><span class="amt">25<i>د.ك</i></span></div><div class="svc-item"><span class="nm">ماسك كولاجين</span><span class="dots"></span><span class="amt">12<i>د.ك</i></span></div><div class="svc-item"><span class="nm">علاج حب الشباب</span><span class="dots"></span><span class="amt">22<i>د.ك</i></span></div></div>
+  <div class="svc-group"><div class="svc-gt"><h3>المكياج</h3><em>MAKEUP</em></div><div class="svc-item"><span class="nm">مكياج ناعم</span><span class="dots"></span><span class="amt">20<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مكياج سواريه</span><span class="dots"></span><span class="amt">35<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مكياج عروس</span><span class="dots"></span><span class="amt">120<i>د.ك</i></span></div><div class="svc-item"><span class="nm">تركيب رموش</span><span class="dots"></span><span class="amt">15<i>د.ك</i></span></div></div>
+  <div class="svc-group"><div class="svc-gt"><h3>الجسم والمساج</h3><em>BODY & MASSAGE</em></div><div class="svc-item"><span class="nm">إزالة شعر كامل</span><span class="dots"></span><span class="amt">18<i>د.ك</i></span></div><div class="svc-item"><span class="nm">إزالة شعر الوجه</span><span class="dots"></span><span class="amt">5<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مساج استرخائي ٦٠ دقيقة</span><span class="dots"></span><span class="amt">25<i>د.ك</i></span></div><div class="svc-item"><span class="nm">مساج علاجي</span><span class="dots"></span><span class="amt">30<i>د.ك</i></span></div></div>
+  <div class="svc-foot">الأسعار لا تشمل الإضافات، وتُحسب عند الزيارة. بطاقة الولاء: بعد ٦ أختام تحصل على خصم ١٥٪ على الخدمة التالية.</div>
+</div>
+
+  <div class="sig">ALMOHANDIS SYSTEMS</div>
 </div></section></div>
 
 <script>
