@@ -307,27 +307,34 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 @media (min-width:700px){.themes .dot{width:24px;height:24px}.themes{margin-top:10px}}
 
 body[data-theme="rose"]{
-  --bg:#4a0d1d;--ink:#ffffff;--muted:rgba(255,255,255,.88);--acc:#ff3b5c;--glow-c:rgba(255,59,92,.62);
-  --soft:rgba(255,255,255,.075);--tint:rgba(255,255,255,.12);--line:rgba(255,255,255,.20);--dots-line:rgba(255,255,255,.26);
-  --stamp:linear-gradient(150deg,#ff8095,#e8102f 78%);--stamp-shadow:0 10px 24px rgba(232,16,47,.42),0 0 26px rgba(255,59,92,.55);
-  --stamp-mark:#3a040f;--off-mark:rgba(255,59,92,.55);--bar:linear-gradient(90deg,#ff8095,#e8102f);--mark1:#ff9aab;--mark2:#ff2d4f;
-  --btn1:#ff6a84;--btn2:#e00f2e;--btn-ink:#3a040f;--btn-shadow:rgba(224,15,46,.38);--btn-glow:rgba(255,59,92,.55);
-  --won:linear-gradient(140deg,rgba(255,128,149,.26),rgba(232,16,47,.18));--on-acc:#3a040f;--err:#ff9db8;
-  --card-glow:0 14px 38px rgba(224,15,56,.28);--qr-ink:#3a0a14;--qr-sub:#a4596a;
-  --sheet-bg:#4a0d1d;--sheet-ink:#ffffff;--sheet-sub:rgba(255,255,255,.88);--sheet-line:rgba(255,255,255,.20);--sheet-soft:rgba(255,255,255,.075);--step-bg:rgba(255,255,255,.12)}
+  --bg:#ffeef4;--ink:#5c0a26;--muted:#9b3f5e;--acc:#e6135a;--glow-c:rgba(230,19,90,.35);
+  --soft:rgba(230,19,90,.055);--tint:rgba(230,19,90,.10);--line:rgba(230,19,90,.22);--dots-line:rgba(230,19,90,.32);
+  --stamp:linear-gradient(160deg,#ff8fba 0%,#ff2d7a 60%,#e00e5c 100%);
+  --stamp-shadow:inset 0 2px 5px rgba(255,255,255,.70),0 10px 22px rgba(230,19,90,.30),0 0 22px rgba(255,45,122,.35);
+  --stamp-mark:#ffffff;--off-mark:rgba(230,19,90,.40);
+  --bar:linear-gradient(90deg,#ff9dc2,#ff2d7a);
+  --btn1:#ff6fa8;--btn2:#e6135a;--btn-ink:#ffffff;--btn-shadow:rgba(230,19,90,.28);--btn-glow:rgba(255,45,122,.35);
+  --won:linear-gradient(140deg,rgba(255,157,194,.30),rgba(230,19,90,.14));--on-acc:#ffffff;--err:#b3123f;
+  --card-glow:0 12px 30px rgba(230,19,90,.16);--qr-ink:#5c0a26;--qr-sub:#a4597a;
+  --mark1:#ff8fba;--mark2:#e6135a;
+  --sheet-bg:#ffffff;--sheet-ink:#5c0a26;--sheet-sub:#9b3f5e;--sheet-line:rgba(230,19,90,.22);--sheet-soft:#fff2f7;--step-bg:#ffe3ee}
 body[data-theme="rose"] .panel-own{
-  background:radial-gradient(120% 78% at 50% -14%, rgba(255,45,85,.58) 0%, rgba(255,45,85,0) 62%),
-             radial-gradient(95% 52% at 50% 112%, rgba(255,45,85,.24) 0%, rgba(255,45,85,0) 66%),
-             linear-gradient(172deg,#8a1631 0%,#4a0d1d 56%,#661024 100%)}
-/* red: soft and feminine, rounder and roomier */
+  background:radial-gradient(120% 74% at 50% -14%, rgba(255,138,180,.75) 0%, rgba(255,138,180,0) 62%),
+             radial-gradient(90% 50% at 50% 112%, rgba(255,45,122,.18) 0%, rgba(255,45,122,0) 66%),
+             linear-gradient(172deg,#fff8fb 0%,#ffe9f1 56%,#ffd9e7 100%)}
+/* rose: light glossy pink, rounder and roomier */
+body[data-theme="rose"] .panel-inner{text-shadow:0 1px 0 rgba(255,255,255,.90),0 1px 2px rgba(92,10,38,.14)}
+body[data-theme="rose"] .section-label h2,body[data-theme="rose"] .svc-head h2,
+body[data-theme="rose"] .reward .v,body[data-theme="rose"] .member-name{text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 3px rgba(92,10,38,.18)}
 body[data-theme="rose"] .reward,body[data-theme="rose"] .qrbox,body[data-theme="rose"] .stat,
 body[data-theme="rose"] .svc{border-radius:26px}
-body[data-theme="rose"] .install{border-radius:999px}
+body[data-theme="rose"] .install{border-radius:999px;box-shadow:0 12px 26px var(--btn-shadow),0 0 22px var(--btn-glow),inset 0 2px 4px rgba(255,255,255,.55)}
 body[data-theme="rose"] .card-code,body[data-theme="rose"] .tag,body[data-theme="rose"] .pill{border-radius:999px}
 body[data-theme="rose"] .stamps{grid-template-columns:repeat(3,1fr);gap:11px 12px}
 body[data-theme="rose"] .stamp{max-width:94px}
 body[data-theme="rose"] .bar{height:10px}
-body[data-theme="rose"] .reward{background:rgba(255,255,255,.085);border-color:rgba(255,77,109,.42)}
+body[data-theme="rose"] .reward{background:rgba(255,255,255,.72);border-color:rgba(230,19,90,.30)}
+body[data-theme="rose"] .svc{background:rgba(255,255,255,.62)}
 body[data-theme="rose"] .svc-edit-btn{border-radius:999px}
 
 body[data-theme="mint"]{
@@ -2911,7 +2918,7 @@ var qrcode = function() {
   function setTheme(t,skipSave){
     if(THEMES.indexOf(t)<0)t='gold';
     document.body.setAttribute('data-theme',t);
-    var _tc={gold:'#0d1b3d',rose:'#4a0d1d',mint:'#0e3a2c'},_m=document.querySelector('meta[name="theme-color"]');
+    var _tc={gold:'#0d1b3d',rose:'#ffeef4',mint:'#0e3a2c'},_m=document.querySelector('meta[name="theme-color"]');
     if(_m)_m.setAttribute('content',_tc[t]||_tc.gold);
     var ds=document.querySelectorAll('#themes .dot');
     for(var i=0;i<ds.length;i++){var _on=ds[i].getAttribute('data-theme')===t;ds[i].className='dot '+ds[i].className.split(' ').filter(function(c){return c.indexOf('d-')===0}).join(' ')+(_on?' on':'');ds[i].setAttribute('aria-pressed',_on?'true':'false')}
