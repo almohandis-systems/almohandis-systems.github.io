@@ -225,7 +225,7 @@ body{font-family:"Segoe UI","SF Arabic",Tahoma,Arial,sans-serif;-webkit-font-smo
 .reward.won{background:linear-gradient(140deg,rgba(244,220,159,.22),rgba(201,162,74,.14));border-color:var(--acc)}
 .linkbtn{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:6px}
 .qrbox{display:flex;align-items:center;gap:12px;border-radius:18px;padding:10px 12px;background:#fff;border:1px solid var(--line)}
-.qrbox .qr{width:104px;height:104px;flex:0 0 104px;background:#fff}
+.qrbox .qr{width:116px;height:116px;flex:0 0 116px;background:#fff}
 .qrbox .qr svg{width:100%;height:100%;display:block}
 .qrbox .qr-cap{font-size:13px;font-weight:800;color:#0d1b3d;line-height:1.35}
 .qrbox .qr-en{font-size:10px;letter-spacing:1.4px;color:#7b879c;direction:ltr;margin-top:4px}
@@ -2602,18 +2602,20 @@ var qrcode = function() {
   function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
   function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d.name==='string'&&typeof d.stamps==='number')return d}catch(e){}return null}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+  function b64e(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}
   function cardUrl(c){
-    var base=location.origin+location.pathname;
-    return base+'#n='+encodeURIComponent(c.name)+'&p='+encodeURIComponent(c.phone||'')+'&c='+encodeURIComponent(c.code)+'&s='+c.stamps+'&v='+c.visits;
+    return location.origin+location.pathname+'#'+b64e([c.name,c.phone||'',c.code,c.stamps,c.visits].join('|'));
   }
   function drawQR(c){
-    try{var q=qrcode(0,'M');q.addData(cardUrl(c),'Byte');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}
+    try{var q=qrcode(0,'L');q.addData(cardUrl(c),'Byte');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=''}
   }
   function fromHash(){
-    try{var h=new URLSearchParams(location.hash.slice(1));var n=(h.get('n')||'').trim(),c=h.get('c')||'';
+    try{var a=b64d(location.hash.slice(1)).split('|');if(a.length!==5)return null;
+      var n=a[0].trim(),c=a[2];
       if(!n||!/^AS-\d{4}$/.test(c))return null;
-      var st=Math.max(0,Math.min(MAX,parseInt(h.get('s'),10)||0)),v=Math.max(0,parseInt(h.get('v'),10)||0);
-      return {name:n.slice(0,40),phone:(h.get('p')||'').slice(0,20),code:c,stamps:st,visits:v,last:null,redeemed:0}}catch(e){return null}
+      var st=Math.max(0,Math.min(MAX,parseInt(a[3],10)||0)),v=Math.max(0,parseInt(a[4],10)||0);
+      return {name:n.slice(0,40),phone:a[1].slice(0,20),code:c,stamps:st,visits:v,last:null,redeemed:0}}catch(e){return null}
   }
   var card=load();
   if(!card){var shared=fromHash();if(shared){card=shared;save(card)}}
