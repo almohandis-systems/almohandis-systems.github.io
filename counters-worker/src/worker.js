@@ -1,17 +1,19 @@
 // ALMOHANDIS SYSTEMS — site + card-demo counters (Cloudflare Worker + D1)
 //
-//   GET /hit/:ns/:key   increment one counter, returns {"value": n}
-//   GET /get/:ns/:key   read one counter (0 when it was never hit), returns {"value": n}
-//   GET /get/:ns        read a whole namespace, returns {"values": {key: n, ...}}
-//   GET /               health check, returns {"ok": true}
+//   GET  /hit/:ns/:key   increment one counter, returns {"value": n}
+//   GET  /get/:ns/:key   read one counter (0 when it was never hit), returns {"value": n}
+//   GET  /get/:ns        read a whole namespace, returns {"values": {key: n, ...}}
+//   POST /reset/:ns      zero a whole namespace (owner only), returns {"ok": true, "cleared": n}
+//   GET  /               health check, returns {"ok": true}
 //
 // Counters start at zero: nothing is seeded, a key only exists after its first real hit.
-// There is no reset or delete route.
+// /reset is the only write route and needs the owner key in the x-reset-key header,
+// compared against the RESET_KEY secret; a missing or wrong key is answered with 401.
 
 const CORS = {
   'access-control-allow-origin': '*',
-  'access-control-allow-methods': 'GET,OPTIONS',
-  'access-control-allow-headers': 'content-type',
+  'access-control-allow-methods': 'GET,POST,OPTIONS',
+  'access-control-allow-headers': 'content-type,x-reset-key',
   'cache-control': 'no-store',
 };
 
@@ -47,22 +49,53 @@ function json(body, status = 200) {
   });
 }
 
+// Constant-time compare so a wrong key cannot be guessed byte by byte.
+function sameKey(given, expected) {
+  if (typeof given !== 'string' || given.length === 0) return false;
+  const a = new TextEncoder().encode(given);
+  const b = new TextEncoder().encode(expected);
+  let diff = a.length ^ b.length;
+  const len = Math.max(a.length, b.length);
+  for (let i = 0; i < len; i++) diff |= (a[i] || 0) ^ (b[i] || 0);
+  return diff === 0;
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    if (request.method !== 'GET') return json({ error: 'method not allowed' }, 405);
 
+    const method = request.method;
     const parts = new URL(request.url).pathname.split('/').filter(Boolean).map(decodeURIComponent);
-    if (parts.length === 0) return json({ ok: true, service: 'almohandis-counters' });
+    if (parts.length === 0) {
+      if (method !== 'GET') return json({ error: 'method not allowed' }, 405);
+      return json({ ok: true, service: 'almohandis-counters' });
+    }
     if (parts.length > 3) return json({ error: 'not found' }, 404);
 
     const [action, ns, key] = parts;
-    if (action !== 'hit' && action !== 'get') return json({ error: 'not found' }, 404);
+    if (action !== 'hit' && action !== 'get' && action !== 'reset') return json({ error: 'not found' }, 404);
+    const allowed = action === 'reset' ? 'POST' : 'GET';
+    if (method !== allowed) return json({ error: 'method not allowed' }, 405);
     if (!ns || !SEG.test(ns)) return json({ error: 'bad namespace' }, 400);
     if (key !== undefined && !SEG.test(key)) return json({ error: 'bad key' }, 400);
 
     const db = env.DB;
     if (!db) return json({ error: 'database not bound' }, 500);
+
+    if (action === 'reset') {
+      if (key !== undefined) return json({ error: 'not found' }, 404);
+      const secret = env.RESET_KEY;
+      if (!secret) return json({ error: 'reset not configured' }, 500);
+      if (!sameKey(request.headers.get('x-reset-key'), secret)) return json({ error: 'unauthorized' }, 401);
+      try {
+        await ready(db);
+        const res = await db.prepare('DELETE FROM counters WHERE ns = ?1').bind(ns).run();
+        const cleared = res && res.meta && typeof res.meta.changes === 'number' ? res.meta.changes : 0;
+        return json({ ok: true, ns, cleared });
+      } catch (err) {
+        return json({ error: 'database error', detail: String((err && err.message) || err) }, 500);
+      }
+    }
 
     try {
       await ready(db);
