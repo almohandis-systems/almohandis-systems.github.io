@@ -1,0 +1,10 @@
+name = "almohandis-counters"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Separate D1 database for the site counters. It is NOT the Reaya card database
+# (almohandis-cards); card data must never be touched from here.
+[[d1_databases]]
+binding = "DB"
+database_name = "almohandis-counters"
+database_id = "2074c858-3998-4e7e-bae9-378cb73d55b1"

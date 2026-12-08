@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const script = document.currentScript;
-  const API = 'https://abacus.jasoncameron.dev/hit/';
+  const API = 'https://almohandis-counters.raminabilali.workers.dev/hit/';
   const NAMESPACE = 'almohandis-site-v2';
   const EXCLUSION_KEY = 'almohandis_tracking_excluded';
   const page = (script && script.dataset.page || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 18);
