@@ -1,4 +1,4 @@
-/* Shared aggregate event counter. */
+/* Shared daily aggregate event counter. Classification is heuristic, not definitive. */
 (function () {
   'use strict';
   const script = document.currentScript;
@@ -8,8 +8,14 @@
   const page = (script && script.dataset.page || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 18);
   if (!page) return;
   const startTime = Date.now();
-  const clickLabels = new Set();
+  const clickLabels = [];
+  let clickCapped = false;
+  const MAX_CLICK_REQUESTS = 20;
   let exitSent = false;
+  function dayKey() {
+    const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Etc/GMT-2',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    return parts.find(p => p.type === 'year').value + parts.find(p => p.type === 'month').value + parts.find(p => p.type === 'day').value;
+  }
 
   function excluded() {
     if (new URLSearchParams(location.search).has('exclude_tracking')) {
@@ -21,27 +27,22 @@
   function classification() {
     const ua = (navigator.userAgent || '').toLowerCase();
     if (navigator.webdriver === true || /headless|phantomjs|selenium|puppeteer|playwright|webdriver|crawler|spider|bot\b/i.test(ua)) return 'bot';
-    const rendering = typeof document.createElement === 'function' && typeof getComputedStyle === 'function';
-    const pointer = typeof PointerEvent === 'function';
-    if (!rendering || !pointer) return 'unknown';
+    if (typeof document.createElement !== 'function' || typeof getComputedStyle !== 'function' || typeof PointerEvent !== 'function') return 'unknown';
     return 'visitor';
   }
   const kind = classification();
-  function send(key) {
+  function send(event, label) {
     if (excluded()) return;
+    const key = [event, dayKey(), page, label, kind].filter(Boolean).join('-');
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
     img.src = API + encodeURIComponent(NAMESPACE) + '/' + encodeURIComponent(key) + '?_=' + Date.now();
   }
-  function emit(eventKey, cls) {
-    send('all-' + eventKey + '-' + cls);
-    send('p-' + page + '-' + eventKey + '-' + cls);
-  }
   function referrerHost() {
     if (!document.referrer) return 'direct';
     try {
-      const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '').slice(0, 24);
-      return /^[a-z0-9.-]{1,24}$/.test(host) ? host.replace(/[^a-z0-9]+/g, '-') : 'other';
+      const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '').slice(0, 16);
+      return /^[a-z0-9.-]{1,16}$/.test(host) ? host.replace(/[^a-z0-9]+/g, '-') : 'other';
     } catch (_) { return 'other'; }
   }
   function deviceType() {
@@ -77,21 +78,21 @@
     if (excluded()) return;
     const el = event.target && event.target.closest && event.target.closest('a,button,[role="button"]');
     if (!el || el.closest('[data-no-analytics]')) return;
-    clickLabels.add(clickLabel(el));
+    if (clickLabels.length < MAX_CLICK_REQUESTS) clickLabels.push(clickLabel(el));
+    else clickCapped = true;
   }
   function onExit() {
     if (exitSent || excluded()) return;
     exitSent = true;
-    const bucket = durationBucket();
-    emit('time-' + bucket, kind);
-    if (Date.now() - startTime >= 60000) emit('stayed-1m', kind);
-    clickLabels.forEach(label => emit('click-' + label, kind));
+    send('time', durationBucket());
+    if (Date.now() - startTime >= 60000) send('stayed-1m');
+    clickLabels.forEach(label => send('click', label));
+    if (clickCapped) send('click-capped');
   }
-
   if (excluded()) return;
-  emit('open', kind);
-  emit('device-' + deviceType(), kind);
-  emit('referrer-' + referrerHost(), kind);
+  send('open');
+  send('device', deviceType());
+  send('referrer', referrerHost());
   document.addEventListener('click', onClick, {capture:true,passive:true});
   addEventListener('pagehide', onExit, {once:true});
 })();
