@@ -19,7 +19,7 @@
 <footer class="foot"><strong>عن هذه الأرقام</strong><br>تعرض هذه الصفحة أعدادًا مجمّعة فقط. لا نجمع أو نعرض أسماء الزوار أو أجهزتهم أو مواقعهم. الروابط التي لا يظهر لها عداد بعد لم تُسجّل زيارات بعد. هذه النسخة لا تحتوي على تفاصيل الزوار، وستُستبدل لاحقًا بلوحة تسجيل الدخول الخاصة عند تجهيزها.<div class="status" id="status">تُحمّل القيم مباشرة من خدمة العدادات عند فتح الصفحة.</div></footer>
 </main>
 <script>
-const base='https://abacus.jasoncameron.dev/get/';
+const base='https://almohandis-counters.raminabilali.workers.dev/get/';
 const pages=[['الرئيسية','almohandis-page-views','home'],['الرئيسية الإنجليزية','almohandis-page-views','en-home'],['تطبيق ERP','almohandis-page-views','app-erp'],['تطبيق نور','almohandis-page-views','app-noor'],['تطبيق رعاية','almohandis-page-views','app-reaya'],['ERP الإنجليزية','almohandis-page-views','en-app-erp'],['نور الإنجليزية','almohandis-page-views','en-app-noor'],['رعاية الإنجليزية','almohandis-page-views','en-app-reaya'],['عرض البطاقة','almohandis-page-views','card-demo'],['بطاقة الولاء','almohandis-page-views','loyalty-card']];
 const events=[['فتح الصفحة','open'],['إنشاء بطاقة','card'],['إضافة ختم','stamp'],['استبدال مكافأة','redeem']];
 function makeCard(label,id){const el=document.createElement('article');el.className='card';el.innerHTML='<div class="label"></div><div class="value pending" aria-live="polite">جارٍ التحميل…</div>';el.querySelector('.label').textContent=label;el.dataset.id=id;return el}
