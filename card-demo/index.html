@@ -587,7 +587,7 @@ body[data-theme] .brandmark{filter:none}
 /* price figures in the darker gold for contrast */
 body[data-theme] .svc-item .amt{color:#8A6A2A!important}
 </style>
-</head>
+<script>function umamiClean(type,payload){try{var u=new URL(payload.url,location.origin);var keep=["utm_source","utm_medium","utm_campaign","utm_term","utm_content"];Array.from(u.searchParams.keys()).forEach(function(k){if(keep.indexOf(k)===-1)u.searchParams["delete"](k)});payload.url=u.pathname+(u.searchParams.toString()?"?"+u.searchParams.toString():"")}catch(e){}return payload}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="85601214-0048-4820-bd7f-a569288eccb2" data-before-send="umamiClean"></script></head>
 <body>
 <div class="bgwash" aria-hidden="true"></div>
 <div class="panels"><section class="panel panel-own"><div class="panel-inner">
@@ -634,7 +634,7 @@ body[data-theme] .svc-item .amt{color:#8A6A2A!important}
     <div class="qr-text"><div class="qr-cap">امسح الرمز عند الكاشير</div><div class="qr-en">SCAN AT THE COUNTER</div></div>
   </div>
   <div class="actions">
-    <a class="wa" id="btnWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.3-1.2-1.8-1-.8.6c-.7-.3-1.3-.9-1.6-1.6l.6-.8-1-1.8z"/></svg>واتساب · WhatsApp</a>
+    <a class="wa" id="btnWa" href="#" target="_blank" rel="noopener" data-umami-event="whatsapp_click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.3-1.2-1.8-1-.8.6c-.7-.3-1.3-.9-1.6-1.6l.6-.8-1-1.8z"/></svg>واتساب · WhatsApp</a>
     <a class="call" id="btnCall" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>اتصال · Call</a>
   </div>
   <div class="stats">
@@ -3044,7 +3044,7 @@ var qrcode = function() {
     if(!nm){$('err').textContent='اكتب اسمك أولًا';$('nm').focus();return}
     $('err').textContent='';
     card={name:nm,phone:$('ph').value.trim(),code:'AS-'+String(Math.floor(1000+Math.random()*9000)),stamps:0,visits:0,last:null,redeemed:0};
-    save(card);render();track('card');
+    save(card);render();track('card');try{if(window.umami&&window.umami.track)window.umami.track('demo_card_created')}catch(e){}
   });
   $('nm').addEventListener('input',function(){$('err').textContent=''});
   $('form').addEventListener('submit',function(e){e.preventDefault();$('btnCreate').click()});
