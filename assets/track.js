@@ -96,3 +96,18 @@
   document.addEventListener('click', onClick, {capture:true,passive:true});
   addEventListener('pagehide', onExit, {once:true});
 })();
+
+/* Umami analytics (loaded here so the page stays a single static file) */
+(function () {
+  if (window.__umamiInjected) return;
+  window.__umamiInjected = true;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://cloud.umami.is/script.js';
+  s.setAttribute('data-website-id', '85601214-0048-4820-bd7f-a569288eccb2');
+  (document.head || document.documentElement).appendChild(s);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href^="whatsapp:"]') : null;
+    if (a && window.umami) window.umami.track('whatsapp');
+  }, true);
+})();
