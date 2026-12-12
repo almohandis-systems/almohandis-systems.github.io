@@ -49,6 +49,8 @@
 - Crash Menu: https://almohandis-systems.github.io/Almohandis-menu/
 - منيو المهندس — Mohandis Menu: https://almohandis-systems.github.io/mohandis-menu/
 - متجر LUSTER — LUSTER Store: https://almohandis-systems.github.io/luster-store/
+- LYNK (تطبيق محادثة بكود شخصي) — LYNK chat app: https://lynk.almohandissystems.workers.dev/
+- بطاقة الولاء الرقمية — Digital loyalty card: https://almohandis-card-live.raminabilali.workers.dev/
 
 ## ملاحظات / Notes
 
