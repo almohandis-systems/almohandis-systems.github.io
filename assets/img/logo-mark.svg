@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="250" viewBox="0 0 310 250" role="img" aria-label="ALMOHANDIS SYSTEMS mark"><title>ALMOHANDIS SYSTEMS mark</title><defs>
+<linearGradient id="goldLeft" gradientUnits="userSpaceOnUse" x1="90" y1="220" x2="154" y2="28"><stop stop-color="#e6a532"/><stop offset=".47" stop-color="#fac763"/><stop offset="1" stop-color="#ffdf88"/></linearGradient>
+<linearGradient id="goldRight" gradientUnits="userSpaceOnUse" x1="160" y1="36" x2="246" y2="212"><stop stop-color="#d48a1d"/><stop offset=".46" stop-color="#efae3c"/><stop offset="1" stop-color="#ffcf67"/></linearGradient>
+<linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="36" y1="224" x2="280" y2="92"><stop stop-color="#145ac1"/><stop offset=".41" stop-color="#228be8"/><stop offset=".72" stop-color="#41c4fa"/><stop offset="1" stop-color="#1775db"/></linearGradient>
+<linearGradient id="blueBack" gradientUnits="userSpaceOnUse" x1="66" y1="237" x2="138" y2="217"><stop stop-color="#2486e6"/><stop offset="1" stop-color="#1555af"/></linearGradient>
+</defs><path fill="url(#blueBack)" d="M37 198C18 222 32 233 62 235C94 238 138 229 180 215C126 242 66 248 36 239C15 233 15 217 37 198Z"/>
+<path fill="url(#goldLeft)" d="M36 222 133 23Q136 17 143 17H164L79 222Z"/>
+<path fill="url(#goldRight)" d="M155 17H166Q173 17 176 23L271 222H227L143 46Z"/>
+<path fill="#ffe4a4" fill-opacity=".88" d="M36 222 133 23Q136 17 143 17H164L162 20H143Q138 20 136 25L39 222Z"/>
+<path fill="url(#blue)" d="M187 91C234 73 278 72 288 87C304 110 249 139 185 159C108 183 53 207 45 231C32 221 38 202 57 187C87 162 145 144 206 124C246 110 270 98 265 91C260 83 228 85 187 91Z"/>
+<path fill="#a6e8ff" fill-opacity=".82" d="M190 90C230 74 278 72 288 87C293 93 290 100 282 108C284 103 287 96 282 90C272 80 227 84 190 90Z"/>
+<path fill="none" stroke="#1765ab" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" d="M143 188 129 198 143 207M171 188 185 198 171 207M162 182 152 213"/></svg>
