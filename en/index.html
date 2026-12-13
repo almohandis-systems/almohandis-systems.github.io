@@ -33,7 +33,17 @@ details{margin:12px 0;padding:16px 20px;border-radius:18px;background:var(--glas
 summary{cursor:pointer;font-weight:700;font-size:18px;line-height:1.6}details p{margin-top:10px;font-size:17px;line-height:1.9}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.links a{padding:10px 18px;border-radius:30px;background:#fff;color:var(--acc);text-decoration:none;font-weight:700;font-size:16px;border:1px solid #fff}
 footer{max-width:1180px;margin:30px auto 40px;padding:0 22px;font-size:15px;opacity:.85;text-align:center}
-.note{font-size:15px;opacity:.85;margin-top:14px}#facts{padding-top:20px}#facts .facts-card{padding:22px 24px}#facts dl.facts{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:0}#facts dl.facts dt{font-weight:800}#facts dl.facts dd{margin:0}#facts dl.facts dd a{font-weight:700}@media(max-width:560px){#facts dl.facts{grid-template-columns:1fr;gap:2px}#facts dl.facts dd{margin-bottom:10px}}</style>
+.note{font-size:15px;opacity:.85;margin-top:14px}#facts{padding-top:20px}#facts .facts-card{padding:22px 24px}#facts dl.facts{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:0}#facts dl.facts dt{font-weight:800}#facts dl.facts dd{margin:0}#facts dl.facts dd a{font-weight:700}@media(max-width:560px){#facts dl.facts{grid-template-columns:1fr;gap:2px}#facts dl.facts dd{margin-bottom:10px}}/* Illustrated, full-width English services grid only. */
+.services-full{box-sizing:border-box;width:100vw;margin-left:calc(50% - 50vw);padding-left:16px;padding-right:32px}
+.services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+@media(max-width:560px){.services-full{padding-left:0;padding-right:0}}
+.services-grid .card{position:relative;padding:0;overflow:hidden;transition:box-shadow .25s}
+.services-grid .card:hover{box-shadow:0 20px 60px #1b3a7a44}
+.services-grid .card img{display:block;width:100%;height:auto}
+.services-grid .card .t{padding:16px 18px 18px}
+.services-grid .card h3{font-size:22px;margin-bottom:6px}
+.services-grid .card p{color:#3a4d7a;line-height:1.7;font-size:16.5px}
+</style>
 <script>function umamiClean(type,payload){try{var u=new URL(payload.url,location.origin);var keep=["utm_source","utm_medium","utm_campaign","utm_term","utm_content"];Array.from(u.searchParams.keys()).forEach(function(k){if(keep.indexOf(k)===-1)u.searchParams["delete"](k)});payload.url=u.pathname+(u.searchParams.toString()?"?"+u.searchParams.toString():"")}catch(e){}return payload}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="85601214-0048-4820-bd7f-a569288eccb2" data-before-send="umamiClean"></script><script>document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href^="whatsapp:"]'):null;if(a&&window.umami){window.umami.track("whatsapp")}},true);</script></head>
 <body>
 <nav><a class="brand" href="/"><img src="/assets/img/01.webp" alt="ALMOHANDIS SYSTEMS" height="40"/><b>ALMOHANDIS · SYSTEMS</b></a><a class="pill" href="/" hreflang="ar" lang="ar">العربية</a></nav>
@@ -42,7 +52,20 @@ footer{max-width:1180px;margin:30px auto 40px;padding:0 22px;font-size:15px;opac
 <p class="lead">ALMOHANDIS SYSTEMS: websites, stores, apps and management systems with a professional cinematic design, from idea to launch.</p>
 <div class="btns"><a class="btn p" href="https://wa.me/96565704145">Start your project</a></div>
 <h2>Our <span>digital services</span></h2>
-<div class="grid"><div class="card"><h3>Website Design &amp; Development</h3><p>Company websites and web experiences built around your content.</p></div><div class="card"><h3>Online Stores</h3><p>Product presentation and shopping experiences.</p></div><div class="card"><h3>Mobile Apps</h3><p>Mobile experiences designed around the user journey.</p></div><div class="card"><h3>UI / UX Design</h3><p>Screen design and user flows.</p></div><div class="card"><h3>Business &amp; Management Systems</h3><p>Interfaces for workflows and operations.</p></div><div class="card"><h3>CRM &amp; ERP Systems</h3><p>Customer and business operations interfaces.</p></div><div class="card"><h3>Automation &amp; Integration</h3><p>Tool integrations and repeatable workflows.</p></div><div class="card"><h3>Digital Menus &amp; 3D Experiences</h3><p>Digital menus and interactive visual experiences.</p></div><div class="card"><h3>Brand Identity</h3><p>A consistent visual identity across your project.</p></div><div class="card"><h3>Databases &amp; APIs</h3><p>Data structures and system connections.</p></div><div class="card"><h3>Maintenance &amp; Development</h3><p>Updates and fixes within an agreed scope.</p></div><div class="card"><h3>Custom Software</h3><p>Custom solutions defined after a requirements review.</p></div></div>
+<div class="services-full"><div class="grid services-grid">
+<div class="card"><img src="/assets/img/04.webp" width="412" height="307" alt="" loading="lazy" decoding="async"><div class="t"><h3>Website Design &amp; Development</h3><p>Company websites and web experiences built around your content.</p></div></div>
+<div class="card"><img src="/assets/img/05.webp" width="412" height="307" alt="" loading="lazy" decoding="async"><div class="t"><h3>Online Stores</h3><p>Product presentation and shopping experiences.</p></div></div>
+<div class="card"><img src="/assets/img/06.webp" width="412" height="307" alt="" loading="lazy" decoding="async"><div class="t"><h3>Mobile Apps</h3><p>Mobile experiences designed around the user journey.</p></div></div>
+<div class="card"><img src="/assets/img/07.webp" width="412" height="307" alt="" loading="lazy" decoding="async"><div class="t"><h3>UI / UX Design</h3><p>Screen design and user flows.</p></div></div>
+<div class="card"><img src="/assets/img/08.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Business &amp; Management Systems</h3><p>Interfaces for workflows and operations.</p></div></div>
+<div class="card"><img src="/assets/img/09.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>CRM &amp; ERP Systems</h3><p>Customer and business operations interfaces.</p></div></div>
+<div class="card"><img src="/assets/img/10.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Automation &amp; Integration</h3><p>Tool integrations and repeatable workflows.</p></div></div>
+<div class="card"><img src="/assets/img/11.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Digital Menus &amp; 3D Experiences</h3><p>Digital menus and interactive visual experiences.</p></div></div>
+<div class="card"><img src="/assets/img/12.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Brand Identity</h3><p>A consistent visual identity across your project.</p></div></div>
+<div class="card"><img src="/assets/img/13.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Databases &amp; APIs</h3><p>Data structures and system connections.</p></div></div>
+<div class="card"><img src="/assets/img/14.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Maintenance &amp; Development</h3><p>Updates and fixes within an agreed scope.</p></div></div>
+<div class="card"><img src="/assets/img/15.webp" width="412" height="308" alt="" loading="lazy" decoding="async"><div class="t"><h3>Custom Software</h3><p>Custom solutions defined after a requirements review.</p></div></div>
+</div>
 <section id="facts">
 <h2>Facts about <span>ALMOHANDIS SYSTEMS</span></h2>
 <p class="lead">A stable summary of the company, its services and where it works from.</p>
