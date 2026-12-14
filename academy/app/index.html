@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديميات — منصة Supabase</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:#F5F7FA}
+.wrap{width:min(1100px,94%);margin-inline:auto}
+.bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;padding:10px 0;flex-wrap:wrap}
+.bar a{padding:8px 12px;border-radius:10px;font-weight:700;font-size:14px;color:#3C4E5F}
+.bar a.on{background:#EEF4F9;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;border:0;cursor:pointer;font-size:14.5px}
+.btn.amber{background:var(--amber);color:#2A1B00}.btn.teal{background:var(--teal)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14.5px;margin-bottom:10px;background:#fff}
+label{font-size:13px;font-weight:700;color:#3A4E61;display:block;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #EEF2F6}
+th{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#E4F5EF;color:#12855F}
+.pill.amber{background:#FFF3DE;color:#96610A}.pill.gray{background:#EEF2F6;color:#5D6D7E}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+h1{font-size:22px;color:var(--navy)}h2{font-size:17px;color:var(--navy)}
+.err{color:#C0392B;font-size:13px;margin-bottom:8px}
+.qr{width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SUPA='https://ruezizwrfejtwpuljpvk.supabase.co';
+const KEY='sb_publishable_9jZ83S3RvDPLry7njiFV2A_2IN2I53S';
+const S={tok:localStorage.getItem('sb_tok'),refresh:localStorage.getItem('sb_refresh'),user:JSON.parse(localStorage.getItem('sb_user')||'null'),tenant:JSON.parse(localStorage.getItem('sb_tenant')||'null'),role:localStorage.getItem('sb_role')||''};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('en-US')+' ج.م';
+const go=h=>{location.hash=h};
+
+async function api(path,{method='GET',body,headers={},token,raw}={}){
+  const r=await fetch(SUPA+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+(token||S.tok||KEY),...(body&&!raw?{'Content-Type':'application/json'}:{}),Prefer:'return=representation',...headers},body:raw?body:(body?JSON.stringify(body):undefined)});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}
+  if(!r.ok)throw new Error((d&&(d.message||d.error_description||d.error))||('HTTP '+r.status));
+  return d;
+}
+function saveSession(j){S.tok=j.access_token;S.refresh=j.refresh_token;S.user=j.user;localStorage.setItem('sb_tok',S.tok);localStorage.setItem('sb_refresh',S.refresh);localStorage.setItem('sb_user',JSON.stringify(S.user));}
+function logout(){S.tok=S.refresh=S.user=S.tenant=null;S.role='';['sb_tok','sb_refresh','sb_user','sb_tenant','sb_role'].forEach(k=>localStorage.removeItem(k));go('#/');render();}
+async function signIn(email,pass){const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pass}});saveSession(j);await loadContext();}
+async function signUp(email,pass,name){const j=await api('/auth/v1/signup',{method:'POST',body:{email,password:pass,data:{full_name:name}}});if(j.access_token){saveSession(j);await loadContext();}return j;}
+async function loadContext(){
+  if(!S.tok)return;
+  const m=await api('/rest/v1/memberships?select=role,tenant_id,full_name&limit=1');
+  if(m&&m.length){S.role=m[0].role;S.tenant=await api('/rest/v1/tenants?select=id,name,name_en,logo_letter,vodafone_cash,instapay,whatsapp&id=eq.'+m[0].tenant_id).then(r=>r[0]);
+    localStorage.setItem('sb_tenant',JSON.stringify(S.tenant));localStorage.setItem('sb_role',S.role);}
+}
+const isStaff=()=>['owner','manager','teacher'].includes(S.role);
+
+/* ---------------- views ---------------- */
+function header(){
+  const h=location.hash||'#/';
+  const on=p=>h.startsWith(p)?'on':'';
+  return `<div class="wrap"><div class="bar">
+    <a class="brand" href="#/" style="text-decoration:none"><b style="color:var(--navy)">${S.tenant?esc(S.tenant.name):'منصة الأكاديميات'}</b></a>
+    <a class="${on('#/')}" href="#/">الرئيسية</a>
+    <a class="${on('#/me')}" href="#/me">كورساتي</a>
+    ${isStaff()?`<a class="${on('#/admin')}" href="#/admin">المدفوعات</a><a class="${on('#/finance')}" href="#/finance">المالية</a><a class="${on('#/qr')}" href="#/qr">QR والحضور</a>`:''}
+    <a class="${on('#/verify')}" href="#/verify">تحقق من شهادة</a>
+    <span style="flex:1"></span>
+    ${S.user?`<span class="muted" style="font-size:13px">${esc(S.user.email)}</span><button class="btn sm ghost" onclick="logout()">خروج</button>`:`<a class="btn sm" href="#/login">دخول</a>`}
+  </div></div>`;
+}
+function vLogin(){
+  return `<div class="wrap" style="max-width:460px;padding:30px 0">
+  <div class="card"><h1>دخول</h1><div id="e1" class="err"></div>
+  <label>الإيميل</label><input id="em" type="email" placeholder="you@example.com">
+  <label>كلمة السر</label><input id="pw" type="password">
+  <button class="btn" style="width:100%" onclick="doLogin()">دخول</button>
+  <p class="muted" style="font-size:13px;margin-top:12px">حساب تجريبي: owner-a@test.local / Test1234!</p></div>
+  <div class="card"><h2>حساب جديد (طالب)</h2><div id="e2" class="err"></div>
+  <label>الاسم</label><input id="nm"><label>الإيميل</label><input id="em2" type="email"><label>كلمة السر</label><input id="pw2" type="password">
+  <button class="btn amber" style="width:100%" onclick="doSignup()">إنشاء حساب</button></div></div>`;
+}
+async function doLogin(){try{await signIn($('#em').value.trim(),$('#pw').value);go('#/');render();}catch(e){$('#e1').textContent=e.message}}
+async function doSignup(){try{const j=await signUp($('#em2').value.trim(),$('#pw2').value,$('#nm').value.trim());if(!j.access_token){$('#e2').textContent='اتعمل الحساب — أكد الإيميل الأول ثم سجّل دخول.';return}go('#/');render();}catch(e){$('#e2').textContent=e.message}}
+
+async function vHome(){
+  const deps=await api('/rest/v1/departments?select=id,name,parent_id,icon,color&order=sort_order');
+  const courses=await api('/rest/v1/courses?select=id,title,price,teacher_name,department_id,description');
+  const mains=deps.filter(d=>!d.parent_id);
+  return `<div class="wrap" style="padding:22px 0">
+   <h1>الأقسام</h1>
+   <div class="grid">${mains.map(m=>{const kids=deps.filter(d=>d.parent_id===m.id);
+     return `<a class="card" href="#/dept/${m.id}" style="text-decoration:none"><b style="color:${esc(m.color||'#0E2A47')}">${esc(m.icon)} ${esc(m.name)}</b>
+     <div class="muted" style="font-size:13px">${kids.map(k=>esc(k.name)).join(' · ')||'—'}</div></a>`}).join('')}</div>
+   <h1 style="margin-top:24px">الكورسات</h1>
+   <div class="grid">${courses.map(c=>`<div class="card"><b>${esc(c.title)}</b><div class="muted" style="font-size:13px">${esc(c.teacher_name||'')}</div>
+     <div class="row" style="margin-top:10px"><b>${money(c.price)}</b><span style="flex:1"></span><a class="btn sm" href="#/course/${c.id}">تفاصيل</a></div></div>`).join('')||'<div class="card muted">مفيش كورسات</div>'}</div>
+  </div>`;
+}
+async function vCourse(id){
+  const c=(await api('/rest/v1/courses?select=*&id=eq.'+id))[0];
+  const ls=await api('/rest/v1/lessons?select=id,title,kind,duration,is_free,video_url&course_id=eq.'+id+'&order=sort_order');
+  return `<div class="wrap" style="padding:22px 0;max-width:760px">
+   <a href="#/" class="muted" style="font-size:13px">→ رجوع</a>
+   <div class="card"><h1>${esc(c.title)}</h1><div class="muted">${esc(c.teacher_name||'')} · ${money(c.price)}</div>
+   <p>${esc(c.description||'')}</p>
+   <h2>الدروس (${ls.length})</h2>
+   ${ls.map(l=>`<div class="row" style="border-bottom:1px solid #EEF2F6;padding:8px 0"><span>${esc(l.title)}</span><span style="flex:1"></span><span class="pill gray">${esc(l.kind)}</span><span class="muted">${esc(l.duration||'')}</span></div>`).join('')}
+   <div style="margin-top:14px"><a class="btn amber" href="#/checkout/${id}">اشترك</a></div></div></div>`;
+}
+async function vCheckout(id){
+  if(!S.user)return vLogin();
+  const c=(await api('/rest/v1/courses?select=*&id=eq.'+id))[0];
+  return `<div class="wrap" style="padding:22px 0;max-width:620px"><div class="card">
+   <h1>الدفع</h1><p class="muted">حوّل على فودافون كاش: <b>${esc(S.tenant?.vodafone_cash||'—')}</b> أو إنستاباي: <b>${esc(S.tenant?.instapay||'—')}</b> ثم ارفع صورة التحويل.</p>
+   <div id="pe" class="err"></div>
+   <label>طريقة الدفع</label><select id="pm"><option value="vodafone_cash">فودافون كاش</option><option value="instapay">إنستاباي</option><option value="bank_transfer">تحويل بنكي</option></select>
+   <label>المبلغ</label><input id="amt" value="${c.price}">
+   <label>صورة التحويل</label><input id="pf" type="file" accept="image/*,application/pdf">
+   <button class="btn amber" style="width:100%" onclick="doPay('${id}',${c.price})">إرسال طلب الاشتراك (${money(c.price)})</button>
+   </div></div>`;
+}
+async function doPay(courseId,price){
+  try{
+    const f=$('#pf').files[0];
+    let path=null;
+    if(f){path=`${S.tenant.id}/${S.user.id}/${Date.now()}-${f.name}`;
+      await fetch(`${SUPA}/storage/v1/object/payment-proofs/${path}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+S.tok,'Content-Type':f.type||'application/octet-stream','x-upsert':'true'},body:f});}
+    const p=await api('/rest/v1/payments',{method:'POST',body:{tenant_id:S.tenant.id,user_id:S.user.id,course_id:courseId,amount:Number($('#amt').value||price),method:$('#pm').value,proof_path:path,status:'pending'}});
+    await api('/rest/v1/enrollments',{method:'POST',body:{tenant_id:S.tenant.id,user_id:S.user.id,course_id:courseId,status:'pending'},headers:{Prefer:'resolution=merge-duplicates'}});
+    go('#/me');render();
+  }catch(e){$('#pe').textContent=e.message}
+}
+async function vMe(){
+  if(!S.user)return vLogin();
+  const en=await api(`/rest/v1/enrollments?select=course_id,status,courses(title)&user_id=eq.${S.user.id}`);
+  const pays=await api(`/rest/v1/payments?select=id,course_id,amount,status,method,courses(title)&user_id=eq.${S.user.id}`);
+  const certs=await api(`/rest/v1/certificates?select=code,course_title&user_id=eq.${S.user.id}`);
+  return `<div class="wrap" style="padding:22px 0">
+   <h1>كورساتي</h1>
+   <div class="grid">${en.map(e=>`<div class="card"><b>${esc(e.courses?.title||'')}</b><div><span class="pill ${e.status==='active'?'':'amber'}">${e.status==='active'?'مفعّل':'قيد المراجعة'}</span></div>
+     ${e.status==='active'?`<a class="btn sm teal" style="margin-top:8px" href="#/learn/${e.course_id}">ابدأ</a>`:''}</div>`).join('')||'<div class="card muted">مفيش اشتراكات</div>'}</div>
+   <h1 style="margin-top:20px">مدفوعاتي</h1>
+   <div class="card"><table><tr><th>الكورس</th><th>المبلغ</th><th>الطريقة</th><th>الحالة</th><th>QR</th></tr>
+   ${pays.map(p=>`<tr><td>${esc(p.courses?.title||'')}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td><span class="pill ${p.status==='confirmed'?'':'amber'}">${esc(p.status)}</span></td><td><a href="#/qr/receipt/${p.id}">إيصال</a></td></tr>`).join('')}</table></div>
+   <h1 style="margin-top:20px">شهاداتي</h1>
+   <div class="card">${certs.map(c=>`<div><a href="#/verify?code=${encodeURIComponent(c.code)}">${esc(c.course_title)} — ${esc(c.code)}</a></div>`).join('')||'<span class="muted">مفيش شهادات</span>'}</div>
+  </div>`;
+}
+async function vLearn(courseId){
+  const ls=await api('/rest/v1/lessons?select=id,title,kind,duration,video_url,body&course_id=eq.'+courseId+'&order=sort_order');
+  const pr=await api(`/rest/v1/lesson_progress?select=lesson_id&user_id=eq.${S.user.id}`);
+  const done=new Set(pr.map(p=>p.lesson_id));
+  return `<div class="wrap" style="padding:22px 0;max-width:760px"><div class="card">
+   <h1>الدروس</h1>
+   ${ls.map(l=>`<div class="row" style="border-bottom:1px solid #EEF2F6;padding:9px 0">
+     <span>${done.has(l.id)?'✅':'▫️'} ${esc(l.title)}</span><span style="flex:1"></span>
+     <button class="btn sm ${done.has(l.id)?'ghost':'teal'}" onclick="markDone('${l.id}','${courseId}',${ls.length})">${done.has(l.id)?'إلغاء':'تم'}</button></div>`).join('')}
+  </div></div>`;
+}
+async function markDone(lessonId,courseId,total){
+  try{
+    const has=(await api(`/rest/v1/lesson_progress?select=lesson_id&lesson_id=eq.${lessonId}&user_id=eq.${S.user.id}`)).length;
+    if(has){await api(`/rest/v1/lesson_progress?lesson_id=eq.${lessonId}&user_id=eq.${S.user.id}`,{method:'DELETE'});}
+    else{await api('/rest/v1/lesson_progress',{method:'POST',body:{tenant_id:S.tenant.id,user_id:S.user.id,lesson_id:lessonId}});}
+    const n=(await api(`/rest/v1/lesson_progress?select=lesson_id&user_id=eq.${S.user.id}`)).length;
+    if(n>=total){
+      const c=(await api('/rest/v1/courses?select=title&id=eq.'+courseId))[0];
+      const exists=(await api(`/rest/v1/certificates?select=id&course_id=eq.${courseId}&user_id=eq.${S.user.id}`)).length;
+      if(!exists){const code='ALM-'+new Date().getFullYear()+'-'+Math.floor(1000+Math.random()*9000);
+        await api('/rest/v1/certificates',{method:'POST',body:{tenant_id:S.tenant.id,user_id:S.user.id,course_id:courseId,code,student_name:S.user.email,course_title:c.title,hours:2}});}
+    }
+    render();
+  }catch(e){alert(e.message)}
+}
+async function vAdmin(){
+  if(!isStaff())return '<div class="wrap"><div class="card">مش مصرح</div></div>';
+  const pays=await api('/rest/v1/payments?select=id,amount,method,status,proof_path,user_id,course_id,courses(title)&order=created_at.desc');
+  return `<div class="wrap" style="padding:22px 0"><h1>المدفوعات</h1><div class="card"><table>
+   <tr><th>الكورس</th><th>المبلغ</th><th>الطريقة</th><th>الإثبات</th><th>الحالة</th><th></th></tr>
+   ${pays.map(p=>`<tr><td>${esc(p.courses?.title||'')}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td>${p.proof_path?'📎':'—'}</td>
+   <td><span class="pill ${p.status==='confirmed'?'':'amber'}">${esc(p.status)}</span></td>
+   <td>${p.status==='pending'?`<button class="btn sm teal" onclick="confirmPay('${p.id}','${p.user_id}','${p.course_id}')">تأكيد</button>`:''}</td></tr>`).join('')}
+   </table></div></div>`;
+}
+async function confirmPay(id,userId,courseId){
+  try{
+    await api('/rest/v1/payments?id=eq.'+id,{method:'PATCH',body:{status:'confirmed'}});
+    await api(`/rest/v1/enrollments?tenant_id=eq.${S.tenant.id}&user_id=eq.${userId}&course_id=eq.${courseId}`,{method:'PATCH',body:{status:'active'}});
+    render();
+  }catch(e){alert(e.message)}
+}
+async function vFinance(){
+  if(!isStaff())return '<div class="wrap"><div class="card">مش مصرح</div></div>';
+  const accs=await api('/rest/v1/accounts?select=id,name,kind,opening_balance');
+  const txs=await api('/rest/v1/transactions?select=id,amount,direction,occurred_on,description,accounts(name),categories(name)&order=occurred_on.desc&limit=50');
+  const bal=accs.map(a=>{const ins=txs.filter(t=>t.accounts?.name===a.name&&t.direction==='in').reduce((s,t)=>s+Number(t.amount),0);
+    const out=txs.filter(t=>t.accounts?.name===a.name&&t.direction==='out').reduce((s,t)=>s+Number(t.amount),0);
+    return {...a,balance:Number(a.opening_balance||0)+ins-out}});
+  const income=txs.filter(t=>t.direction==='in').reduce((s,t)=>s+Number(t.amount),0);
+  const expense=txs.filter(t=>t.direction==='out').reduce((s,t)=>s+Number(t.amount),0);
+  return `<div class="wrap" style="padding:22px 0"><h1>المالية</h1>
+   <div class="grid"><div class="card"><div class="muted">دخل</div><b>${money(income)}</b></div>
+   <div class="card"><div class="muted">مصروف</div><b>${money(expense)}</b></div>
+   <div class="card"><div class="muted">صافي</div><b>${money(income-expense)}</b></div></div>
+   <h2 style="margin-top:18px">الحسابات</h2><div class="grid">${bal.map(a=>`<div class="card"><b>${esc(a.name)}</b><div class="muted" style="font-size:12px">${esc(a.kind)}</div><b>${money(a.balance)}</b></div>`).join('')||'<div class="card muted">مفيش حسابات</div>'}</div>
+   <h2 style="margin-top:18px">آخر الحركات</h2><div class="card"><table><tr><th>التاريخ</th><th>الوصف</th><th>الحساب</th><th>النوع</th><th>المبلغ</th></tr>
+   ${txs.map(t=>`<tr><td>${esc(t.occurred_on)}</td><td>${esc(t.description||'')}</td><td>${esc(t.accounts?.name||'')}</td><td>${t.direction==='in'?'دخل':'مصروف'}</td><td>${money(t.amount)}</td></tr>`).join('')}</table></div>
+  </div>`;
+}
+async function vQr(kind,ref){
+  if(!S.user)return vLogin();
+  if(kind==='receipt'){
+    const t=await api('/rest/v1/qr_tokens',{method:'POST',body:{tenant_id:S.tenant.id,kind:'receipt',user_id:S.user.id,ref_id:ref}});
+    const tok=t[0].token, url=location.origin+location.pathname+'#/q/'+tok;
+    return `<div class="wrap" style="padding:22px 0;max-width:520px"><div class="card"><h1>QR الإيصال</h1>
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}">
+      <p class="muted" style="font-size:12px">${esc(url)}</p><a class="btn sm ghost" href="#/me">رجوع</a></div></div>`;
+  }
+  if(kind==='attendance'){
+    const c=await api('/rest/v1/attendance_sessions?select=token,course_id,expires_at&order=starts_at.desc&limit=1');
+    if(!c.length)return '<div class="wrap"><div class="card">مفيش جلسة حضور — اعملها من الزر تحت</div></div>';
+    const url=location.origin+location.pathname+'#/attend/'+c[0].token;
+    return `<div class="wrap" style="padding:22px 0;max-width:520px"><div class="card"><h1>QR الحضور</h1>
+     <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}">
+     <p class="muted" style="font-size:12px">صالح حتى ${esc(c[0].expires_at)}</p>
+     <button class="btn" onclick="newSession('${c[0].course_id}')">جلسة جديدة</button></div></div>`;
+  }
+  return '<div class="wrap"><div class="card">نوع غير معروف</div></div>';
+}
+async function newSession(courseId){
+  try{await api('/rest/v1/attendance_sessions',{method:'POST',body:{tenant_id:S.tenant.id,course_id:courseId,created_by:S.user.id}});render();}catch(e){alert(e.message)}
+}
+async function vAttend(token){
+  if(!S.user)return vLogin();
+  try{const r=await api('/rest/v1/rpc/mark_attendance',{method:'POST',body:{p_session_token:token}});
+    return `<div class="wrap" style="padding:30px 0;max-width:480px"><div class="card"><h1>${r.ok?'تم تسجيل حضورك ✅':'مرفوض'}</h1><p class="muted">${esc(r.course||r.error||'')}</p><a class="btn" href="#/me">كورساتي</a></div></div>`;
+  }catch(e){return `<div class="wrap"><div class="card">${esc(e.message)}</div></div>`}
+}
+async function vQ(token){
+  try{const r=await api('/rest/v1/rpc/resolve_qr',{method:'POST',body:{p_token:token}});
+    if(!r.ok)return `<div class="wrap" style="padding:30px 0"><div class="card"><h1>كود غير صالح</h1><p class="muted">${esc(r.error)}</p></div></div>`;
+    return `<div class="wrap" style="padding:22px 0;max-width:600px"><div class="card"><h1>${esc(r.kind)}</h1><pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r,null,1))}</pre></div></div>`;
+  }catch(e){return `<div class="wrap"><div class="card">${esc(e.message)}</div></div>`}
+}
+async function vVerify(q){
+  const code=new URLSearchParams((q||'').replace(/^\?/,'')).get('code')||'';
+  let res='';
+  if(code){const r=await api('/rest/v1/rpc/verify_certificate',{method:'POST',body:{p_code:code}});
+    res=r.length?`<div class="card"><span class="pill">شهادة صحيحة</span><h2>${esc(r[0].student_name)}</h2><div>${esc(r[0].course_title)} · ${esc(r[0].tenant_name)}</div><div class="muted">${esc(r[0].issued_at)}</div></div>`:`<div class="card"><span class="pill gray">غير موجودة</span></div>`;}
+  return `<div class="wrap" style="padding:22px 0;max-width:520px"><div class="card"><h1>التحقق من شهادة</h1>
+   <input id="vc" value="${esc(code)}" placeholder="ALM-2026-1234"><button class="btn" onclick="go('#/verify?code='+encodeURIComponent(document.getElementById('vc').value));render()">تحقق</button></div>${res}</div>`;
+}
+
+/* ---------------- router ---------------- */
+async function render(){
+  const h=location.hash.replace(/^#/,'')||'/';
+  const [p1,p2,p3]=h.split('/').filter(Boolean);
+  let body='';
+  try{
+    if(!p1)body=await vHome();
+    else if(p1==='login')body=vLogin();
+    else if(p1==='course')body=await vCourse(p2);
+    else if(p1==='checkout')body=await vCheckout(p2);
+    else if(p1==='me')body=await vMe();
+    else if(p1==='learn')body=await vLearn(p2);
+    else if(p1==='admin')body=await vAdmin();
+    else if(p1==='finance')body=await vFinance();
+    else if(p1==='qr')body=await vQr(p2,p3);
+    else if(p1==='attend')body=await vAttend(p2);
+    else if(p1==='q')body=await vQ(p2);
+    else if(p1==='verify')body=await vVerify(h.split('?')[1]);
+    else body='<div class="wrap"><div class="card">404</div></div>';
+  }catch(e){body=`<div class="wrap"><div class="card"><b>خطأ:</b> ${esc(e.message)}</div></div>`}
+  document.getElementById('app').innerHTML=header()+body;
+}
+window.addEventListener('hashchange',render);
+if(S.tok)loadContext().then(render).catch(()=>render()); else render();
+</script>
+</body>
+</html>
