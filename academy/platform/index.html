@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الأكاديميات — أكاديميتك أونلاين باسمك</title>
+<meta name="description" content="منصة إدارة أكاديميات جاهزة: كورسات ودروس، اشتراك بدفع يدوي، شهادات بكود تحقق، مالية، وأكواد QR للحضور وأولياء الأمور.">
+<style>
+:root{--ink:#0F172A;--mut:#5B6B7F;--line:#E6EDF3;--bg:#F7FAFC;--teal:#0E9F8A;--amber:#F59E0B}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:#fff;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:19px}.logo span{color:var(--teal)}
+header .sp{flex:1}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn.teal{background:var(--teal)}.btn.amber{background:var(--amber);color:#3B2503}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:56px 0 34px;background:linear-gradient(180deg,#F2FBFA,#fff)}
+.hero h1{font-size:38px;line-height:1.35;margin:0 0 12px}
+.hero p{font-size:18px;color:var(--mut);margin:0 0 22px;max-width:640px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;background:#E8F7F4;color:#0A7F6E;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+h2{font-size:26px;margin:0 0 8px}
+.sec{padding:44px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.card b{display:block;margin-bottom:6px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:20px;align-items:start}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.shots img{width:100%;display:block;background:#fff}
+.shots figure.tall img{height:300px;object-fit:cover;object-position:top center}
+.shots figcaption{padding:10px 14px;font-size:13px;color:var(--mut)}
+.note{background:#FFF8E8;border:1px solid #FDE68A;border-radius:14px;padding:14px 16px;font-size:14px;color:#7A5A0B}
+footer{padding:28px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:560px){
+  header .wrap{gap:8px;flex-wrap:nowrap}
+  .logo{font-size:15px;white-space:nowrap;flex:0 0 auto}
+  header .btn{padding:8px 12px;font-size:13px}
+  header .btn.ghost{display:none}
+  .hero{padding:32px 0 24px}
+  .hero h1{font-size:26px;line-height:1.45}
+  .hero p{font-size:16px}
+  h2{font-size:21px}
+  .sec{padding:32px 0}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">منصة <span>الأكاديميات</span></div>
+  <div class="sp"></div>
+  <a class="btn ghost" href="#features">الميزات</a>
+  <a class="btn teal" href="../app/">جرّب الديمو</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="pill">جاهزة للتشغيل — نسخة الطبقة الأولى</span>
+  <h1>أكاديميتك أونلاين، باسمك، من غير ما تدفع لبرمجة منصة</h1>
+  <p>كورسات ودروس، تسجيل طلاب، اشتراك بدفع يدوي بتأكيد من لوحة المالك، شهادات بكود تحقق، وحسابات مالية وأكواد QR للحضور وأولياء الأمور — كل ده في مكان واحد.</p>
+  <div class="row">
+    <a class="btn amber" href="../app/">جرّب الديمو الحى</a>
+    <a class="btn ghost" href="#shots">شوف لقطات من المنصة</a>
+  </div>
+</div></section>
+
+<section class="sec" id="features"><div class="wrap">
+  <h2>إيه اللي بتعمله المنصة</h2>
+  <p style="color:var(--mut);margin:0">ستة أجزاء اتبنت واتجربت واحدة واحدة على قاعدة بيانات حقيقية.</p>
+  <div class="grid">
+    <div class="card"><b>١. عزل كامل بين الأكاديميات</b><p>كل أكاديمية بتشوف بياناتها هي بس. العزل متطبق على مستوى قاعدة البيانات نفسها، واتجرب: أكاديمية تحاول تقرا بيانات أكاديمية تانية → مرفوض.</p></div>
+    <div class="card"><b>٢. أقسام وكورسات ودروس</b><p>شجرة أقسام رئيسية وفرعية، كورسات بسعر ومدرس ومستوى، ودروس بترتيب يحدده المالك من اللوحة.</p></div>
+    <div class="card"><b>٣. اشتراك بدفع يدوي</b><p>الطالب يرفع صورة التحويل، والطلب يقف «قيد المراجعة» لحد ما المالك يأكد من اللوحة، وقتها الكورس بيفتح تلقائيًا.</p></div>
+    <div class="card"><b>٤. شهادات بكود تحقق</b><p>الشهادة بتتصدر لما الطالب يخلص دروس الكورس، وليها كود يقدر أي حد يتأكد منه من صفحة عامة.</p></div>
+    <div class="card"><b>٥. مالية الأكاديمية</b><p>خزنة ومحفظة وبنك، وإدخال حركات دخل ومصروف من الشاشة، ورصيد كل حساب وصافي الشهر بيتحسبوا تلقائي.</p></div>
+    <div class="card"><b>٦. أكواد QR</b><p>كود للطالب، كود خاص بولي الأمر يشوف بيه أولاده، كود للإيصال، وكود للحضور بيتسجل بمسح واحد بعد تسجيل الدخول.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="shots"><div class="wrap">
+  <h2>لقطات حقيقية من المنصة</h2>
+  <p style="color:var(--mut);margin:0">مش رسومات — دي شاشات من الديمو الشغال دلوقتي على نفس الرابط.</p>
+  <div class="shots">
+    <figure class="tall"><img src="img/student.png" alt="شاشة كورساتي للطالب"><figcaption>شاشة الطالب: كورساته، مدفوعاته، وشهاداته</figcaption></figure>
+    <figure class="tall"><img src="img/admin.png" alt="شاشة تأكيد المدفوعات للمالك"><figcaption>لوحة المالك: تأكيد الدفع بعد مراجعة صورة التحويل</figcaption></figure>
+    <figure class="tall"><img src="img/finance.png" alt="شاشة المالية"><figcaption>المالية: خزنة وحركات دخل ومصروف ورصيد</figcaption></figure>
+    <figure class="tall"><img src="img/parent.png" alt="كود ولي الأمر"><figcaption>كود QR خاص بولي الأمر بيفتح صفحة أولاده بعد الدخول</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>مين بتفيده</h2>
+  <div class="grid">
+    <div class="card"><b>مدرس أو سنتر صغير</b><p>عايز كورساته تتباع أونلاين من غير ما يدفع لبرمجة موقع.</p></div>
+    <div class="card"><b>أكاديمية متعددة المدرسين</b><p>محتاجة صلاحيات للمالك والمشرف والمدرس والطالب، وكل واحد يشوف اللي يخصه.</p></div>
+    <div class="card"><b>مركز بيشتغل بالحضور</b><p>محتاج يسجل حضور بكود QR ويطلع إيصال لكل دفعة.</p></div>
+  </div>
+</div></section>
+
+
+
+<footer><div class="wrap">
+  منصة الأكاديميات — النسخة الأولى. الديمو على نفس الاستضافة، والبيانات بتتحفظ في قاعدة بيانات حقيقية.
+</div></footer>
+</body>
+</html>
