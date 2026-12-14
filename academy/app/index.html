@@ -84,7 +84,7 @@ function vLogin(){
   <label>الاسم</label><input id="nm"><label>الإيميل</label><input id="em2" type="email"><label>كلمة السر</label><input id="pw2" type="password">
   <button class="btn amber" style="width:100%" onclick="doSignup()">إنشاء حساب</button></div></div>`;
 }
-async function doLogin(){try{await signIn($('#em').value.trim(),$('#pw').value);go('#/');render();}catch(e){$('#e1').textContent=e.message}}
+async function doLogin(){const back=location.hash;try{await signIn($('#em').value.trim(),$('#pw').value);go(back&&back.startsWith('#/q/')?back:'#/');render();}catch(e){const el=$('#e1')||$('#e2');if(el)el.textContent=e.message;}}
 async function doSignup(){try{const j=await signUp($('#em2').value.trim(),$('#pw2').value,$('#nm').value.trim());if(!j.access_token){$('#e2').textContent='اتعمل الحساب — أكد الإيميل الأول ثم سجّل دخول.';return}go('#/');render();}catch(e){$('#e2').textContent=e.message}}
 
 async function vHome(){
