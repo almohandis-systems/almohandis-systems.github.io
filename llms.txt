@@ -1,7 +1,7 @@
 # ALMOHANDIS SYSTEMS — المهندس سيستمز
 
-> شركة حلول برمجية ورقمية في الفيوم، مصر. تصمم وتبني مواقع ومتاجر إلكترونية وتطبيقات موبايل وأنظمة إدارة وERP للشركات، من الفكرة لحد الإطلاق. المؤسس: م. رامي نبيل.
-> ALMOHANDIS SYSTEMS is a software and digital solutions company based in Fayoum, Egypt. It designs and builds websites, online stores, mobile apps, management systems and ERP for businesses, from idea to launch. Founder: Eng. Rami Nabil.
+> شركة حلول برمجية ورقمية مصرية بتشتغل أونلاين مع عملاء في مصر والكويت وحول العالم. تصمم وتبني مواقع ومتاجر إلكترونية وتطبيقات موبايل وأنظمة إدارة وERP للشركات، من الفكرة لحد الإطلاق. المؤسس: م. رامي نبيل.
+> ALMOHANDIS SYSTEMS is an Egyptian software and digital solutions company working online with clients in Egypt, Kuwait and worldwide. It designs and builds websites, online stores, mobile apps, management systems and ERP for businesses, from idea to launch. Founder: Eng. Rami Nabil.
 
 الموقع الرسمي / Official website: https://almohandis-systems.github.io/
 النسخة الإنجليزية / English version: https://almohandis-systems.github.io/en/
@@ -10,8 +10,7 @@
 
 - الاسم / Name: ALMOHANDIS SYSTEMS — المهندس سيستمز
 - المؤسس / Founder: م. رامي نبيل — Eng. Rami Nabil
-- المكان / Location: الفيوم، مصر — Fayoum, Egypt
-- بنشتغل مع عملاء في / Working with clients in: مصر والكويت — Egypt and Kuwait
+- بنشتغل مع عملاء في / Working with clients in: مصر والكويت وحول العالم — Egypt, Kuwait and worldwide
 - اللغات / Languages: العربية والإنجليزية — Arabic and English
 - الأسعار / Pricing: المشاريع تبدأ من 499 دولار، والسعر النهائي بيتحدد حسب نطاق المشروع. Projects start from $499; the final price is set by the project scope.
 - التواصل / Contact: اتصال وواتساب +20 101 337 6681 — واتساب +965 6570 4145 (Calls and WhatsApp +20 101 337 6681 — WhatsApp +965 6570 4145)
@@ -23,6 +22,7 @@
 - [Home (English)](https://almohandis-systems.github.io/en/): company overview, the 12 services, FAQ and a facts summary.
 - [تطبيق نُور](https://almohandis-systems.github.io/apps/noor/) / [Noor app](https://almohandis-systems.github.io/en/apps/noor/): تطبيق إسلامي مجاني (قرآن، أذكار، سبحة، قبلة، تقويم هجري، أسماء الله الحسنى، حاسبة زكاة).
 - [تطبيق رعاية الفيوم](https://almohandis-systems.github.io/apps/reaya/) / [Reaya Fayoum](https://almohandis-systems.github.io/en/apps/reaya/): دليل خصومات طبية في الفيوم.
+- [منصة أكاديمية جاهزة](https://almohandis-systems.github.io/academy/) · [الباكدجات والأسعار](https://almohandis-systems.github.io/academy/pricing.html): منصة تعليمية كاملة (LMS) بأقسام وكورسات ودروس، تسجيل طلاب، دفع فودافون كاش وإنستاباي، شهادات برقم تحقق، ولوحة تحكم — تُسلَّم في 48 ساعة. / A complete academy platform (LMS) delivered in 48 hours.
 - [نظام ERP ومحاسبة](https://almohandis-systems.github.io/apps/erp/) / [ERP and accounting system](https://almohandis-systems.github.io/en/apps/erp/): حسابات وقيود وخزينة وبنوك، مبيعات ومشتريات ومخازن، إنتاج وشحن، لمجموعات الشركات والمصانع.
 
 ## الخدمات / Services
