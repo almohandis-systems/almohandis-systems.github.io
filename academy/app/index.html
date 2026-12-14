@@ -137,6 +137,14 @@ async function doPay(courseId,price){
 }
 async function vMe(){
   if(!S.user)return vLogin();
+  let parentBlock='';
+  try{
+    const pt=await api('/rest/v1/rpc/my_parent_token',{method:'POST',body:{}});
+    if(pt&&pt.ok){const link=location.origin+location.pathname+'#/q/'+pt.token;
+      parentBlock=`<h1 style="margin-top:20px">كود ولي الأمر</h1><div class="card"><p class="muted" style="font-size:13px">الكود ده ليك انت بس — بيفتح صفحة أولادك بعد تسجيل دخولك.</p>
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(link)}">
+      <div class="muted" style="font-size:11px;word-break:break-all">${esc(link)}</div></div>`;}
+  }catch(e){}
   const en=await api(`/rest/v1/enrollments?select=course_id,status,courses(title)&user_id=eq.${S.user.id}`);
   const pays=await api(`/rest/v1/payments?select=id,course_id,amount,status,method,courses(title)&user_id=eq.${S.user.id}`);
   const certs=await api(`/rest/v1/certificates?select=code,course_title&user_id=eq.${S.user.id}`);
@@ -149,6 +157,7 @@ async function vMe(){
    ${pays.map(p=>`<tr><td>${esc(p.courses?.title||'')}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td><span class="pill ${p.status==='confirmed'?'':'amber'}">${esc(p.status)}</span></td><td><a href="#/qr/receipt/${p.id}">إيصال</a></td></tr>`).join('')}</table></div>
    <h1 style="margin-top:20px">شهاداتي</h1>
    <div class="card">${certs.map(c=>`<div><a href="#/verify?code=${encodeURIComponent(c.code)}">${esc(c.course_title)} — ${esc(c.code)}</a></div>`).join('')||'<span class="muted">مفيش شهادات</span>'}</div>
+   ${parentBlock}
   </div>`;
 }
 async function vLearn(courseId){
@@ -197,20 +206,46 @@ async function confirmPay(id,userId,courseId){
 async function vFinance(){
   if(!isStaff())return '<div class="wrap"><div class="card">مش مصرح</div></div>';
   const accs=await api('/rest/v1/accounts?select=id,name,kind,opening_balance');
-  const txs=await api('/rest/v1/transactions?select=id,amount,direction,occurred_on,description,accounts(name),categories(name)&order=occurred_on.desc&limit=50');
-  const bal=accs.map(a=>{const ins=txs.filter(t=>t.accounts?.name===a.name&&t.direction==='in').reduce((s,t)=>s+Number(t.amount),0);
-    const out=txs.filter(t=>t.accounts?.name===a.name&&t.direction==='out').reduce((s,t)=>s+Number(t.amount),0);
+  const txs=await api('/rest/v1/transactions?select=id,amount,direction,occurred_on,description,account_id,accounts(name)&order=occurred_on.desc&limit=50');
+  const bal=accs.map(a=>{const ins=txs.filter(t=>t.account_id===a.id&&t.direction==='in').reduce((s,t)=>s+Number(t.amount),0);
+    const out=txs.filter(t=>t.account_id===a.id&&t.direction==='out').reduce((s,t)=>s+Number(t.amount),0);
     return {...a,balance:Number(a.opening_balance||0)+ins-out}});
   const income=txs.filter(t=>t.direction==='in').reduce((s,t)=>s+Number(t.amount),0);
   const expense=txs.filter(t=>t.direction==='out').reduce((s,t)=>s+Number(t.amount),0);
+  const accOpts=accs.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
   return `<div class="wrap" style="padding:22px 0"><h1>المالية</h1>
    <div class="grid"><div class="card"><div class="muted">دخل</div><b>${money(income)}</b></div>
    <div class="card"><div class="muted">مصروف</div><b>${money(expense)}</b></div>
    <div class="card"><div class="muted">صافي</div><b>${money(income-expense)}</b></div></div>
-   <h2 style="margin-top:18px">الحسابات</h2><div class="grid">${bal.map(a=>`<div class="card"><b>${esc(a.name)}</b><div class="muted" style="font-size:12px">${esc(a.kind)}</div><b>${money(a.balance)}</b></div>`).join('')||'<div class="card muted">مفيش حسابات</div>'}</div>
+   <h2 style="margin-top:18px">الحسابات</h2><div class="grid">${bal.map(a=>`<div class="card"><b>${esc(a.name)}</b><div class="muted" style="font-size:12px">${esc(a.kind)}</div><b>${money(a.balance)}</b></div>`).join('')||'<div class="card muted">مفيش حسابات — ضيف حساب من الفورم تحت</div>'}</div>
+   ${accs.length?`<h2 style="margin-top:18px">إضافة حركة</h2><div class="card"><div id="fe" class="err"></div>
+     <label>الحساب</label><select id="fx-acc">${accOpts}</select>
+     <label>النوع</label><select id="fx-dir"><option value="in">دخل</option><option value="out">مصروف</option></select>
+     <label>المبلغ</label><input id="fx-amt" type="number" min="1" step="0.01" placeholder="500">
+     <label>الوصف</label><input id="fx-desc" placeholder="مثال: إيجار قاعة">
+     <label>التاريخ</label><input id="fx-date" type="date" value="${new Date().toISOString().slice(0,10)}">
+     <button class="btn teal" onclick="addTx()">سجّل الحركة</button></div>`
+   :`<h2 style="margin-top:18px">إنشاء حساب</h2><div class="card"><div id="ae" class="err"></div>
+     <label>اسم الحساب</label><input id="fa-name" placeholder="خزنة / محفظة فودافون / بنك">
+     <label>النوع</label><select id="fa-kind"><option value="cash">خزنة</option><option value="wallet">محفظة</option><option value="bank">بنك</option></select>
+     <label>رصيد افتتاحي</label><input id="fa-bal" type="number" value="0">
+     <button class="btn teal" onclick="addAccount()">إنشاء الحساب</button></div>`}
    <h2 style="margin-top:18px">آخر الحركات</h2><div class="card"><table><tr><th>التاريخ</th><th>الوصف</th><th>الحساب</th><th>النوع</th><th>المبلغ</th></tr>
-   ${txs.map(t=>`<tr><td>${esc(t.occurred_on)}</td><td>${esc(t.description||'')}</td><td>${esc(t.accounts?.name||'')}</td><td>${t.direction==='in'?'دخل':'مصروف'}</td><td>${money(t.amount)}</td></tr>`).join('')}</table></div>
+   ${txs.map(t=>`<tr><td>${esc(t.occurred_on)}</td><td>${esc(t.description||'')}</td><td>${esc(t.accounts?.name||'')}</td><td>${t.direction==='in'?'دخل':'مصروف'}</td><td>${money(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">مفيش حركات</td></tr>'}</table></div>
   </div>`;
+}
+async function addAccount(){
+  try{
+    await api('/rest/v1/accounts',{method:'POST',body:{tenant_id:S.tenant.id,name:$('#fa-name').value.trim(),kind:$('#fa-kind').value,opening_balance:Number($('#fa-bal').value||0)}});
+    render();
+  }catch(e){$('#ae').textContent=e.message}
+}
+async function addTx(){
+  try{
+    const r=await api('/rest/v1/rpc/add_transaction',{method:'POST',body:{p_account:$('#fx-acc').value,p_direction:$('#fx-dir').value,p_amount:Number($('#fx-amt').value),p_description:$('#fx-desc').value,p_occurred:$('#fx-date').value||null}});
+    if(!r.ok)throw new Error(r.error);
+    render();
+  }catch(e){$('#fe').textContent=e.message}
 }
 async function vQr(kind,ref){
   if(!S.user)return vLogin();
