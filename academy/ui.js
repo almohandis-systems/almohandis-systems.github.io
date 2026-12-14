@@ -103,15 +103,16 @@
     var path = A.deptPath(id);
     var kids = A.childrenOf(id);
     var list = A.coursesOf(id);
-    var crumbs = path.map(function (x, i) {
-      var nm = e(A.isEn() ? x.nameEn : x.name);
-      return i === path.length - 1 ? '<b>' + nm + '</b>' : '<a class="btn-link" href="#/dept/' + x.id + '">' + nm + '</a>';
-    }).join(' <span class="muted">‹</span> ');
+    var crumbs = path.length > 1
+      ? path.slice(0, -1).map(function (x) {
+          return '<a class="btn-link" href="#/dept/' + x.id + '">' + e(A.isEn() ? x.nameEn : x.name) + '</a>';
+        }).join(' <span class="muted">‹</span> ')
+      : '<a class="btn-link" href="#/courses">' + A.t('courses') + '</a>';
     var chips = kids.map(function (k) {
       var kn = A.coursesOf(k.id).length;
       return '<a class="subchip" data-tilt href="#/dept/' + k.id + '" style="--dc:' + (k.color || '#0E2A47') + '">' +
         '<span class="sc-ico">' + e(k.icon) + '</span>' + e(A.isEn() ? k.nameEn : k.name) +
-        '<span class="tiny muted">' + kn + '</span></a>';
+        '<span class="tiny muted">' + kn + ' ' + (A.isEn() ? 'courses' : 'كورس') + '</span></a>';
     }).join('');
     return '<div style="margin-bottom:10px">' + crumbs + '</div>' +
       '<h1 class="h1">' + e(A.isEn() ? d.nameEn : d.name) + '</h1>' +
