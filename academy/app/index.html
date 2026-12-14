@@ -250,8 +250,9 @@ async function addTx(){
 async function vQr(kind,ref){
   if(!S.user)return vLogin();
   if(kind==='receipt'){
-    const t=await api('/rest/v1/qr_tokens',{method:'POST',body:{tenant_id:S.tenant.id,kind:'receipt',user_id:S.user.id,ref_id:ref}});
-    const tok=t[0].token, url=location.origin+location.pathname+'#/q/'+tok;
+    const r=await api('/rest/v1/rpc/my_receipt_token',{method:'POST',body:{p_payment:ref}});
+    if(!r.ok)throw new Error(r.error);
+    const tok=r.token, url=location.origin+location.pathname+'#/q/'+tok;
     return `<div class="wrap" style="padding:22px 0;max-width:520px"><div class="card"><h1>QR الإيصال</h1>
       <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}">
       <p class="muted" style="font-size:12px">${esc(url)}</p><a class="btn sm ghost" href="#/me">رجوع</a></div></div>`;
