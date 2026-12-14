@@ -242,10 +242,27 @@ async function vAttend(token){
   }catch(e){return `<div class="wrap"><div class="card">${esc(e.message)}</div></div>`}
 }
 async function vQ(token){
-  try{const r=await api('/rest/v1/rpc/resolve_qr',{method:'POST',body:{p_token:token}});
-    if(!r.ok)return `<div class="wrap" style="padding:30px 0"><div class="card"><h1>كود غير صالح</h1><p class="muted">${esc(r.error)}</p></div></div>`;
-    return `<div class="wrap" style="padding:22px 0;max-width:600px"><div class="card"><h1>${esc(r.kind)}</h1><pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r,null,1))}</pre></div></div>`;
-  }catch(e){return `<div class="wrap"><div class="card">${esc(e.message)}</div></div>`}
+  let pub;
+  try{pub=await api('/rest/v1/rpc/qr_public_info',{method:'POST',body:{p_token:token}});}catch(e){pub={ok:false,error:e.message}}
+  if(!pub.ok)return `<div class="wrap" style="padding:30px 0;max-width:520px"><div class="card"><h1>كود غير صالح</h1><p class="muted">${esc(pub.error)}</p></div></div>`;
+  if(!S.user)return `<div class="wrap" style="padding:30px 0;max-width:520px">
+    <div class="card"><h1>${esc(pub.academy||'')}</h1><p class="muted">الكود ده بيخص ${esc(pub.kind)}. سجّل دخول عشان تشوف البيانات — المسح لوحده مش صلاحية.</p></div>
+    <div class="card"><h2>تسجيل دخول</h2><div id="e1" class="err"></div>
+      <label>الإيميل</label><input id="em" type="email"><label>كلمة السر</label><input id="pw" type="password">
+      <button class="btn" style="width:100%" onclick="doLogin()">دخول</button></div></div>`;
+  let r;
+  try{r=await api('/rest/v1/rpc/resolve_qr',{method:'POST',body:{p_token:token}});}catch(e){r={ok:false,error:e.message}}
+  if(!r.ok)return `<div class="wrap" style="padding:30px 0;max-width:520px"><div class="card"><h1>مش مصرح</h1>
+    <p class="muted">${r.error==='forbidden'?'الحساب ده مش مربوط بالكود. مفيش بيانات هتتعرض.':'سجّل دخول بحساب له حق الوصول.'}</p>
+    <a class="btn ghost" href="#/">رجوع</a></div></div>`;
+  const rows=(k)=>Array.isArray(r[k])?r[k].map(x=>`<div class="row" style="border-bottom:1px solid #EEF2F6;padding:7px 0"><span>${esc(x.title||x.course||x.name||'')}</span><span style="flex:1"></span><span class="pill gray">${esc(x.status||x.amount||'')}</span></div>`).join(''):'';
+  return `<div class="wrap" style="padding:22px 0;max-width:600px"><div class="card">
+    <h1>${esc(pub.academy||'')}</h1><div class="muted">${esc(r.kind)} ${r.name?'· '+esc(r.name):''}</div>
+    ${r.courses?`<h2 style="margin-top:14px">الكورسات</h2>${rows('courses')||'<span class="muted">لا يوجد</span>'}`:''}
+    ${r.payments?`<h2 style="margin-top:14px">المدفوعات</h2>${rows('payments')||'<span class="muted">لا يوجد</span>'}`:''}
+    ${r.certificates?`<h2 style="margin-top:14px">الشهادات</h2>${rows('certificates')||'<span class="muted">لا يوجد</span>'}`:''}
+    ${r.children?`<h2 style="margin-top:14px">الأولاد</h2>${r.children.map(c=>`<div class="row" style="border-bottom:1px solid #EEF2F6;padding:7px 0"><span>${esc(c.name)}</span><span style="flex:1"></span><span class="pill">مدفوع ${c.paid}</span><span class="pill amber">مستحق ${c.due}</span></div>`).join('')||'<span class="muted">لا يوجد</span>'}`:''}
+    <div style="margin-top:14px"><a class="btn ghost" href="#/">رجوع</a></div></div></div>`;
 }
 async function vVerify(q){
   const code=new URLSearchParams((q||'').replace(/^\?/,'')).get('code')||'';
