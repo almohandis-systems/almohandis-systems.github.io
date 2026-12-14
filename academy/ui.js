@@ -34,10 +34,12 @@
   /* ---------------- course card ---------------- */
   function card(c) {
     var d = A.dept(c.deptId);
+    var pathNames = A.deptPath(c.deptId).map(function (x) { return A.isEn() ? x.nameEn : x.name; });
+    var label = pathNames.length > 1 ? pathNames[pathNames.length - 1] : (pathNames[0] || '');
     var isEnr = A.enrolled(c.id);
     var pend = D().user && D().payments.some(function (p) { return p.studentId === D().user.id && p.courseId === c.id && p.status === 'pending'; });
-    return '<div class="ccard">' +
-      '<a href="#/course/' + c.id + '"><div class="cover ' + coverCls(c) + '"><span class="lvl">' + e(d ? (A.isEn() ? d.nameEn : d.name) : '') + '</span><span class="big-letter">' + e(d ? d.icon : 'د') + '</span></div></a>' +
+    return '<div class="ccard" data-tilt>'+
+      '<a href="#/course/' + c.id + '"><div class="cover ' + coverCls(c) + '"><span class="lvl">' + e(label) + '</span><span class="big-letter">' + e(d ? d.icon : 'د') + '</span></div></a>' +
       '<div class="body">' +
       '<h3><a href="#/course/' + c.id + '">' + e(c.title) + '</a></h3>' +
       '<div class="meta"><span>' + e(c.teacher) + '</span><span>' + c.lessons.length + ' ' + A.t('lessons') + '</span><span>' + A.hoursOf(c) + ' ' + A.t('hours') + '</span></div>' +
@@ -54,13 +56,15 @@
   /* ---------------- views ---------------- */
   function vHome() {
     var d = D();
-    var depts = d.departments.map(function (x) {
+    var depts = A.mainDepts().map(function (x) {
       var n = A.coursesOf(x.id).length;
-      return '<a class="deptcard" href="#/dept/' + x.id + '">' +
-        '<span class="di mono-badge">' + e(x.icon) + '</span>' +
+      var kids = A.childrenOf(x.id);
+      var kidTxt = kids.slice(0, 4).map(function (k) { return A.isEn() ? k.nameEn : k.name; }).join(' · ');
+      return '<a class="deptcard" data-tilt href="#/dept/' + x.id + '" style="--dc:' + x.color + '">' +
+        '<span class="di mono-badge" style="background:' + x.color + '1f;color:' + x.color + '">' + e(x.icon) + '</span>' +
         '<b>' + e(A.isEn() ? x.nameEn : x.name) + '</b>' +
-        '<span class="tiny muted">' + e(x.desc) + '</span>' +
-        '<span class="pill gray" style="margin-top:8px">' + n + ' ' + A.t('courses') + '</span></a>';
+        '<span class="tiny muted">' + e(kidTxt || x.desc) + '</span>' +
+        '<span class="pill gray" style="margin-top:8px">' + n + ' ' + (A.isEn() ? 'courses' : 'كورس') + ' · ' + kids.length + ' ' + (A.isEn() ? 'sections' : 'قسم') + '</span></a>';
     }).join('');
 
     return '<div class="panel hero-app">' +
@@ -96,11 +100,26 @@
 
   function vDept(id) {
     var d = A.dept(id); if (!d) return notFound();
+    var path = A.deptPath(id);
+    var kids = A.childrenOf(id);
     var list = A.coursesOf(id);
-    return '<a class="btn-link" href="#/courses" style="display:inline-block;margin-bottom:12px">→ ' + A.t('courses') + '</a>' +
+    var crumbs = path.map(function (x, i) {
+      var nm = e(A.isEn() ? x.nameEn : x.name);
+      return i === path.length - 1 ? '<b>' + nm + '</b>' : '<a class="btn-link" href="#/dept/' + x.id + '">' + nm + '</a>';
+    }).join(' <span class="muted">‹</span> ');
+    var chips = kids.map(function (k) {
+      var kn = A.coursesOf(k.id).length;
+      return '<a class="subchip" data-tilt href="#/dept/' + k.id + '" style="--dc:' + (k.color || '#0E2A47') + '">' +
+        '<span class="sc-ico">' + e(k.icon) + '</span>' + e(A.isEn() ? k.nameEn : k.name) +
+        '<span class="tiny muted">' + kn + '</span></a>';
+    }).join('');
+    return '<div style="margin-bottom:10px">' + crumbs + '</div>' +
       '<h1 class="h1">' + e(A.isEn() ? d.nameEn : d.name) + '</h1>' +
-      '<p class="muted" style="margin-top:-6px">' + e(d.desc) + '</p>' +
-      '<div class="grid-courses" style="margin-top:16px">' + list.map(card).join('') + '</div>';
+      '<p class="muted" style="margin-top:-6px">' + e(d.desc || '') + '</p>' +
+      (kids.length ? '<div class="subgrid" style="margin-top:14px">' + chips + '</div>' : '') +
+      (list.length
+        ? '<h2 style="font-size:19px;color:var(--navy);margin:26px 0 12px">' + A.t('courses') + '</h2><div class="grid-courses">' + list.map(card).join('') + '</div>'
+        : '<div class="panel center" style="margin-top:20px;padding:34px"><div class="muted">' + (A.isEn() ? 'No courses in this section yet.' : 'مفيش كورسات في القسم ده لسه.') + '</div></div>');
   }
 
   function vCourse(id) {
@@ -122,7 +141,7 @@
       '<div class="panel" style="padding:0;overflow:hidden;margin-bottom:16px">' +
       '<div class="cover ' + coverCls(c) + '" style="height:160px"><span class="lvl">' + e(c.level) + '</span><span class="big-letter">' + e(d ? d.icon : 'د') + '</span></div>' +
       '<div style="padding:20px">' +
-      '<span class="pill amber">' + e(d ? (A.isEn() ? d.nameEn : d.name) : '') + '</span>' +
+      '<span class="pill amber">' + e(A.deptPath(c.deptId).map(function (x) { return A.isEn() ? x.nameEn : x.name; }).join(' › ')) + '</span>' +
       '<h1 style="font-size:23px;color:var(--navy);margin:10px 0 6px">' + e(c.title) + '</h1>' +
       '<div class="muted small">' + e(c.teacher) + ' · ' + c.lessons.length + ' ' + A.t('lessons') + ' · ' + A.hoursOf(c) + ' ' + A.t('hours') + '</div>' +
       '<p style="margin-top:12px">' + e(c.desc) + '</p>' +

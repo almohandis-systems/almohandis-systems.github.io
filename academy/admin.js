@@ -77,26 +77,46 @@ window.Admin = (function () {
 
   /* ---------- departments ---------- */
   function departments() {
-    var list = D().departments.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    var rows = list.map(function (d, i) {
-      var n = A.coursesOf(d.id).length;
-      return '<tr><td><b>' + d.icon + ' ' + e(d.name) + '</b><div class="tiny muted">' + e(d.desc) + '</div></td>' +
-        '<td>' + n + '</td>' +
-        '<td>' + (d.hidden ? '<span class="pill gray">مخفي</span>' : '<span class="pill">ظاهر</span>') + '</td>' +
+    var mains = D().departments.filter(function (d) { return !d.parentId; }).sort(A.byOrder);
+    var rows = '';
+    mains.forEach(function (m, mi) {
+      var kids = A.childrenOf(m.id);
+      rows += '<tr style="background:#F8FBFD"><td><b style="color:' + m.color + '">' + e(m.icon) + ' ' + e(m.name) + '</b>' +
+        '<div class="tiny muted">' + e(m.desc || '') + '</div></td>' +
+        '<td>' + A.coursesOf(m.id).length + '</td><td>' + kids.length + '</td>' +
+        '<td>' + (m.hidden ? '<span class="pill gray">مخفي</span>' : '<span class="pill">ظاهر</span>') + '</td>' +
         '<td style="white-space:nowrap">' +
-        '<button class="btn sm ghost" data-act="a-dept-up" data-id="' + d.id + '" ' + (i === 0 ? 'disabled' : '') + '>↑</button> ' +
-        '<button class="btn sm ghost" data-act="a-dept-down" data-id="' + d.id + '" ' + (i === list.length - 1 ? 'disabled' : '') + '>↓</button> ' +
-        '<button class="btn sm ghost" data-act="a-dept-hide" data-id="' + d.id + '">' + (d.hidden ? 'إظهار' : 'إخفاء') + '</button> ' +
-        '<button class="btn sm ghost" data-act="a-dept-del" data-id="' + d.id + '">حذف</button>' +
+        '<button class="btn sm ghost" data-act="a-dept-up" data-id="' + m.id + '" ' + (mi === 0 ? 'disabled' : '') + '>↑</button> ' +
+        '<button class="btn sm ghost" data-act="a-dept-down" data-id="' + m.id + '" ' + (mi === mains.length - 1 ? 'disabled' : '') + '>↓</button> ' +
+        '<button class="btn sm ghost" data-act="a-dept-hide" data-id="' + m.id + '">' + (m.hidden ? 'إظهار' : 'إخفاء') + '</button> ' +
+        '<button class="btn sm ghost" data-act="a-dept-del" data-id="' + m.id + '">حذف</button>' +
         '</td></tr>';
-    }).join('');
+      kids.forEach(function (k, ki) {
+        rows += '<tr><td style="padding-inline-start:34px"><span style="color:' + (k.color || m.color) + '">↳ ' + e(k.icon) + '</span> ' + e(k.name) + '</td>' +
+          '<td>' + A.coursesOf(k.id).length + '</td><td>—</td>' +
+          '<td>' + (k.hidden ? '<span class="pill gray">مخفي</span>' : '<span class="pill">ظاهر</span>') + '</td>' +
+          '<td style="white-space:nowrap">' +
+          '<button class="btn sm ghost" data-act="a-dept-up" data-id="' + k.id + '" ' + (ki === 0 ? 'disabled' : '') + '>↑</button> ' +
+          '<button class="btn sm ghost" data-act="a-dept-down" data-id="' + k.id + '" ' + (ki === kids.length - 1 ? 'disabled' : '') + '>↓</button> ' +
+          '<button class="btn sm ghost" data-act="a-dept-hide" data-id="' + k.id + '">' + (k.hidden ? 'إظهار' : 'إخفاء') + '</button> ' +
+          '<button class="btn sm ghost" data-act="a-dept-del" data-id="' + k.id + '">حذف</button>' +
+          '</td></tr>';
+      });
+    });
 
-    return '<div class="panel" style="margin-bottom:14px"><h3 style="font-size:16px;color:var(--navy);margin-bottom:10px">الأقسام</h3>' +
-      '<div style="overflow-x:auto"><table><thead><tr><th>القسم</th><th>كورسات</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+    var parents = '<option value="">— قسم رئيسي جديد —</option>' +
+      mains.map(function (m) { return '<option value="' + m.id + '">داخل: ' + e(m.name) + '</option>'; }).join('');
+
+    return '<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<h3 style="font-size:16px;color:var(--navy);margin:0">شجرة الأقسام (' + D().departments.length + ')</h3>' +
+      '<span class="pill gray">' + mains.length + ' أقسام رئيسية</span></div>' +
+      '<div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>القسم</th><th>كورسات</th><th>فرعية</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
       '<div class="panel"><h3 style="font-size:16px;color:var(--navy);margin-bottom:10px">إضافة قسم</h3>' +
       '<form data-form="add-dept"><div class="row2">' +
       '<div class="field"><label>اسم القسم</label><input id="dp-name" placeholder="مثال: دورات الحاسوب"></div>' +
-      '<div class="field"><label>أيقونة (إيموجي)</label><input id="dp-icon" placeholder="💻" value="📘"></div></div>' +
+      '<div class="field"><label>تحت قسم</label><select id="dp-parent">' + parents + '</select></div></div>' +
+      '<div class="row2"><div class="field"><label>أيقونة (حرف أو إيموجي)</label><input id="dp-icon" placeholder="ج" value="ج"></div>' +
+      '<div class="field"><label>اللون</label><input id="dp-color" type="color" value="#0E2A47" style="height:46px;padding:4px"></div></div>' +
       '<div class="field"><label>وصف قصير</label><input id="dp-desc" placeholder="ابتدائي · إعدادي · ثانوي"></div>' +
       '<button class="btn teal" type="submit">أضف القسم</button></form></div>';
   }
@@ -114,7 +134,7 @@ window.Admin = (function () {
         '<button class="btn sm ghost" data-act="a-course-del" data-id="' + c.id + '">حذف</button></td></tr>';
     }).join('');
 
-    var opts = D().departments.map(function (d) { return '<option value="' + d.id + '">' + e(d.name) + '</option>'; }).join('');
+    var opts = D().departments.sort(A.byOrder).map(function (d) { return '<option value="' + d.id + '">' + (d.parentId ? '— ' : '') + e(d.name) + '</option>'; }).join('');
 
     return '<div class="panel" style="margin-bottom:14px"><h3 style="font-size:16px;color:var(--navy);margin-bottom:10px">الكورسات (' + D().courses.length + ')</h3>' +
       '<div style="overflow-x:auto"><table><thead><tr><th>الكورس</th><th>القسم</th><th>السعر</th><th>دروس</th><th>طلاب</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
@@ -294,10 +314,12 @@ window.Admin = (function () {
     if (act === 'a-dept-hide') { var dp = A.dept(id); dp.hidden = !dp.hidden; A.save(); App.render(); return true; }
     if (act === 'a-dept-del') {
       if (A.coursesOf(id).length) { alert('القسم فيه كورسات — انقلها أو احذفها الأول.'); return true; }
+      if (A.childrenOf(id).length) { alert('القسم فيه أقسام فرعية — احذفها الأول.'); return true; }
       d.departments = d.departments.filter(function (x) { return x.id !== id; }); A.save(); App.render(); return true;
     }
     if (act === 'a-dept-up' || act === 'a-dept-down') {
-      var list = d.departments.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      var me = A.dept(id);
+      var list = d.departments.filter(function (x) { return (x.parentId || null) === ((me && me.parentId) || null); }).sort(A.byOrder);
       var idx = list.findIndex(function (x) { return x.id === id; });
       var swap = act === 'a-dept-up' ? idx - 1 : idx + 1;
       if (swap >= 0 && swap < list.length) {
@@ -368,7 +390,17 @@ window.Admin = (function () {
     if (f === 'add-dept') {
       var name = (document.getElementById('dp-name').value || '').trim();
       if (name.length < 2) { alert('اكتب اسم القسم.'); return true; }
-      d.departments.push({ id: A.uid('d'), name: name, nameEn: name, icon: (document.getElementById('dp-icon').value || 'ج'), desc: (document.getElementById('dp-desc').value || ''), order: d.departments.length + 1, hidden: false });
+      var parent = document.getElementById('dp-parent').value || null;
+      var siblings = d.departments.filter(function (x) { return (x.parentId || null) === parent; });
+      var color = (document.getElementById('dp-color').value || '#0E2A47');
+      d.departments.push({
+        id: A.uid('d'), name: name, nameEn: name,
+        icon: (document.getElementById('dp-icon').value || 'ج'),
+        color: parent ? (A.dept(parent) || {}).color || color : color,
+        parentId: parent,
+        desc: (document.getElementById('dp-desc').value || ''),
+        order: siblings.length + 1, hidden: false
+      });
       A.save(); App.render(); return true;
     }
     if (f === 'add-course') {

@@ -332,3 +332,77 @@ input[type=file]::file-selector-button{background:var(--navy);color:#fff;border:
 }
 .card .ico svg{width:24px;height:24px}
 .who .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);display:block;margin:0 auto 8px}
+
+/* ================= 3D interaction system ================= */
+:root{--spring:cubic-bezier(.2,1.35,.3,1);--ease-out:cubic-bezier(.22,.61,.36,1)}
+.btn{position:relative;overflow:hidden;isolation:isolate;will-change:transform;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 0 -2px rgba(9,30,50,.30),0 14px 26px -12px rgba(9,30,50,.55);
+  transition:transform .3s var(--spring),box-shadow .28s var(--ease-out),background-color .2s ease}
+.btn:hover{transform:translateY(-2px) scale(1.035);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 0 -2px rgba(9,30,50,.32),0 20px 34px -14px rgba(9,30,50,.6),0 0 26px rgba(242,169,59,.32)}
+.btn:active{transform:translateY(2px) scale(1.06);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.28),0 2px 8px -4px rgba(0,0,0,.5),0 0 30px rgba(242,169,59,.55)}
+.btn.ghost:hover{box-shadow:inset 0 1px 0 #fff,0 6px 0 -2px rgba(9,30,50,.12),0 16px 28px -16px rgba(9,30,50,.35)}
+.btn.ghost:active{box-shadow:inset 0 2px 6px rgba(9,30,50,.14),0 1px 4px rgba(0,0,0,.12)}
+.btn .ripple{position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.55);
+  transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:-1;animation:ripple .62s var(--ease-out) forwards}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(22);opacity:0}}
+
+/* tilt cards */
+[data-tilt]{transform-style:preserve-3d;transition:transform .45s var(--ease-out),box-shadow .35s var(--ease-out);
+  will-change:transform}
+[data-tilt].tilting{transition:transform .08s linear,box-shadow .3s ease}
+[data-depth]{transform:translateZ(16px);transition:transform .45s var(--ease-out)}
+[data-tilt].tilting [data-depth]{transition:transform .08s linear}
+
+/* hero depth + float */
+.hero-visual{transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .8s var(--ease-out)}
+.hero-visual:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateZ(20px)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.floaty{animation:floaty 7s ease-in-out infinite}
+.floaty-slow{animation:floaty 11s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:.9}}
+.glow{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;animation:glowPulse 8s ease-in-out infinite}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* page transition */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page{animation:pageIn .45s var(--ease-out) both}
+main.page > .wrap > *{animation:pageIn .5s var(--ease-out) both}
+main.page > .wrap > *:nth-child(2){animation-delay:.05s}
+main.page > .wrap > *:nth-child(3){animation-delay:.1s}
+main.page > .wrap > *:nth-child(4){animation-delay:.14s}
+section{animation:pageIn .6s var(--ease-out) both}
+section:nth-of-type(2){animation-delay:.06s}
+section:nth-of-type(3){animation-delay:.12s}
+
+/* course cards + certificate hover/focus */
+.ccard{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out)}
+.ccard:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 26px 50px -22px rgba(9,30,50,.45)}
+.ccard:focus-within{outline:3px solid rgba(14,148,136,.45);outline-offset:3px}
+.ccard:hover .cover .big-letter{transform:scale(1.08) rotate(-4deg)}
+.cover .big-letter{transition:transform .5s var(--spring)}
+.cert{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.cert:hover{transform:translateY(-4px) rotateX(1.2deg);box-shadow:0 30px 60px -26px rgba(9,30,50,.45)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(14,148,136,.5);outline-offset:2px}
+
+/* respects reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .hero-visual{transform:none}
+}
+
+/* department tree */
+.deptcard{border-top:3px solid var(--dc,#E3E9F0)}
+.subgrid{display:flex;flex-wrap:wrap;gap:8px}
+.subchip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-weight:700;font-size:14px;color:var(--navy);box-shadow:var(--shadow-sm);transition:transform .25s var(--spring),box-shadow .25s,border-color .25s}
+.subchip:hover{transform:translateY(-2px);border-color:var(--dc,#0E2A47);box-shadow:0 10px 22px -12px var(--dc,#0E2A47)}
+.subchip .sc-ico{width:24px;height:24px;border-radius:8px;background:#F1F5F9;color:var(--dc,#0E2A47);display:grid;place-items:center;font-size:12px;font-weight:900}
+.subchip .tiny{color:var(--muted);font-weight:700}
+.appbar .btn.sm,.top .btn.sm{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 -1px rgba(9,30,50,.18),0 6px 14px -8px rgba(9,30,50,.35)}
+.appbar .btn.sm:hover,.top .btn.sm:hover{transform:translateY(-1px) scale(1.03)}

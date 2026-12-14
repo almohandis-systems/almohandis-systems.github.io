@@ -19,17 +19,67 @@ window.AC = (function () {
         currency: 'ج.م'
       },
       departments: [
-        { id: 'd1', name: 'تعليم عام', nameEn: 'General Education', icon: 'ت', desc: 'ابتدائي · إعدادي · ثانوي', order: 1, hidden: false },
-        { id: 'd2', name: 'تحفيظ قرآن وتجويد', nameEn: 'Quran & Tajweed', icon: 'ق', desc: 'تحفيظ · تجويد · تفسير', order: 2, hidden: false },
-        { id: 'd3', name: 'لغات', nameEn: 'Languages', icon: 'ل', desc: 'إنجليزي · فرنساوي · ألماني', order: 3, hidden: false },
-        { id: 'd4', name: 'برمجة وتصميم', nameEn: 'Programming & Design', icon: 'ب', desc: 'برمجة · تصميم · كمبيوتر', order: 4, hidden: false },
-        { id: 'd5', name: 'محاسبة وإدارة أعمال', nameEn: 'Accounting & Business', icon: 'م', desc: 'محاسبة · إدارة · تسويق', order: 5, hidden: false },
-        { id: 'd6', name: 'مهارات وتطوير ذات', nameEn: 'Skills & Self Development', icon: 'ه', desc: 'تحدث · إدارة وقت · قيادة', order: 6, hidden: false },
-        { id: 'd7', name: 'دورات مؤهلة لشهادة', nameEn: 'Certificate Programs', icon: 'ش', desc: 'دورات بشهادة معتمدة', order: 7, hidden: false }
+        { id: 'd1', name: 'تعليم عام', nameEn: 'General Education', icon: 'ت', color: '#1D4E89', parentId: null, order: 1, hidden: false, desc: 'ابتدائي · إعدادي · ثانوي' },
+        { id: 'd1-1', name: 'ابتدائي', nameEn: 'ابتدائي', icon: 'ا', color: '#1D4E89', parentId: 'd1', order: 1, hidden: false, desc: '' },
+        { id: 'd1-2', name: 'إعدادي', nameEn: 'إعدادي', icon: 'ع', color: '#1D4E89', parentId: 'd1', order: 2, hidden: false, desc: '' },
+        { id: 'd1-3', name: 'ثانوي', nameEn: 'ثانوي', icon: 'ث', color: '#1D4E89', parentId: 'd1', order: 3, hidden: false, desc: '' },
+        { id: 'd2', name: 'قرآن وعلوم شرعية', nameEn: 'Quran & Islamic Studies', icon: 'ق', color: '#0E7C66', parentId: null, order: 2, hidden: false, desc: 'تحفيظ · تجويد · تفسير' },
+        { id: 'd2-1', name: 'تحفيظ', nameEn: 'تحفيظ', icon: 'ح', color: '#0E7C66', parentId: 'd2', order: 1, hidden: false, desc: '' },
+        { id: 'd2-2', name: 'تجويد', nameEn: 'تجويد', icon: 'ج', color: '#0E7C66', parentId: 'd2', order: 2, hidden: false, desc: '' },
+        { id: 'd2-3', name: 'تفسير', nameEn: 'تفسير', icon: 'ف', color: '#0E7C66', parentId: 'd2', order: 3, hidden: false, desc: '' },
+        { id: 'd2-4', name: 'علوم شرعية', nameEn: 'علوم شرعية', icon: 'ش', color: '#0E7C66', parentId: 'd2', order: 4, hidden: false, desc: '' },
+        { id: 'd3', name: 'لغات', nameEn: 'Languages', icon: 'ل', color: '#7A4FA3', parentId: null, order: 3, hidden: false, desc: 'إنجليزي · فرنساوي · ألماني' },
+        { id: 'd3-1', name: 'إنجليزي', nameEn: 'إنجليزي', icon: 'E', color: '#7A4FA3', parentId: 'd3', order: 1, hidden: false, desc: '' },
+        { id: 'd3-2', name: 'فرنساوي', nameEn: 'فرنساوي', icon: 'F', color: '#7A4FA3', parentId: 'd3', order: 2, hidden: false, desc: '' },
+        { id: 'd3-3', name: 'ألماني', nameEn: 'ألماني', icon: 'D', color: '#7A4FA3', parentId: 'd3', order: 3, hidden: false, desc: '' },
+        { id: 'd3-4', name: 'إسباني', nameEn: 'إسباني', icon: 'S', color: '#7A4FA3', parentId: 'd3', order: 4, hidden: false, desc: '' },
+        { id: 'd3-5', name: 'إيطالي', nameEn: 'إيطالي', icon: 'I', color: '#7A4FA3', parentId: 'd3', order: 5, hidden: false, desc: '' },
+        { id: 'd3-6', name: 'تركي', nameEn: 'تركي', icon: 'T', color: '#7A4FA3', parentId: 'd3', order: 6, hidden: false, desc: '' },
+        { id: 'd3-7', name: 'عربي لغير الناطقين', nameEn: 'عربي لغير الناطقين', icon: 'ع', color: '#7A4FA3', parentId: 'd3', order: 7, hidden: false, desc: '' },
+        { id: 'd4', name: 'برمجة وتصميم', nameEn: 'Programming & Design', icon: 'ب', color: '#B4552B', parentId: null, order: 4, hidden: false, desc: 'تطوير · موبايل · تصميم' },
+        { id: 'd4-1', name: 'تطوير ويب', nameEn: 'تطوير ويب', icon: 'W', color: '#B4552B', parentId: 'd4', order: 1, hidden: false, desc: '' },
+        { id: 'd4-2', name: 'موبايل', nameEn: 'موبايل', icon: 'M', color: '#B4552B', parentId: 'd4', order: 2, hidden: false, desc: '' },
+        { id: 'd4-3', name: 'UI/UX', nameEn: 'UI/UX', icon: 'U', color: '#B4552B', parentId: 'd4', order: 3, hidden: false, desc: '' },
+        { id: 'd4-4', name: 'جرافيك', nameEn: 'جرافيك', icon: 'G', color: '#B4552B', parentId: 'd4', order: 4, hidden: false, desc: '' },
+        { id: 'd4-5', name: 'علم بيانات', nameEn: 'علم بيانات', icon: 'D', color: '#B4552B', parentId: 'd4', order: 5, hidden: false, desc: '' },
+        { id: 'd5', name: 'محاسبة وإدارة أعمال', nameEn: 'Accounting & Business', icon: 'م', color: '#146B8C', parentId: null, order: 5, hidden: false, desc: 'محاسبة · إدارة · تسويق' },
+        { id: 'd5-1', name: 'محاسبة', nameEn: 'محاسبة', icon: 'ح', color: '#146B8C', parentId: 'd5', order: 1, hidden: false, desc: '' },
+        { id: 'd5-2', name: 'ضرائب', nameEn: 'ضرائب', icon: 'ض', color: '#146B8C', parentId: 'd5', order: 2, hidden: false, desc: '' },
+        { id: 'd5-3', name: 'إدارة', nameEn: 'إدارة', icon: 'إ', color: '#146B8C', parentId: 'd5', order: 3, hidden: false, desc: '' },
+        { id: 'd5-4', name: 'تسويق', nameEn: 'تسويق', icon: 'س', color: '#146B8C', parentId: 'd5', order: 4, hidden: false, desc: '' },
+        { id: 'd5-5', name: 'تجارة إلكترونية', nameEn: 'تجارة إلكترونية', icon: 'ت', color: '#146B8C', parentId: 'd5', order: 5, hidden: false, desc: '' },
+        { id: 'd6', name: 'مهارات وتطوير ذات', nameEn: 'Skills & Self Development', icon: 'ه', color: '#A8791C', parentId: null, order: 6, hidden: false, desc: 'خطابة · قيادة · تفاوض' },
+        { id: 'd6-1', name: 'خطابة', nameEn: 'خطابة', icon: 'خ', color: '#A8791C', parentId: 'd6', order: 1, hidden: false, desc: '' },
+        { id: 'd6-2', name: 'إدارة وقت', nameEn: 'إدارة وقت', icon: 'و', color: '#A8791C', parentId: 'd6', order: 2, hidden: false, desc: '' },
+        { id: 'd6-3', name: 'قيادة', nameEn: 'قيادة', icon: 'ق', color: '#A8791C', parentId: 'd6', order: 3, hidden: false, desc: '' },
+        { id: 'd6-4', name: 'تفاوض', nameEn: 'تفاوض', icon: 'ف', color: '#A8791C', parentId: 'd6', order: 4, hidden: false, desc: '' },
+        { id: 'd7', name: 'دورات مؤهلة لشهادة', nameEn: 'Certificate Programs', icon: 'ش', color: '#6B3FA0', parentId: null, order: 7, hidden: false, desc: 'PMP · ICDL · CMA' },
+        { id: 'd7-1', name: 'PMP', nameEn: 'PMP', icon: 'P', color: '#6B3FA0', parentId: 'd7', order: 1, hidden: false, desc: '' },
+        { id: 'd7-2', name: 'ICDL', nameEn: 'ICDL', icon: 'I', color: '#6B3FA0', parentId: 'd7', order: 2, hidden: false, desc: '' },
+        { id: 'd7-3', name: 'CMA', nameEn: 'CMA', icon: 'C', color: '#6B3FA0', parentId: 'd7', order: 3, hidden: false, desc: '' },
+        { id: 'd7-4', name: 'IELTS / TOEFL', nameEn: 'IELTS / TOEFL', icon: 'T', color: '#6B3FA0', parentId: 'd7', order: 4, hidden: false, desc: '' },
+        { id: 'd8', name: 'صحة ولياقة', nameEn: 'Health & Fitness', icon: 'ص', color: '#B03A48', parentId: null, order: 8, hidden: false, desc: 'تغذية · لياقة · إسعافات' },
+        { id: 'd8-1', name: 'تغذية', nameEn: 'تغذية', icon: 'غ', color: '#B03A48', parentId: 'd8', order: 1, hidden: false, desc: '' },
+        { id: 'd8-2', name: 'لياقة', nameEn: 'لياقة', icon: 'ي', color: '#B03A48', parentId: 'd8', order: 2, hidden: false, desc: '' },
+        { id: 'd8-3', name: 'إسعافات أولية', nameEn: 'إسعافات أولية', icon: 'إ', color: '#B03A48', parentId: 'd8', order: 3, hidden: false, desc: '' },
+        { id: 'd9', name: 'حرف ومهن', nameEn: 'Trades & Crafts', icon: 'ح', color: '#7A5C2E', parentId: null, order: 9, hidden: false, desc: 'كهرباء · خياطة · صيانة' },
+        { id: 'd9-1', name: 'كهرباء', nameEn: 'كهرباء', icon: 'ك', color: '#7A5C2E', parentId: 'd9', order: 1, hidden: false, desc: '' },
+        { id: 'd9-2', name: 'نجارة', nameEn: 'نجارة', icon: 'ن', color: '#7A5C2E', parentId: 'd9', order: 2, hidden: false, desc: '' },
+        { id: 'd9-3', name: 'خياطة', nameEn: 'خياطة', icon: 'خ', color: '#7A5C2E', parentId: 'd9', order: 3, hidden: false, desc: '' },
+        { id: 'd9-4', name: 'صيانة موبايل', nameEn: 'صيانة موبايل', icon: 'ص', color: '#7A5C2E', parentId: 'd9', order: 4, hidden: false, desc: '' },
+        { id: 'd10', name: 'رياضيات وعلوم', nameEn: 'Math & Science', icon: 'ر', color: '#2C6E49', parentId: null, order: 10, hidden: false, desc: 'رياضيات · فيزياء · كيمياء' },
+        { id: 'd10-1', name: 'رياضيات', nameEn: 'رياضيات', icon: 'ر', color: '#2C6E49', parentId: 'd10', order: 1, hidden: false, desc: '' },
+        { id: 'd10-2', name: 'فيزياء', nameEn: 'فيزياء', icon: 'ف', color: '#2C6E49', parentId: 'd10', order: 2, hidden: false, desc: '' },
+        { id: 'd10-3', name: 'كيمياء', nameEn: 'كيمياء', icon: 'ك', color: '#2C6E49', parentId: 'd10', order: 3, hidden: false, desc: '' },
+        { id: 'd10-4', name: 'أحياء', nameEn: 'أحياء', icon: 'أ', color: '#2C6E49', parentId: 'd10', order: 4, hidden: false, desc: '' },
+        { id: 'd11', name: 'قدرات وتأهيل جامعي', nameEn: 'Aptitude & University Prep', icon: 'ق', color: '#3A4A7A', parentId: null, order: 11, hidden: false, desc: 'قدرات · تحصيلي · تأهيل' },
+        { id: 'd11-1', name: 'قدرات', nameEn: 'قدرات', icon: 'ق', color: '#3A4A7A', parentId: 'd11', order: 1, hidden: false, desc: '' },
+        { id: 'd11-2', name: 'تحصيلي', nameEn: 'تحصيلي', icon: 'ت', color: '#3A4A7A', parentId: 'd11', order: 2, hidden: false, desc: '' },
+        { id: 'd11-3', name: 'تأهيل جامعي', nameEn: 'تأهيل جامعي', icon: 'ج', color: '#3A4A7A', parentId: 'd11', order: 3, hidden: false, desc: '' }
       ],
       courses: [
         {
-          id: 'c1', deptId: 'd4', title: 'أساسيات البرمجة من الصفر', teacher: 'م. أحمد سيد',
+          id: 'c1', deptId: 'd4-1', title: 'أساسيات البرمجة من الصفر', teacher: 'م. أحمد سيد',
           level: 'مبتدئ', price: 750, old: 1200, hidden: false,
           desc: 'كورس عملي من أول سطر كود لحد أول مشروع كامل. مناسب لطلاب الثانوي والجامعة وأي حد عايز يبدأ.',
           learn: ['تفكر بطريقة المبرمج', 'تكتب كود Python من الصفر', 'تبني 3 مشاريع صغيرة', 'تجهز ملف أعمالك'],
@@ -42,7 +92,7 @@ window.AC = (function () {
           ]
         },
         {
-          id: 'c2', deptId: 'd2', title: 'تحفيظ جزء عمّ بالتجويد', teacher: 'الشيخ محمود عبد الرحمن',
+          id: 'c2', deptId: 'd2-1', title: 'تحفيظ جزء عمّ بالتجويد', teacher: 'الشيخ محمود عبد الرحمن',
           level: 'كل المستويات', price: 400, old: 650, hidden: false,
           desc: 'برنامج تحفيظ مرتب سورة سورة مع تصحيح تلاوة وأحكام التجويد ومتابعة أسبوعية لحد ختم الجزء.',
           learn: ['تحفظ جزء عمّ كامل', 'تعرف أحكام التجويد الأساسية', 'تقرأ قراءة صحيحة', 'تتابع خطة أسبوعية'],
@@ -55,7 +105,7 @@ window.AC = (function () {
           ]
         },
         {
-          id: 'c3', deptId: 'd3', title: 'اللغة الإنجليزية — مستوى A1', teacher: 'أ. منى فؤاد',
+          id: 'c3', deptId: 'd3-1', title: 'اللغة الإنجليزية — مستوى A1', teacher: 'أ. منى فؤاد',
           level: 'مبتدئ', price: 550, old: 800, hidden: false,
           desc: 'تأسيس إنجليزي من الحروف والنطق لحد تكوين جمل كاملة، بمحادثات صوتية وتمارين بعد كل درس.',
           learn: ['تعرّف نفسك وتتكلم في مواقف يومية', 'قواعد الأساسية ببساطة', '500 كلمة مستخدمة', 'تكتب فقرات قصيرة'],
@@ -68,7 +118,7 @@ window.AC = (function () {
           ]
         },
         {
-          id: 'c4', deptId: 'd1', title: 'رياضيات — الصف الثالث الثانوي', teacher: 'أ. هشام عبد الحميد',
+          id: 'c4', deptId: 'd1-3', title: 'رياضيات — الصف الثالث الثانوي', teacher: 'أ. هشام عبد الحميد',
           level: 'ثانوي', price: 900, old: 1300, hidden: false,
           desc: 'مراجعة شاملة على منهج الثالث الثانوي بشرح مبسط وحل امتحانات سنوات سابقة.',
           learn: ['تغطية المنهج كامل', 'حل امتحانات سنوات سابقة', 'إدارة وقت الامتحان'],
@@ -80,7 +130,7 @@ window.AC = (function () {
           ]
         },
         {
-          id: 'c5', deptId: 'd5', title: 'محاسبة للمبتدئين + إدارة مشروع صغير', teacher: 'أ. كريم منصور',
+          id: 'c5', deptId: 'd5-1', title: 'محاسبة للمبتدئين + إدارة مشروع صغير', teacher: 'أ. كريم منصور',
           level: 'متوسط', price: 600, old: 900, hidden: false,
           desc: 'قيود وميزانيات بسيطة، وتسعير وتكاليف ومخزون — على إكسل تشغله من أول يوم.',
           learn: ['تعمل قيود يومية صح', 'تحسب تكلفتك الحقيقية', 'تسعّر بهامش ربح واضح', 'تتابع مخزونك'],
@@ -92,7 +142,7 @@ window.AC = (function () {
           ]
         },
         {
-          id: 'c6', deptId: 'd6', title: 'مهارات العرض والتحدث أمام الجمهور', teacher: 'أ. سارة حسن',
+          id: 'c6', deptId: 'd6-1', title: 'مهارات العرض والتحدث أمام الجمهور', teacher: 'أ. سارة حسن',
           level: 'كل المستويات', price: 350, old: 0, hidden: false,
           desc: 'تخلص رهبة المنصة، تبني عرض واضح، وتتكلم بثقة في المقابلة أو الاجتماع.',
           learn: ['تتحكم في التوتر', 'تبني عرض في 5 خطوات', 'تجاوب على الأسئلة بثقة'],
@@ -104,7 +154,7 @@ window.AC = (function () {
           ]
         },
         {
-          id: 'c7', deptId: 'd7', title: 'أساسيات الأمن السيبراني (بشهادة)', teacher: 'م. عمر فتحي',
+          id: 'c7', deptId: 'd7-2', title: 'أساسيات الأمن السيبراني (بشهادة)', teacher: 'م. عمر فتحي',
           level: 'متوسط', price: 1200, old: 1800, hidden: false,
           desc: 'مسار تأسيسي في الأمن السيبراني ينتهي باختبار وشهادة إتمام برقم تحقق.',
           learn: ['تفهم أساسيات الشبكات', 'تتعرف على أنواع الهجمات', 'تطبّق خطوات حماية عملية'],
@@ -166,7 +216,18 @@ window.AC = (function () {
     var done = (db.progress[sid + ':' + cid] || []).length;
     return Math.min(100, Math.round(done / c.lessons.length * 100));
   }
-  function coursesOf(deptId) { return db.courses.filter(function (c) { return !deptId || c.deptId === deptId; }); }
+  function byOrder(a, b) { return (a.order || 0) - (b.order || 0); }
+  function mainDepts() { return db.departments.filter(function (d) { return !d.parentId && !d.hidden; }).sort(byOrder); }
+  function childrenOf(id) { return db.departments.filter(function (d) { return d.parentId === id; }).sort(byOrder); }
+  function deptPath(id) {
+    var d = dept(id); if (!d) return [];
+    return d.parentId ? [dept(d.parentId), d] : [d];
+  }
+  function coursesOf(deptId) {
+    if (!deptId) return db.courses.filter(function (c) { return !c.hidden; });
+    var ids = [deptId].concat(childrenOf(deptId).map(function (c) { return c.id; }));
+    return db.courses.filter(function (c) { return !c.hidden && ids.indexOf(c.deptId) > -1; });
+  }
   function revenue() { return db.payments.filter(function (p) { return p.status === 'confirmed'; }).reduce(function (a, p) { return a + p.amount; }, 0); }
 
   var DICT = {
@@ -235,7 +296,7 @@ window.AC = (function () {
     money: money, today: today, monthKey: monthKey, uid: uid, certCode: certCode, esc: esc,
     dept: dept, course: course, student: student, certByCode: certByCode, certOf: certOf,
     enrollOf: enrollOf, enrolled: enrolled, hoursOf: hoursOf, progressOf: progressOf,
-    coursesOf: coursesOf, revenue: revenue,
+    coursesOf: coursesOf, revenue: revenue, mainDepts: mainDepts, childrenOf: childrenOf, deptPath: deptPath, byOrder: byOrder,
     t: t, isEn: isEn, notify: notify, notifyText: notifyText, siteLink: siteLink
   };
 })();
