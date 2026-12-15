@@ -139,7 +139,8 @@ h2{font-size:clamp(25px,4vw,40px);font-weight:900;margin-top:8px}
 
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.p{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:30px;transition:.4s var(--ease)}
+.p{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:30px;transition:.4s var(--ease);position:relative}
+.p.hl{padding-top:56px}
 .p:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .p.hl{border-color:var(--indigo);background:linear-gradient(165deg,var(--soft),var(--card) 60%);position:relative}
 .p h3{font-size:18px;color:var(--dim);font-weight:700}
@@ -188,6 +189,45 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 .d1{transition-delay:.09s}.d2{transition-delay:.18s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .note{font-size:12.5px;color:var(--dim);text-align:center;margin-top:14px}
+
+/* --- v2: more filters, solutions, packs --- */
+.segrow{display:grid;gap:10px;margin-bottom:22px;max-width:100%;overflow:hidden}
+.segrow .seg{margin-bottom:0;display:flex;flex-wrap:wrap;max-width:100%;gap:4px;padding:5px}
+.segrow .seg button{padding:9px 14px;font-size:14px}
+.seglabel{width:100%;margin:0 0 2px 0;padding-inline-start:8px}
+.seglabel{font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--dim);margin-inline-start:6px}
+.seg.off{opacity:.4;pointer-events:none}
+.solutions{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.45s var(--ease);position:relative;overflow:hidden}
+.sol::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-130px;inset-inline-end:-90px;background:radial-gradient(circle,rgba(74,58,255,.16),transparent 70%)}
+.sol.center::after{background:radial-gradient(circle,rgba(15,191,143,.18),transparent 70%)}
+.sol:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--indigo)}
+.sol .k{display:inline-flex;font-size:12px;font-weight:800;padding:6px 13px;border-radius:999px;background:var(--soft);color:var(--indigo);margin-bottom:14px}
+.sol.center .k{background:rgba(15,191,143,.12);color:#0a8f6b}
+.sol h3{font-size:20px;margin-bottom:8px}
+.sol p{color:var(--dim);font-size:15px;margin:0 0 18px}
+.sol ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:14.5px;color:var(--dim)}
+.sol li{display:flex;gap:10px;align-items:flex-start}
+.sol li::before{content:"✓";color:var(--mint);font-weight:900}
+.sol .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.sol .chip2{font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px;background:var(--soft);color:var(--indigo)}
+.sol.center .chip2{background:rgba(15,191,143,.1);color:#0a8f6b}
+.packst{display:flex;align-items:center;gap:14px;margin-top:34px}
+.packst h3{font-size:19px;white-space:nowrap}
+.packst i{flex:1;height:1px;background:var(--line)}
+.pbadge{position:absolute;top:22px;inset-inline-start:26px;background:var(--indigo);color:#fff;font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:99px;letter-spacing:.3px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.4s var(--ease);display:flex;flex-direction:column}
+.pack .plink{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--indigo)}
+.pack .plink svg{transition:.3s var(--ease)}
+.pack:hover .plink svg{transform:translateX(-4px)}
+.pack:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--coral)}
+.pack .k{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--coral);margin-bottom:8px}
+.pack h3{font-size:17px;margin-bottom:4px}
+.pack .p2{font-size:26px;font-weight:900;color:var(--ink);margin:8px 0 6px;letter-spacing:-1px}
+.pack .p2 small{font-size:12.5px;color:var(--dim);font-weight:700;letter-spacing:0}
+.pack p{color:var(--dim);font-size:13.5px;margin:0}
+@media(max-width:860px){.solutions{grid-template-columns:1fr}.packs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -261,11 +301,30 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
       <h2>اختار قسم، واسحب بالشمال</h2>
       <p>الشريحة بتسحب بالإصبع على الموبايل، وبالماوس على الديسكتوب.</p>
     </div>
-    <div class="seg rv" role="group" aria-label="تصفية">
-      <button aria-pressed="true" data-f="all">الكل</button>
-      <button aria-pressed="false" data-f="acc">محاسبة</button>
-      <button aria-pressed="false" data-f="mkt">تسويق</button>
-      <button aria-pressed="false" data-f="dev">برمجة</button>
+    <div class="segrow rv">
+      <div class="seg" id="segCat" role="group" aria-label="تصفية بالقسم">
+        <span class="seglabel">القسم</span>
+        <button aria-pressed="true" data-f="all">الكل</button>
+        <button aria-pressed="false" data-f="acc">محاسبة</button>
+        <button aria-pressed="false" data-f="mkt">تسويق</button>
+        <button aria-pressed="false" data-f="dev">برمجة</button>
+      </div>
+      <div class="seg" id="segStage" role="group" aria-label="تصفية بالمرحلة">
+        <span class="seglabel">المرحلة</span>
+        <button aria-pressed="true" data-s="all">كل المراحل</button>
+        <button aria-pressed="false" data-s="ابتدائي">ابتدائي</button>
+        <button aria-pressed="false" data-s="إعدادي">إعدادي</button>
+        <button aria-pressed="false" data-s="ثانوي">ثانوي</button>
+        <button aria-pressed="false" data-s="جامعة">جامعة</button>
+        <button aria-pressed="false" data-s="تأسيس">تأسيس</button>
+      </div>
+      <div class="seg" id="segAud" role="group" aria-label="تصفية بالجمهور">
+        <span class="seglabel">الجمهور</span>
+        <button aria-pressed="true" data-a="طالب">طالب</button>
+        <button aria-pressed="false" data-a="مدرس">مدرّس</button>
+        <button aria-pressed="false" data-a="سنتر">سنتر</button>
+        <button aria-pressed="false" data-a="all">الكل</button>
+      </div>
     </div>
     <div class="carousel" id="car">
       <article class="cc" data-f="acc"><div class="cap a">مح</div><div class="b"><h3>أساسيات المحاسبة المالية</h3><p>١٢ درس · مبتدئ</p><div class="foot"><span>٨٥٠ ج.م</span><span>شهادة ✓</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
@@ -273,6 +332,41 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
       <article class="cc" data-f="mkt"><div class="cap b">تس</div><div class="b"><h3>التسويق الرقمي</h3><p>١٦ درس · مبتدئ</p><div class="foot"><span>١٢٠٠ ج.م</span><span>شهادة ✓</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
       <article class="cc" data-f="dev"><div class="cap d">با</div><div class="b"><h3>بايثون للمبتدئين</h3><p>٢٠ درس · مبتدئ</p><div class="foot"><span>١٤٠٠ ج.م</span><span>شهادة ✓</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
       <article class="cc" data-f="mkt"><div class="cap c">إن</div><div class="b"><h3>إنجليزي للمحادثة</h3><p>١٨ درس · كل المستويات</p><div class="foot"><span>٧٥٠ ج.م</span><span>شهادة ✓</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
+      <article class="cc" data-f="teach"><div class="cap d">مس</div><div class="b"><h3>إعداد مادة تعليمية</h3><p>١٠ دروس · للمدرّس</p><div class="foot"><span>٤٥٠ ج.م</span><span>للمدرّس</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
+      <article class="cc" data-f="teach"><div class="cap a">مج</div><div class="b"><h3>إدارة مجموعة أونلاين</h3><p>٨ دروس · للمدرّس</p><div class="foot"><span>٤٠٠ ج.م</span><span>للمدرّس</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
+      <article class="cc" data-f="center"><div class="cap e">تش</div><div class="b"><h3>تشغيل سنتر من الصفر</h3><p>١٢ درس · للسنتر</p><div class="foot"><span>٦٠٠ ج.م</span><span>للسنتر</span></div><button class="btn btn-soft js-join">اشترك</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="solutions" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">مدرّس ولا سنتر؟</div><h2>مساحة لكل واحد</h2><p>المدرّس بيدير كورساته ومجموعاته، والسنتر بيدير مدرسين وطلاب واشتراكات من حساب واحد.</p></div>
+    <div class="solutions">
+      <div class="sol rv">
+        <span class="k">للمدرّس</span>
+        <h3>حساب مدرّس مستقل</h3>
+        <p>يدخل بحسابه، يرفع حصصه المسجلة، يفتح مجموعاته، ويحصّل الاشتراك لوحده.</p>
+        <ul>
+          <li>صلاحيات محددة: كورساته وطلابه بس</li>
+          <li>حصص مسجلة مرتبة في كورسات ودروس</li>
+          <li>مجموعات لكل صف بمواعيد وسعة</li>
+          <li>تحصيل الاشتراك ومتابعة المتأخرات</li>
+        </ul>
+        <div class="mini"><span class="chip2">كود دعوة</span><span class="chip2">تقرير أداء</span><span class="chip2">تنبيه للمتأخر</span></div>
+      </div>
+      <div class="sol center rv d1">
+        <span class="k">للسنتر</span>
+        <h3>أكتر من مدرّس تحت حساب واحد</h3>
+        <p>السنتر بيدير المدرسين والطلاب والحضور والاشتراك الشهري، وولي الأمر بيشوف تقرير ابنه.</p>
+        <ul>
+          <li>صلاحيات: مدير، مشرف، مدرّس، محاسب</li>
+          <li>حضور وغياب بكود QR أو كود دخول</li>
+          <li>اشتراك شهري لكل طالب وتنبيه للمتأخر</li>
+          <li>تقرير لولي الأمر: حضور، درجات، ومدفوعات</li>
+        </ul>
+        <div class="mini"><span class="chip2">فروع متعددة</span><span class="chip2">إيصالات</span><span class="chip2">كود ولي الأمر</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -300,11 +394,18 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
         <a class="btn btn-line" href="#" style="width:100%">اختار</a>
       </div>
       <div class="p hl rv d1">
+        <span class="pbadge">الأكثر اختيارًا</span>
         <h3>النمو</h3>
         <div class="amt">٩٩٩ <span>ج.م / شهر</span></div>
         <ul><li>كل اللي في البداية</li><li>صلاحيات مدرّس ومشرف</li><li>مالية وخزنة وبنك</li><li>أكواد QR للحضور</li><li>نطاق خاص باسمك</li></ul>
         <a class="btn btn-primary" href="#" style="width:100%">ابدأ ١٤ يوم</a>
       </div>
+    </div>
+    <div class="packst rv"><i></i><h3>باقات على قدّ حجمك</h3><i></i></div>
+    <div class="packs">
+      <div class="pack rv"><div class="k">للطالب الفردي</div><h3>باكدج الطالب</h3><div class="p2">١٥٠ <small>ج.م / شهر</small></div><p>كورسات المرحلة كلها + شهادة.</p><a class="plink" href="#">اشترك في الباقة <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+      <div class="pack rv d1"><div class="k">للسنتر · بالمدرّس</div><h3>باكدج المدرّس</h3><div class="p2">٤٥٠ <small>ج.م / مدرّس / شهر</small></div><p>كل مدرّس بحسابه ومجموعاته.</p><a class="plink" href="#">احسب باقتك <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+      <div class="pack rv d2"><div class="k">للسنتر · بالسعة</div><h3>باكدج السعة</h3><div class="p2">١٨٠٠ <small>ج.م / شهر</small></div><p>حتى ١٠٠ طالب و٥ مدرّسين.</p><a class="plink" href="#">اطلب عرض للسنتر <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
     </div>
     <p class="note">أرقام توضيحية للتصميم.</p>
   </div>
@@ -381,12 +482,25 @@ q.oninput=e=>render(e.target.value);
 q.onfocus=e=>render(e.target.value);
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.classList.remove('on')});
 
-/* segmented filter */
+/* segmented filters: category + stage + audience */
+const meta=[['acc','ثانوي','طالب'],['acc','جامعة','طالب'],['mkt','جامعة','طالب'],['dev','جامعة','طالب'],['mkt','إعدادي','طالب'],['teach','all','مدرس'],['teach','all','مدرس'],['center','all','سنتر']];
+$$('#car .cc').forEach((c,i)=>{const m=meta[i]||['all','all','طالب'];c.dataset.stage=m[1];c.dataset.aud=m[2]});
+const F2={cat:'all',stage:'all',aud:'طالب'};
+function applyCards(){
+  $$('#car .cc').forEach(c=>{
+    const ok=(F2.cat==='all'||c.dataset.f===F2.cat)&&(F2.aud==='all'||c.dataset.aud===F2.aud)&&(F2.stage==='all'||F2.aud!=='طالب'||c.dataset.stage===F2.stage);
+    c.style.display=ok?'':'none';
+  });
+  $('#segStage').classList.toggle('off',F2.aud!=='all'&&F2.aud!=='طالب');
+  document.querySelector('#car').scrollLeft=0;
+}
 $$('.seg button').forEach(b=>b.onclick=()=>{
-  $$('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));
-  b.setAttribute('aria-pressed','true');
-  const f=b.dataset.f;
-  $$('.cc').forEach(c=>{c.style.display=(f==='all'||c.dataset.f===f)?'':'none'});
+  const grp=b.closest('.seg');
+  grp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(b.dataset.f!==undefined){F2.cat=b.dataset.f;if(F2.cat!=='all'&&F2.aud!=='طالب'&&F2.aud!=='all'){F2.aud='طالب';$$('#segAud button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.a==='طالب')))}}
+  if(b.dataset.s!==undefined)F2.stage=b.dataset.s;
+  if(b.dataset.a!==undefined)F2.aud=b.dataset.a;
+  applyCards();
 });
 
 /* drag carousel */
@@ -417,6 +531,8 @@ setInterval(()=>go((idx+1)%3),6000);
 /* toast */
 const toast=$('#toast');let tt;
 $$('.js-join').forEach(b=>b.onclick=()=>{toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)});
+
+applyCards();
 
 /* button glow */
 $$('.btn').forEach(b=>b.addEventListener('pointermove',e=>{
