@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أكاديميتك — تصميم B (المحطة) | منصة الأكاديميات</title>
+<meta name="description" content="تصميم مقترح B لمنصة الأكاديميات: هوية ليلية نيون، كروت ثلاثية الأبعاد، تبويبات أدوار، وشرائح أفقية بتفاعل سحب.">
+<meta name="theme-color" content="#070a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#070a12; --bg2:#0b1020; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.1);
+  --txt:#eaf0ff; --dim:#93a0bd; --lime:#b6ff3d; --violet:#7b6cff; --cyan:#35e8d5;
+  --ease:cubic-bezier(.2,.8,.2,1); --r:22px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16.5px;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.k{font-family:Cairo,system-ui,sans-serif;margin:0;line-height:1.25;letter-spacing:-.4px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(600px 400px at var(--mx,70%) var(--my,10%),rgba(123,108,255,.16),transparent 70%),
+  radial-gradient(700px 500px at 20% 80%,rgba(53,232,213,.08),transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;padding:14px 0;transition:.35s var(--ease)}
+header.small{padding:8px 0}
+.nav{display:flex;align-items:center;gap:16px;background:rgba(10,14,26,.72);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;padding:9px 12px 9px 18px;transition:.35s var(--ease)}
+header.small .nav{box-shadow:0 18px 40px -30px #000;background:rgba(10,14,26,.9)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.mark{width:34px;height:34px;border-radius:11px;background:conic-gradient(from 140deg,var(--lime),var(--cyan),var(--violet),var(--lime));display:grid;place-items:center;color:#06110a;font-weight:900;font-size:17px}
+.links{display:flex;gap:2px;margin-inline-start:auto}
+.links a{font-size:15px;font-weight:600;color:var(--dim);padding:9px 15px;border-radius:999px;transition:.25s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;place-items:center;cursor:pointer;margin-inline-start:auto}
+@media(max-width:920px){.links,.nav>.btn{display:none}.burger{display:grid}}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-family:Cairo,sans-serif;font-weight:800;font-size:15.5px;border:0;cursor:pointer;transition:transform .22s var(--ease),box-shadow .35s,filter .3s;overflow:hidden;isolation:isolate}
+.btn:active{transform:scale(.96)}
+.btn-lime{background:linear-gradient(120deg,var(--lime),#8de827);color:#07130a;box-shadow:0 10px 40px -12px rgba(182,255,61,.65)}
+.btn-lime:hover{box-shadow:0 16px 52px -10px rgba(182,255,61,.8);transform:translateY(-2px)}
+.btn-glass{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5),transparent 70%);translate:-120% 0;transition:translate .6s var(--ease)}
+.btn:hover::after{translate:120% 0}
+
+/* hero */
+.hero{position:relative;padding:70px 0 30px;overflow:hidden}
+.mesh{position:absolute;inset:-20% -10% auto;height:900px;z-index:-1;filter:blur(70px);opacity:.55;background:
+  radial-gradient(420px 320px at 78% 18%,#3b2f8f,transparent 70%),
+  radial-gradient(380px 300px at 30% 8%,#0d5f52,transparent 70%),
+  radial-gradient(300px 260px at 60% 40%,#1d3b7a,transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid rgba(182,255,61,.35);background:rgba(182,255,61,.08);color:#d8ffa1}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+h1{font-size:clamp(36px,6.4vw,76px);font-weight:900;margin:22px 0 0}
+h1 .grad{background:linear-gradient(100deg,var(--lime),var(--cyan) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:18.5px;max-width:50ch;margin:20px 0 30px;font-weight:300}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr;gap:34px}h1{font-size:clamp(32px,9vw,52px)}.hero{padding:34px 0 10px}}
+
+/* glass dashboard */
+.dash{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 40px 90px -50px #000;backdrop-filter:blur(14px);position:relative}
+.dash::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1px;background:linear-gradient(140deg,rgba(182,255,61,.5),transparent 40%,rgba(123,108,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dash-top{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-inline:4px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2b3350}
+.dash-top .t{font-size:12.5px;color:var(--dim);margin-inline-start:auto;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi small{font-size:11.5px;color:var(--dim);display:block;font-weight:600}
+.kpi b{font-family:Cairo;font-size:20px;font-weight:900;display:block;margin-top:3px;white-space:nowrap}
+.kpi.l b{color:var(--lime)}.kpi.v b{color:#b9b1ff}
+.bars{display:flex;align-items:flex-end;gap:7px;height:96px;padding:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--lime),rgba(182,255,61,.15));transform-origin:bottom;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleY(.05)}}
+.bars i:nth-child(2n){background:linear-gradient(180deg,var(--violet),rgba(123,108,255,.15))}
+.dash-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-top:12px;padding-inline:4px}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);margin-top:56px;padding:16px 0;overflow:hidden;background:rgba(255,255,255,.02)}
+.mq .track{display:flex;gap:38px;width:max-content;animation:mv 26s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+@keyframes mv{to{transform:translateX(50%)}}
+.mq span{font-family:Cairo;font-weight:800;font-size:15px;color:#7d8bab;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);opacity:.7}
+
+/* sections */
+section{padding:84px 0}
+@media(max-width:700px){section{padding:56px 0}}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+h2{font-size:clamp(26px,4.2vw,44px);font-weight:900;margin:10px 0 0}
+.sec-head{max-width:60ch;margin-bottom:36px}
+.sec-head p{color:var(--dim);margin:14px 0 0;font-weight:300}
+
+/* role tabs */
+.tabs{display:inline-flex;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px;border-radius:999px;margin-bottom:26px;position:relative}
+.tabs button{position:relative;z-index:1;border:0;background:transparent;color:var(--dim);font-family:Cairo;font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;cursor:pointer;transition:color .3s}
+.tabs button[aria-selected="true"]{color:#06110a}
+.tabs .ink{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(120deg,var(--lime),#93f02a);transition:.42s var(--ease);z-index:0}
+.panel{display:none;animation:fade .45s var(--ease)}
+.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.4s var(--ease)}
+.pcard:hover{border-color:rgba(182,255,61,.35);transform:translateY(-4px)}
+.pcard h3{font-size:20px;margin-bottom:8px}
+.pcard p{color:var(--dim);margin:0 0 16px;font-size:15.5px;font-weight:300}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:15px}
+.plist li{display:flex;gap:10px;align-items:flex-start;color:#cfd9ef}
+.tick{width:20px;height:20px;border-radius:7px;background:rgba(182,255,61,.15);color:var(--lime);display:grid;place-items:center;flex:none;margin-top:3px;font-size:12px;font-weight:900}
+@media(max-width:860px){.panel.on{grid-template-columns:1fr}}
+
+/* tilt carousel */
+.rail-wrap{position:relative}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tilt{flex:0 0 min(320px,80vw);scroll-snap-align:center;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:24px;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s,box-shadow .4s;will-change:transform}
+.tilt:hover{border-color:rgba(123,108,255,.5);box-shadow:0 30px 70px -40px rgba(123,108,255,.9)}
+.tilt .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(182,255,61,.12);color:#ccff86;margin-bottom:14px;font-family:Cairo}
+.tilt h3{font-size:19px;margin-bottom:6px}
+.tilt p{color:var(--dim);font-size:14px;margin:0 0 18px;font-weight:300}
+.tilt .foot{display:flex;justify-content:space-between;align-items:center;font-family:Cairo;font-weight:900;font-size:17px}
+.tilt .foot .lime{color:var(--lime)}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.arrows button{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.arrows button:hover{background:var(--lime);color:#06110a;transform:scale(1.06)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;transition:.35s var(--ease)}
+.st:hover{transform:translateY(-5px);border-color:rgba(53,232,213,.4)}
+.st b{display:block;font-family:Cairo;font-size:clamp(28px,4vw,40px);font-weight:900;background:linear-gradient(100deg,var(--lime),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st small{color:var(--dim);font-size:13.5px;font-weight:600}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+/* steps */
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:.35s var(--ease);cursor:pointer}
+.step:hover{background:rgba(255,255,255,.07);transform:translateX(-6px)}
+.step .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:Cairo;font-weight:900;background:rgba(123,108,255,.18);color:#c9c3ff}
+.step.on .n{background:var(--lime);color:#06110a}
+.step h3{font-size:17px;margin-bottom:3px}
+.step p{margin:0;color:var(--dim);font-size:14.5px;font-weight:300}
+.step .chev{color:#5d6b8c;transition:.3s}
+.step:hover .chev{color:var(--lime);transform:translateX(-4px)}
+
+/* price */
+.pricebox{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}
+.offer{background:linear-gradient(165deg,rgba(182,255,61,.14),rgba(123,108,255,.1));border:1px solid rgba(182,255,61,.35);border-radius:26px;padding:34px;position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(182,255,61,.35),transparent 65%);top:-140px;inset-inline-start:-80px;filter:blur(10px)}
+.offer .amt{font-family:Cairo;font-size:56px;font-weight:900;letter-spacing:-2px;margin:8px 0 0}
+.offer .amt span{font-size:17px;font-weight:700;letter-spacing:0;color:var(--dim)}
+.incl{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px}
+.incl h3{font-size:18px;margin-bottom:16px}
+.incl ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14.5px;color:#cfd9ef}
+.incl li{display:flex;gap:9px;align-items:flex-start}
+@media(max-width:860px){.pricebox{grid-template-columns:1fr}.incl ul{grid-template-columns:1fr}}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;padding:18px 22px;cursor:pointer;font-family:Cairo;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary .x{color:var(--lime);transition:.35s var(--ease)}
+details[open] summary .x{transform:rotate(135deg)}
+details .a{padding:0 22px 20px;color:var(--dim);font-size:15px;font-weight:300;animation:fade .35s}
+
+/* cta */
+.band{background:linear-gradient(120deg,rgba(182,255,61,.16),rgba(123,108,255,.16));border:1px solid var(--line);border-radius:28px;padding:50px 36px;text-align:center;position:relative;overflow:hidden}
+.band h2{font-size:clamp(24px,4vw,38px)}
+.band p{color:#cfd9ef;max-width:50ch;margin:14px auto 26px}
+footer{padding:40px 0 90px;color:#6f7d9c;font-size:14px}
+footer .cols{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+
+/* mobile sheet */
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(4,7,14,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .box{position:absolute;inset-inline:0;bottom:0;background:#0b1020;border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px 20px 30px;translate:0 100%;transition:.4s var(--ease)}
+.sheet.open .box{translate:0 0}
+.sheet a{display:block;padding:14px 10px;font-family:Cairo;font-weight:800;font-size:17px;border-bottom:1px solid rgba(255,255,255,.06)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.note{font-size:12.5px;color:#5f6d8c;text-align:center}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+
+<header id="hd">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top"><span class="mark">أ</span> أكاديميتك</a>
+      <div class="links">
+        <a href="#roles">الأدوار</a>
+        <a href="#tracks">المسارات</a>
+        <a href="#how">الخطوات</a>
+        <a href="#price">الأسعار</a>
+      </div>
+      <a class="btn btn-lime" href="#price" style="padding:11px 22px;font-size:14.5px">ابدأ مجانًا</a>
+      <button class="burger" id="bg" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sh">
+  <div class="box">
+    <a href="#roles">الأدوار</a>
+    <a href="#tracks">المسارات</a>
+    <a href="#how">الخطوات</a>
+    <a href="#price">الأسعار</a>
+    <a class="btn btn-lime" href="#price" style="margin-top:16px;width:100%">ابدأ مجانًا</a>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="mesh"></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="tag"><i></i> تصميم مقترح B — «المحطة»</span>
+      <h1>منصّة الأكاديميات<br><span class="grad">اللي بتشتغل من أول يوم</span></h1>
+      <p class="sub">طلاب، كورسات، دفع محلي، شهادات، ومالية — في لوحة واحدة بالعربي، بسرعة ما تحسّش بيها.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="#price">ابدأ تجربة ١٤ يوم</a>
+        <a class="btn btn-glass" href="#roles">شوف جوه المنصة</a>
+      </div>
+    </div>
+    <div class="dash">
+      <div class="dash-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">لوحة المالك — مباشر</span></div>
+      <div class="kpis">
+        <div class="kpi l"><small>طلاب نشطين</small><b data-count="248">٢٤٨</b></div>
+        <div class="kpi v"><small>إيراد الشهر</small><b data-count="18400" data-suffix=" ج.م">١٨٬٤٠٠ ج.م</b></div>
+        <div class="kpi"><small>شهادات</small><b data-count="63">٦٣</b></div>
+      </div>
+      <div class="bars">
+        <i style="height:38%"></i><i style="height:62%"></i><i style="height:44%"></i><i style="height:78%"></i>
+        <i style="height:56%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:48%"></i><i style="height:84%"></i>
+      </div>
+      <div class="dash-row"><span>آخر ٩ أسابيع</span><span>+١٢٪ عن الشهر اللي فات</span></div>
+    </div>
+  </div>
+  <div class="mq"><div class="track">
+    <span>عزل بيانات كل أكاديمية</span><span>دفع فودافون كاش</span><span>إنستاباي</span><span>شهادات بكود تحقق</span><span>حضور QR</span><span>لوحة مالية</span><span>صلاحيات مدرّس ومشرف</span><span>كود ولي الأمر</span>
+    <span>عزل بيانات كل أكاديمية</span><span>دفع فودافون كاش</span><span>إنستاباي</span><span>شهادات بكود تحقق</span><span>حضور QR</span><span>لوحة مالية</span><span>صلاحيات مدرّس ومشرف</span><span>كود ولي الأمر</span>
+  </div></div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">واجهة واحدة، ٣ تجارب</div>
+      <h2>كل واحد بيشوف اللي يخصه بس</h2>
+      <p>بدّل الدور وشوف الشاشة بتتغير — التبويب بيتحرك بسلاسة والمحتوى بيدخل من تحت.</p>
+    </div>
+    <div class="tabs rv" role="tablist" id="tabs">
+      <span class="ink" id="ink"></span>
+      <button role="tab" aria-selected="true" data-p="0">الطالب</button>
+      <button role="tab" aria-selected="false" data-p="1">المدرّس</button>
+      <button role="tab" aria-selected="false" data-p="2">المالك</button>
+    </div>
+    <div class="panel on" data-panel="0">
+      <div class="pcard">
+        <h3>يتعلم ويكمّل من مكانه</h3>
+        <p>الكورسات اللي دفع فيها، نسبة الإنجاز، والدروس الجديدة — كلها أول حاجة يشوفها.</p>
+        <ul class="plist">
+          <li><span class="tick">✓</span> استكمال آخر درس بضغطة</li>
+          <li><span class="tick">✓</span> شهادة أوتوماتيك بعد آخر درس</li>
+          <li><span class="tick">✓</span> إشعار لما درس جديد ينزل</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>يدفع بالطريقة اللي تريحه</h3>
+        <p>فودافون كاش أو إنستاباي أو تحويل بنكي، ويرفع صورة التحويل من الموبايل.</p>
+        <ul class="plist">
+          <li><span class="tick">✓</span> طلب بيتبعت للأكاديمية على طول</li>
+          <li><span class="tick">✓</span> الكورس بيفتح بعد التأكيد تلقائي</li>
+          <li><span class="tick">✓</span> إيصال بكود QR</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" data-panel="1">
+      <div class="pcard">
+        <h3>المدرّس يرفع دروسه بنفسه</h3>
+        <p>من غير ما يبعت للمالك: يضيف درس، يرتب، ويشوف تقدّم طلابه.</p>
+        <ul class="plist">
+          <li><span class="tick">✓</span> صلاحيات محددة لكل مدرّس</li>
+          <li><span class="tick">✓</span> متابعة إنجاز الطلاب درس بدرس</li>
+          <li><span class="tick">✓</span> تسجيل حضور بكود QR</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>تقييم الطالب بيفيد المدرّس</h3>
+        <p>الأسئلة والتقييمات بتوصل لصاحب الكورس، مش بتضيع في واتساب.</p>
+        <ul class="plist">
+          <li><span class="tick">✓</span> أسئلة الطلاب في مكان واحد</li>
+          <li><span class="tick">✓</span> تقييم بعد إتمام الدرس</li>
+          <li><span class="tick">✓</span> تقرير أداء لكل كورس</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" data-panel="2">
+      <div class="pcard">
+        <h3>المالك بيدير كل حاجة</h3>
+        <p>تأكيد المدفوعات، إضافة الكورسات، والصلاحيات — من شاشة واحدة.</p>
+        <ul class="plist">
+          <li><span class="tick">✓</span> تأكيد الدفع بعد مراجعة الصورة</li>
+          <li><span class="tick">✓</span> خزنة ومحفظة وبنك وصافي الشهر</li>
+          <li><span class="tick">✓</span> تقارير إيراد لكل كورس</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3>بياناته معزولة بالكامل</h3>
+        <p>العزل على مستوى قاعدة البيانات نفسها — مش مجرد إخفاء في الواجهة.</p>
+        <ul class="plist">
+          <li><span class="tick">✓</span> كل أكاديمية في مساحة منفصلة</li>
+          <li><span class="tick">✓</span> محاولة قراءة بيانات غيرك مرفوضة</li>
+          <li><span class="tick">✓</span> نسخة احتياطية يومية</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">المسارات</div>
+      <h2>اسحب وشوف — الكروت بتتحرك معاك</h2>
+      <p>على الموبايل بيسحب بالإصبع، وعلى الديسكتوب الكارت بيميل مع الماوس.</p>
+    </div>
+    <div class="rail-wrap">
+      <div class="arrows">
+        <button id="prev" aria-label="السابق">→</button>
+        <button id="next" aria-label="التالي">←</button>
+      </div>
+      <div class="rail" id="rail">
+        <div class="tilt"><span class="badge">محاسبة</span><h3>المحاسبة المالية من الصفر</h3><p>١٢ درس · شهادة مع كود تحقق</p><div class="foot"><span class="lime">٨٥٠ ج.م</span><span style="color:var(--dim);font-size:13px">مبتدئ</span></div></div>
+        <div class="tilt"><span class="badge">تسويق</span><h3>التسويق الرقمي العملي</h3><p>١٦ درس · مشاريع تطبيقية</p><div class="foot"><span class="lime">١٢٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">متوسط</span></div></div>
+        <div class="tilt"><span class="badge">برمجة</span><h3>بايثون للمبتدئين</h3><p>٢٠ درس · تمارين مصححة</p><div class="foot"><span class="lime">١٤٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">مبتدئ</span></div></div>
+        <div class="tilt"><span class="badge">تصميم</span><h3>واجهات UI/UX</h3><p>١٤ درس · ملف مشروع كامل</p><div class="foot"><span class="lime">١١٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">متوسط</span></div></div>
+        <div class="tilt"><span class="badge">لغات</span><h3>إنجليزي للمحادثة B1</h3><p>١٨ درس · تدريب صوتي</p><div class="foot"><span class="lime">٧٥٠ ج.م</span><span style="color:var(--dim);font-size:13px">كل المستويات</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="st rv"><b data-count="4">٤</b><small>أقسام رئيسية</small></div>
+      <div class="st rv d1"><b data-count="7">٧</b><small>كورسات في الديمو</small></div>
+      <div class="st rv d2"><b data-count="6">٦</b><small>أجزاء مبنية ومتجرّبة</small></div>
+      <div class="st rv d2"><b data-count="0" data-suffix="٪">٠٪</b><small>عمولة على مبيعاتك</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">الخطوات</div><h2>من التسجيل لأول طالب في ٣ حركات</h2></div>
+    <div class="steps rv">
+      <div class="step on"><span class="n">١</span><div><h3>افتح أكاديميتك</h3><p>اسم، لوجو، ورقم الدفع اللي هتستقبل عليه.</p></div><span class="chev">←</span></div>
+      <div class="step"><span class="n">٢</span><div><h3>ضيف الأقسام والكورسات</h3><p>شجرة أقسام، كورس بسعر ومدرس، ودروس بترتيب.</p></div><span class="chev">←</span></div>
+      <div class="step"><span class="n">٣</span><div><h3>انشر الرابط</h3><p>الطالب يسجّل، يحوّل، ويرفع الصورة — وأنت تأكد.</p></div><span class="chev">←</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">السعر</div><h2>خطة واحدة واضحة</h2><p>بدون رسوم على كل عملية بيع، وبدون عقود سنوية مقفولة.</p></div>
+    <div class="pricebox">
+      <div class="offer rv">
+        <span class="tag"><i></i> الأكثر اختيارًا</span>
+        <div class="amt">٩٩٩ <span>ج.م / شهر</span></div>
+        <p style="color:#d3e0c9;margin:10px 0 22px;font-size:15px">كل حاجة في المنصة، لأكاديمية بمدرّسين كتير.</p>
+        <a class="btn btn-lime" href="#" style="width:100%">ابدأ ١٤ يوم مجانًا</a>
+        <p class="note" style="margin-top:14px;color:#a9bd9c">بدون كارت. تلغي وقت ما تحب.</p>
+      </div>
+      <div class="incl rv d1">
+        <h3>اللي جوه الخطة</h3>
+        <ul>
+          <li><span class="tick">✓</span> كورسات ودروس غير محدودة</li>
+          <li><span class="tick">✓</span> صلاحيات مالك ومشرف ومدرّس</li>
+          <li><span class="tick">✓</span> دفع محلي بتأكيد يدوي</li>
+          <li><span class="tick">✓</span> شهادات بكود تحقق</li>
+          <li><span class="tick">✓</span> مالية وخزنة وبنك</li>
+          <li><span class="tick">✓</span> أكواد QR للحضور وأولياء الأمور</li>
+          <li><span class="tick">✓</span> نطاق خاص باسمك</li>
+          <li><span class="tick">✓</span> دعم على واتساب</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">أرقام توضيحية للتصميم فقط.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">أسئلة</div><h2>قبل ما تبدأ</h2></div>
+    <details class="rv" open><summary>هل أحتاج خبرة تقنية؟<span class="x">+</span></summary><div class="a">لأ. كل حاجة من لوحة عربية: تضيف قسم، كورس، درس، وتحدد السعر. التعديل بيظهر للطلاب فورًا.</div></details>
+    <details class="rv"><summary>الدفع بيتم إزاي؟<span class="x">+</span></summary><div class="a">فودافون كاش أو إنستاباي أو تحويل بنكي. الطالب يرفع صورة التحويل، وأنت تأكد من اللوحة، والكورس يفتح أوتوماتيك.</div></details>
+    <details class="rv"><summary>أقدر أنقل بياناتي لو خرجت؟<span class="x">+</span></summary><div class="a">أيوه، كل بياناتك (طلاب، كورسات، مدفوعات) تقدر تصدّرها ملف Excel في أي وقت.</div></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band rv">
+      <h2>جاهز تفتح أكاديميتك؟</h2>
+      <p>١٤ يوم تجربة، من غير كارت. لو مش عاجبك، تقفل وتخرج.</p>
+      <a class="btn btn-lime" href="#">ابدأ دلوقتي</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div class="brand" style="font-size:16px"><span class="mark" style="width:30px;height:30px;border-radius:9px;font-size:15px">أ</span> أكاديميتك</div>
+    <div style="display:flex;gap:18px"><a href="#">الخصوصية</a><a href="#">الشروط</a><a href="#">تواصل</a></div>
+    <div>تصميم B — عرض فقط.</div>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* cursor glow */
+addEventListener('pointermove',e=>{
+  document.documentElement.style.setProperty('--mx',e.clientX+'px');
+  document.documentElement.style.setProperty('--my',e.clientY+'px');
+},{passive:true});
+
+/* header */
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('small',scrollY>20),{passive:true});
+
+/* sheet */
+const sh=$('#sh'),bg=$('#bg');
+bg.onclick=()=>{const o=sh.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+sh.onclick=e=>{if(e.target===sh||e.target.tagName==='A'){sh.classList.remove('open')}};
+
+/* tabs */
+const tabs=$('#tabs'),ink=$('#ink');
+function moveInk(btn){ink.style.width=btn.offsetWidth+'px';ink.style.right=(tabs.clientWidth-btn.offsetLeft-btn.offsetWidth)+'px';ink.style.left='auto'}
+$$('#tabs button').forEach(b=>b.onclick=()=>{
+  $$('#tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+  b.setAttribute('aria-selected','true');moveInk(b);
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===b.dataset.p));
+});
+const first=$('#tabs button');requestAnimationFrame(()=>moveInk(first));
+addEventListener('resize',()=>moveInk($('#tabs button[aria-selected="true"]')));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+/* safety net: anything already scrolled past shows even if the observer missed it */
+let swT;function sweep(){$$('.rv').forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight*0.92)el.classList.add('in')})}
+addEventListener('scroll',()=>{clearTimeout(swT);swT=setTimeout(sweep,70)},{passive:true});
+addEventListener('load',sweep);
+
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'';
+  let i=0;const steps=18;
+  const t=setInterval(()=>{i++;const p=i/steps;const v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('ar-EG')+suf;if(i>=steps)clearInterval(t)},55);
+  cio.unobserve(el);
+}),{threshold:.4});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* tilt */
+$$('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;
+  });
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+/* rail arrows */
+const rail=$('#rail');
+$('#next').onclick=()=>rail.scrollBy({left:-340,behavior:'smooth'});
+$('#prev').onclick=()=>rail.scrollBy({left:340,behavior:'smooth'});
+
+/* steps */
+$$('.step').forEach(s=>s.onclick=()=>{$$('.step').forEach(x=>x.classList.remove('on'));s.classList.add('on')});
+</script>
+</body>
+</html>
