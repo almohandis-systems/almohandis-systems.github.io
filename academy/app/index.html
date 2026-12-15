@@ -68,6 +68,7 @@ function header(){
   const on=p=>h.startsWith(p)?'on':'';
   return `<div class="wrap"><div class="bar">
     <a class="brand" href="#/" style="text-decoration:none"><b style="color:var(--navy)">${S.tenant?esc(S.tenant.name):'منصة الأكاديميات'}</b></a>
+    <a class="btn sm amber" href="../demo.html" style="text-decoration:none">جرّب الديمو</a>
     <a class="${on('#/')}" href="#/">الرئيسية</a>
     <a class="${on('#/me')}" href="#/me">كورساتي</a>
     ${isStaff()?`<a class="${on('#/admin')}" href="#/admin">المدفوعات</a><a class="${on('#/finance')}" href="#/finance">المالية</a><a class="${on('#/qr')}" href="#/qr">QR والحضور</a>`:''}
@@ -82,7 +83,7 @@ function vLogin(){
   <label>الإيميل</label><input id="em" type="email" placeholder="you@example.com">
   <label>كلمة السر</label><input id="pw" type="password">
   <button class="btn" style="width:100%" onclick="doLogin()">دخول</button>
-  <p class="muted" style="font-size:13px;margin-top:12px">حساب تجريبي: owner-a@test.local / Test1234!</p></div>
+  <p class="muted" style="font-size:13px;margin-top:12px">مش عندك حساب؟ <a href="../demo.html">جرّب الديمو</a> — أو اعمل حساب طالب جديد من تحت.</p></div>
   <div class="card"><h2>حساب جديد (طالب)</h2><div id="e2" class="err"></div>
   <label>الاسم</label><input id="nm"><label>الإيميل</label><input id="em2" type="email"><label>كلمة السر</label><input id="pw2" type="password">
   <button class="btn amber" style="width:100%" onclick="doSignup()">إنشاء حساب</button></div></div>`;
@@ -91,6 +92,12 @@ async function doLogin(){const back=location.hash;try{await signIn($('#em').valu
 async function doSignup(){try{const j=await signUp($('#em2').value.trim(),$('#pw2').value,$('#nm').value.trim());if(!j.access_token){$('#e2').textContent='اتعمل الحساب — أكد الإيميل الأول ثم سجّل دخول.';return}go('#/');render();}catch(e){$('#e2').textContent=e.message}}
 
 async function vHome(){
+  if(!S.user)return `<div class="wrap" style="padding:22px 0;max-width:640px">
+   <div class="card"><h1>المنصة بتفتح بحساب الأكاديمية</h1>
+   <p class="muted">الأقسام والكورسات بتظهر بعد تسجيل الدخول بحساب الأكاديمية.</p>
+   <p class="muted">ولو عايز تشوف المنصة شغالة بالكامل — أقسام وكورسات ودروس ودفع وشهادات — جرّب النسخة التجريبية.</p>
+   <div class="row" style="gap:8px;margin-top:12px"><a class="btn amber" href="../demo.html">جرّب الديمو</a><a class="btn ghost" href="#/login">دخول</a></div>
+   </div></div>`;
   const deps=await api('/rest/v1/departments?select=id,name,parent_id,icon,color&order=sort_order');
   const courses=await api('/rest/v1/courses?select=id,title,price,teacher_name,department_id,description');
   const mains=deps.filter(d=>!d.parent_id);
