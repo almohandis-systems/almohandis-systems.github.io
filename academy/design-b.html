@@ -119,7 +119,9 @@ h2{font-size:clamp(26px,4.2vw,44px);font-weight:900;margin:10px 0 0}
 
 /* tilt carousel */
 .rail-wrap{position:relative}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:none;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
+mask-image:linear-gradient(90deg,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
 .rail::-webkit-scrollbar{display:none}
 .tilt{flex:0 0 min(320px,80vw);scroll-snap-align:center;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:24px;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .3s,box-shadow .4s;will-change:transform}
 .tilt:hover{border-color:rgba(123,108,255,.5);box-shadow:0 30px 70px -40px rgba(123,108,255,.9)}
@@ -139,6 +141,8 @@ h2{font-size:clamp(26px,4.2vw,44px);font-weight:900;margin:10px 0 0}
 .st b{display:block;font-family:Cairo;font-size:clamp(28px,4vw,40px);font-weight:900;background:linear-gradient(100deg,var(--lime),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .st small{color:var(--dim);font-size:13.5px;font-weight:600}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+applyRail();
 
 /* steps */
 .steps{display:grid;gap:14px;counter-reset:s}
@@ -190,6 +194,42 @@ footer .cols{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .note{font-size:12.5px;color:#5f6d8c;text-align:center}
+
+/* --- v2: filters, solutions, packs --- */
+.filters{display:grid;gap:10px;margin-bottom:22px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;transition:.3s}
+.frow.off{opacity:.35;pointer-events:none}
+.flabel{font-size:12px;font-weight:800;letter-spacing:.6px;color:#6b7a9c;min-width:62px}
+.pillbtn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c3cde4;font-family:Cairo;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.25s var(--ease)}
+.pillbtn:hover{border-color:rgba(182,255,61,.45);color:#fff;transform:translateY(-1px)}
+.pillbtn[aria-pressed="true"]{background:linear-gradient(120deg,var(--lime),#8de827);color:#06110a;border-color:transparent;box-shadow:0 8px 24px -12px rgba(182,255,61,.8)}
+.solutions{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sol{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:30px;position:relative;overflow:hidden;transition:.45s var(--ease)}
+.sol:hover{transform:translateY(-6px);border-color:rgba(182,255,61,.35);box-shadow:0 40px 80px -50px rgba(182,255,61,.5)}
+.sol .k{display:inline-flex;align-items:center;gap:8px;font-family:Cairo;font-weight:800;font-size:12.5px;padding:6px 13px;border-radius:999px;background:rgba(123,108,255,.18);color:#c9c3ff;margin-bottom:16px}
+.sol.center .k{background:rgba(53,232,213,.15);color:#8ff3e6}
+.sol h3{font-size:21px;margin-bottom:8px}
+.sol p{color:var(--dim);font-size:15px;margin:0 0 18px;font-weight:300}
+.sol ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:11px;font-size:14.5px;color:#cfd9ef}
+.sol li{display:flex;gap:10px;align-items:flex-start}
+.sol li i{width:18px;height:18px;border-radius:6px;background:rgba(182,255,61,.15);color:var(--lime);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;flex:none;margin-top:4px}
+.sol .mini{display:flex;gap:10px;flex-wrap:wrap}
+.sol .chip2{font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#aab6d0}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.packst{display:flex;align-items:center;gap:14px;margin-top:34px}
+.packst h3{font-size:19px;white-space:nowrap}
+.packst i{flex:1;height:1px;background:var(--line)}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.4s var(--ease);display:flex;flex-direction:column}
+.pack .plink{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--lime)}
+.pack .plink svg{transition:.3s var(--ease)}
+.pack:hover .plink svg{transform:translateX(-4px)}
+.pack:hover{transform:translateY(-5px);border-color:rgba(53,232,213,.4)}
+.pack .k{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--cyan);margin-bottom:8px;font-family:Cairo}
+.pack h3{font-size:17px;margin-bottom:6px}
+.pack .p2{font-family:Cairo;font-size:26px;font-weight:900;color:var(--lime);margin:8px 0 6px}
+.pack .p2 small{font-size:12.5px;color:var(--dim);font-weight:700}
+.pack p{color:var(--dim);font-size:13.5px;margin:0;font-weight:300}
+@media(max-width:860px){.solutions{grid-template-columns:1fr}.packs{grid-template-columns:1fr}.flabel{width:100%}}
 </style>
 </head>
 <body>
@@ -337,6 +377,24 @@ footer .cols{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;
       <h2>اسحب وشوف، الكروت بتتحرك معاك</h2>
       <p>على الموبايل بيسحب بالإصبع، وعلى الديسكتوب الكارت بيميل مع الماوس.</p>
     </div>
+    <div class="filters rv">
+      <div class="frow" id="stageRow2" role="group" aria-label="المرحلة الدراسية">
+        <span class="flabel">المرحلة</span>
+        <button class="pillbtn" data-group="stage" data-val="all" aria-pressed="true">كل المراحل</button>
+        <button class="pillbtn" data-group="stage" data-val="ابتدائي" aria-pressed="false">ابتدائي</button>
+        <button class="pillbtn" data-group="stage" data-val="إعدادي" aria-pressed="false">إعدادي</button>
+        <button class="pillbtn" data-group="stage" data-val="ثانوي" aria-pressed="false">ثانوي</button>
+        <button class="pillbtn" data-group="stage" data-val="جامعة" aria-pressed="false">جامعة</button>
+        <button class="pillbtn" data-group="stage" data-val="تأسيس" aria-pressed="false">تأسيس ومحو أمية</button>
+      </div>
+      <div class="frow" id="audRow" role="group" aria-label="نوع الجمهور">
+        <span class="flabel">الجمهور</span>
+        <button class="pillbtn" data-group="aud" data-val="طالب" aria-pressed="true">طالب</button>
+        <button class="pillbtn" data-group="aud" data-val="مدرس" aria-pressed="false">مدرّس</button>
+        <button class="pillbtn" data-group="aud" data-val="سنتر" aria-pressed="false">سنتر ومركز</button>
+        <button class="pillbtn" data-group="aud" data-val="all" aria-pressed="false">الكل</button>
+      </div>
+    </div>
     <div class="rail-wrap">
       <div class="arrows">
         <button id="prev" aria-label="السابق">→</button>
@@ -348,6 +406,45 @@ footer .cols{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;
         <div class="tilt"><span class="badge">برمجة</span><h3>بايثون للمبتدئين</h3><p>٢٠ درس · تمارين مصححة</p><div class="foot"><span class="lime">١٤٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">مبتدئ</span></div></div>
         <div class="tilt"><span class="badge">تصميم</span><h3>واجهات UI/UX</h3><p>١٤ درس · ملف مشروع كامل</p><div class="foot"><span class="lime">١١٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">متوسط</span></div></div>
         <div class="tilt"><span class="badge">لغات</span><h3>إنجليزي للمحادثة B1</h3><p>١٨ درس · تدريب صوتي</p><div class="foot"><span class="lime">٧٥٠ ج.م</span><span style="color:var(--dim);font-size:13px">كل المستويات</span></div></div>
+        <div class="tilt"><span class="badge">للمدرّس</span><h3>إعداد مادة تعليمية</h3><p>١٠ دروس · تسجيل وإخراج</p><div class="foot"><span class="lime">٤٥٠ ج.م</span><span style="color:var(--dim);font-size:13px">للمدرّس</span></div></div>
+        <div class="tilt"><span class="badge">للمدرّس</span><h3>إدارة مجموعة أونلاين</h3><p>٨ دروس · مجموعات ومواعيد</p><div class="foot"><span class="lime">٤٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">للمدرّس</span></div></div>
+        <div class="tilt"><span class="badge">للسنتر</span><h3>تشغيل سنتر من الصفر</h3><p>١٢ درس · حضور واشتراكات</p><div class="foot"><span class="lime">٦٠٠ ج.م</span><span style="color:var(--dim);font-size:13px">للسنتر</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">مدرّس ولا سنتر؟</div>
+      <h2>لكل واحد مساحة على مقاسه</h2>
+      <p>المدرّس بيدير كورساته ومجموعاته، والسنتر بيدير مدرسين وطلاب واشتراكات من حساب واحد.</p>
+    </div>
+    <div class="solutions">
+      <div class="sol rv">
+        <span class="k">للمدرّس</span>
+        <h3>حساب مدرّس مستقل</h3>
+        <p>يدخل بحسابه، يرفع حصصه، يفتح مجموعاته، ويحصّل الاشتراك من غير ما يرجعلك.</p>
+        <ul>
+          <li><i>✓</i> صلاحيات محددة: كورساته وطلابه بس</li>
+          <li><i>✓</i> حصص مسجلة مرتبة في كورسات ودروس</li>
+          <li><i>✓</i> مجموعات لكل صف بمواعيد وسعة</li>
+          <li><i>✓</i> تحصيل الاشتراك ومتابعة المتأخرات</li>
+        </ul>
+        <div class="mini"><span class="chip2">كود دعوة</span><span class="chip2">تقرير أداء</span><span class="chip2">تنبيه للمتأخر</span></div>
+      </div>
+      <div class="sol center rv d1">
+        <span class="k">للسنتر</span>
+        <h3>أكتر من مدرّس تحت حساب واحد</h3>
+        <p>السنتر بيدير المدرسين والطلاب والحضور والاشتراك الشهري، وولي الأمر بيشوف تقرير ابنه.</p>
+        <ul>
+          <li><i>✓</i> صلاحيات: مدير، مشرف، مدرّس، محاسب</li>
+          <li><i>✓</i> حضور وغياب بكود QR أو كود دخول</li>
+          <li><i>✓</i> اشتراك شهري لكل طالب وتنبيه للمتأخر</li>
+          <li><i>✓</i> تقرير لولي الأمر: حضور، درجات، ومدفوعات</li>
+        </ul>
+        <div class="mini"><span class="chip2">فروع متعددة</span><span class="chip2">إيصالات</span><span class="chip2">كود ولي الأمر</span></div>
       </div>
     </div>
   </div>
@@ -398,6 +495,30 @@ footer .cols{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;
           <li><span class="tick">✓</span> نطاق خاص باسمك</li>
           <li><span class="tick">✓</span> دعم على واتساب</li>
         </ul>
+      </div>
+    </div>
+    <div class="packst rv"><i></i><h3>باقات على قدّ حجمك</h3><i></i></div>
+    <div class="packs">
+      <div class="pack rv">
+        <div class="k">للطالب الفردي</div>
+        <h3>باكدج الطالب</h3>
+        <div class="p2">١٥٠ <small>ج.م / شهر</small></div>
+        <p>كورسات المرحلة كلها + شهادة، بيتجدد شهريًا.</p>
+        <a class="plink" href="#">اشترك في الباقة <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </div>
+      <div class="pack rv d1">
+        <div class="k">للسنتر · بالمدرّس</div>
+        <h3>باكدج المدرّس</h3>
+        <div class="p2">٤٥٠ <small>ج.م / مدرّس / شهر</small></div>
+        <p>كل مدرّس بحسابه ومجموعاته، والسعر بيزيد بعدد المدرسين.</p>
+        <a class="plink" href="#">احسب باقتك <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </div>
+      <div class="pack rv d2">
+        <div class="k">للسنتر · بالسعة</div>
+        <h3>باكدج السعة</h3>
+        <div class="p2">١٨٠٠ <small>ج.م / شهر</small></div>
+        <p>حتى ١٠٠ طالب و٥ مدرّسين، والزيادة بسعر الطالب.</p>
+        <a class="plink" href="#">اطلب عرض للسنتر <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
       </div>
     </div>
     <p class="note" style="margin-top:16px">أرقام توضيحية للتصميم فقط.</p>
@@ -487,6 +608,25 @@ $$('.tilt').forEach(c=>{
     c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;
   });
   c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+/* filters for the rail */
+const meta=[['ثانوي','طالب'],['جامعة','طالب'],['جامعة','طالب'],['جامعة','طالب'],['إعدادي','طالب'],['all','مدرس'],['all','مدرس'],['all','سنتر']];
+$$('#rail .tilt').forEach((c,i)=>{c.dataset.stage=(meta[i]||['all','طالب'])[0];c.dataset.aud=(meta[i]||['all','طالب'])[1]});
+const F={stage:'all',aud:'طالب'};
+function applyRail(){
+  $$('#rail .tilt').forEach(c=>{
+    const ok=(F.aud==='all'||c.dataset.aud===F.aud)&&(F.stage==='all'||F.aud!=='طالب'||c.dataset.stage===F.stage);
+    c.style.display=ok?'':'none';
+  });
+  $('#stageRow2')&&$('#stageRow2').classList.toggle('off',F.aud!=='all'&&F.aud!=='طالب');
+  const row=$('#audRow'); if(row) row.classList.toggle('off',false);
+  document.querySelector('#rail').scrollLeft=0;
+}
+$$('.pillbtn').forEach(b=>b.onclick=()=>{
+  const g=b.dataset.group;F[g]=b.dataset.val;
+  $$('.pillbtn').forEach(x=>{if(x.dataset.group===g)x.setAttribute('aria-pressed',String(x===b))});
+  applyRail();
 });
 
 /* rail arrows */
