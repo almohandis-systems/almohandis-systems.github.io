@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>أكاديميتك — تصميم C (النور) | منصة الأكاديميات</title>
+<title>أكاديميتك، تصميم C (النور) | منصة الأكاديميات</title>
 <meta name="description" content="تصميم مقترح C لمنصة الأكاديميات: تخطيط بينتو، بحث حي، شرائح قابلة للسحب، حلقات تقدم، ووضع ليلي.">
 <meta name="theme-color" content="#fffdf9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,7 +211,7 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 <section class="hero">
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
-    <span class="chip">✦ تصميم مقترح C — «النور»</span>
+    <span class="chip">✦ تصميم مقترح C · «النور»</span>
     <h1>أكاديميتك <span>بشكل يليق بيها</span></h1>
     <p>لوحة واحدة بالعربي: كورسات، طلاب، دفع محلي، شهادات، ومالية. بسرعة، وبشكل يخلّي الطالب يثق ويدفع.</p>
     <div class="hero-cta">
@@ -314,7 +314,7 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   <div class="wrap">
     <div class="qwrap rv">
       <div class="qslide" id="qs">
-        <div><p>«أول مرة أحس إن المنصة بتشتغل معايا مش ضدي. الطالب بيدفع ويخلص من غير مكالمة واحدة.»</p><b>محمود س.</b><small>مدرّس محاسبة — الفيوم</small></div>
+        <div><p>«أول مرة أحس إن المنصة بتشتغل معايا مش ضدي. الطالب بيدفع ويخلص من غير مكالمة واحدة.»</p><b>محمود س.</b><small>مدرّس محاسبة، الفيوم</small></div>
         <div><p>«الشهادات بكود التحقق خلّت الشركات تقبل شهادة الأكاديمية بدون أسئلة.»</p><b>سارة ع.</b><small>سنتر تدريب</small></div>
         <div><p>«كنت بكتب المدفوعات في دفتر. دلوقتي صافي الشهر جاهز قبل ما أقفل الشهر.»</p><b>أحمد ف.</b><small>أكاديمية تدريب</small></div>
       </div>
@@ -336,7 +336,7 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   <div class="wrap">
     <div class="cta-box rv">
       <h2>ابدأ النهاردة</h2>
-      <p>أكاديميتك جاهزة في نفس اليوم — اسمها، كورساتها، وطلابها.</p>
+      <p>أكاديميتك جاهزة في نفس اليوم، اسمها، كورساتها، وطلابها.</p>
       <button class="btn js-join">ابدأ تجربة مجانية</button>
     </div>
   </div>
@@ -347,11 +347,11 @@ footer .cols{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
   <div class="wrap cols">
     <div class="brand" style="font-size:16px"><span class="mark" style="width:30px;height:30px;border-radius:9px;font-size:15px">أ</span> أكاديميتك</div>
     <div style="display:flex;gap:18px"><a href="#">الخصوصية</a><a href="#">الشروط</a><a href="#">تواصل</a></div>
-    <div>تصميم C — عرض فقط.</div>
+    <div>تصميم C، عرض فقط.</div>
   </div>
 </footer>
 
-<div class="toast" id="toast">ده عرض تصميم — التسجيل هيشتغل في النسخة الحية</div>
+<div class="toast" id="toast">ده عرض تصميم، التسجيل هيشتغل في النسخة الحية</div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -374,7 +374,7 @@ function render(v){
   const t=v.trim();
   if(!t){res.classList.remove('on');return}
   const hits=courses.filter(c=>c[0].includes(t)||c[1].includes(t));
-  res.innerHTML=hits.length?hits.map(c=>`<a href="#courses">${c[0]}<small>${c[1]}</small></a>`).join(''):'<a href="#courses">مفيش نتيجة — شوف كل الكورسات</a>';
+  res.innerHTML=hits.length?hits.map(c=>`<a href="#courses">${c[0]}<small>${c[1]}</small></a>`).join(''):'<a href="#courses">مفيش نتيجة، شوف كل الكورسات</a>';
   res.classList.add('on');
 }
 q.oninput=e=>render(e.target.value);
