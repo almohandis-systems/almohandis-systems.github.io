@@ -12,17 +12,17 @@
 - المؤسس / Founder: م. رامي نبيل — Eng. Rami Nabil
 - بنشتغل مع عملاء في / Working with clients in: مصر والكويت وحول العالم — Egypt, Kuwait and worldwide
 - اللغات / Languages: العربية والإنجليزية — Arabic and English
-- الأسعار / Pricing: المشاريع تبدأ من 499 دولار، والسعر النهائي بيتحدد حسب نطاق المشروع. Projects start from $499; the final price is set by the project scope.
+- الأسعار / Pricing: حسب حجم ومزايا وإضافات الخدمات المطلوبة. Based on the size, features and extras of the services requested.
 - التواصل / Contact: اتصال وواتساب +20 101 337 6681 — واتساب +965 6570 4145 (Calls and WhatsApp +20 101 337 6681 — WhatsApp +965 6570 4145)
 - GitHub: https://github.com/almohandis-systems
 
 ## الصفحات / Pages
 
-- [الرئيسية (عربي)](https://almohandis-systems.github.io/): تعريف بالشركة، الخدمات الـ12، الأسعار، الأعمال، الأسئلة الشائعة، وملخص حقائق ثابت.
+- [الرئيسية (عربي)](https://almohandis-systems.github.io/): تعريف بالشركة، الخدمات الـ12، الباقات، الأعمال، الأسئلة الشائعة، وملخص حقائق ثابت.
 - [Home (English)](https://almohandis-systems.github.io/en/): company overview, the 12 services, FAQ and a facts summary.
 - [تطبيق نُور](https://almohandis-systems.github.io/apps/noor/) / [Noor app](https://almohandis-systems.github.io/en/apps/noor/): تطبيق إسلامي مجاني (قرآن، أذكار، سبحة، قبلة، تقويم هجري، أسماء الله الحسنى، حاسبة زكاة).
 - [تطبيق رعاية الفيوم](https://almohandis-systems.github.io/apps/reaya/) / [Reaya Fayoum](https://almohandis-systems.github.io/en/apps/reaya/): دليل خصومات طبية في الفيوم.
-- [منصة أكاديمية جاهزة](https://almohandis-systems.github.io/academy/) · [الباكدجات والأسعار](https://almohandis-systems.github.io/academy/pricing.html): منصة تعليمية كاملة (LMS) بأقسام وكورسات ودروس، تسجيل طلاب، دفع فودافون كاش وإنستاباي، شهادات برقم تحقق، ولوحة تحكم — تُسلَّم في 48 ساعة. / A complete academy platform (LMS) delivered in 48 hours.
+- [منصة أكاديمية جاهزة](https://almohandis-systems.github.io/academy/) · [الباكدجات](https://almohandis-systems.github.io/academy/pricing.html): منصة تعليمية كاملة (LMS) بأقسام وكورسات ودروس، تسجيل طلاب، دفع فودافون كاش وإنستاباي، شهادات برقم تحقق، ولوحة تحكم — تُسلَّم في 48 ساعة. / A complete academy platform (LMS) delivered in 48 hours.
 - [نظام ERP ومحاسبة](https://almohandis-systems.github.io/apps/erp/) / [ERP and accounting system](https://almohandis-systems.github.io/en/apps/erp/): حسابات وقيود وخزينة وبنوك، مبيعات ومشتريات ومخازن، إنتاج وشحن، لمجموعات الشركات والمصانع.
 
 ## الخدمات / Services
