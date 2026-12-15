@@ -223,6 +223,55 @@ footer a:hover{color:var(--green)}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .note{font-size:13px;color:#8a9791;text-align:center;padding:0 0 10px}
+
+/* --- filters v2 --- */
+.filters{display:grid;gap:11px;margin-bottom:26px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;transition:.3s}
+.frow.off{opacity:.4;pointer-events:none;filter:grayscale(.4)}
+.flabel{font-size:12.5px;font-weight:800;color:var(--muted);min-width:66px;letter-spacing:.3px}
+.empty{display:none;text-align:center;padding:34px 16px;border:1.5px dashed #d9cfb6;border-radius:18px;color:var(--muted);font-weight:700;background:#fffdf8}
+.empty.on{display:block}
+/* --- split --- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split h2{margin-bottom:12px}
+.ticks{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:12px;font-size:15.5px;color:#41544c}
+.ticks li{display:flex;gap:11px;align-items:flex-start;line-height:1.65}
+.ticks i{width:22px;height:22px;border-radius:7px;background:#e8f0e9;color:var(--green);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;flex:none;margin-top:4px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800;font-size:13px;color:var(--muted)}
+.mock-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;font-size:14px;background:#fff;transition:.3s var(--ease)}
+.mock-row:hover{border-color:#d5c7a3;transform:translateX(-3px)}
+.mock-row b{font-family:Almarai;font-size:14.5px}
+.mock-row small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.bar2{height:7px;border-radius:6px;background:#ece5d5;overflow:hidden;margin-top:7px}
+.bar2 i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--green-2))}
+.dark-panel{background:linear-gradient(160deg,#12493a,#081d17);color:#f4f0e4;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;position:relative;overflow:hidden}
+.dark-panel::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(226,180,92,.28),transparent 65%);top:-170px;inset-inline-start:-110px}
+.dark-panel h2{color:#fff;position:relative}
+.dark-panel p{color:#c8d6cf;position:relative}
+.dark-panel .ticks li{color:#dfe9e3}
+.dark-panel .ticks i{background:rgba(226,180,92,.18);color:var(--gold-2)}
+.qrbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;text-align:center;backdrop-filter:blur(6px)}
+.qr{width:148px;height:148px;margin:0 auto 16px;border-radius:14px;background:#fff;padding:9px}
+.qr i{display:block;width:100%;height:100%;border-radius:6px;background:repeating-conic-gradient(#0a241d 0 25%,#fff 0 50%) 0 0/16px 16px}
+.qrbox b{display:block;font-family:Almarai;font-size:17px;color:#fff}
+.qrbox small{color:#bcd0c7;font-size:13px}
+.packst{display:flex;align-items:center;gap:14px;margin-top:36px}
+.packst h3{font-size:19px;white-space:nowrap}
+.packst i{flex:1;height:1px;background:var(--line)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;transition:.4s var(--ease);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pack:before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(270deg,var(--gold),var(--green))}
+.pack:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d8c9a6}
+.pack .k{font-size:12.5px;font-weight:800;letter-spacing:.6px;color:var(--gold);margin-bottom:8px}
+.pack h3{font-size:19px;margin-bottom:2px}
+.pack .p2{font-family:Almarai;font-size:30px;font-weight:800;color:var(--green);margin:12px 0 6px}
+.pack .p2 small{font-size:13px;color:var(--muted);font-weight:700}
+.pack p{font-size:14px;color:var(--muted);margin:0 0 4px;line-height:1.7}
+.pack .plink{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14.5px;color:var(--green)}
+.pack .plink svg{transition:.3s var(--ease)}
+.pack:hover .plink svg{transform:translateX(-4px)}
+@media(max-width:900px){.split,.dark-panel{grid-template-columns:1fr;gap:26px}.dark-panel{padding:30px 22px;border-radius:22px}.packs{grid-template-columns:1fr}.flabel{width:100%;margin-bottom:2px}}
 </style>
 </head>
 <body>
@@ -326,44 +375,136 @@ footer a:hover{color:var(--green)}
       <h2>كورسات بتظهر للطالب بشكل يخليه يبدأ</h2>
       <p>جرّب الفلاتر، كل زرار بيشتغل فعلًا، والحركة ناعمة بدون تهنيج.</p>
     </div>
-    <div class="chips rv" role="group" aria-label="تصفية الكورسات">
-      <button class="chip" data-cat="all" aria-pressed="true">الكل</button>
-      <button class="chip" data-cat="acc" aria-pressed="false">محاسبة</button>
-      <button class="chip" data-cat="mkt" aria-pressed="false">تسويق</button>
-      <button class="chip" data-cat="dev" aria-pressed="false">برمجة</button>
-      <button class="chip" data-cat="design" aria-pressed="false">تصميم</button>
+    <div class="filters rv">
+      <div class="frow" role="group" aria-label="تصفية بالقسم">
+        <span class="flabel">القسم</span>
+        <button class="chip" data-group="cat" data-val="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-group="cat" data-val="acc" aria-pressed="false">محاسبة</button>
+        <button class="chip" data-group="cat" data-val="mkt" aria-pressed="false">تسويق</button>
+        <button class="chip" data-group="cat" data-val="dev" aria-pressed="false">برمجة</button>
+        <button class="chip" data-group="cat" data-val="design" aria-pressed="false">تصميم</button>
+      </div>
+      <div class="frow" id="stageRow" role="group" aria-label="تصفية بالمرحلة الدراسية">
+        <span class="flabel">المرحلة</span>
+        <button class="chip" data-group="stage" data-val="all" aria-pressed="true">كل المراحل</button>
+        <button class="chip" data-group="stage" data-val="ابتدائي" aria-pressed="false">ابتدائي</button>
+        <button class="chip" data-group="stage" data-val="إعدادي" aria-pressed="false">إعدادي</button>
+        <button class="chip" data-group="stage" data-val="ثانوي" aria-pressed="false">ثانوي</button>
+        <button class="chip" data-group="stage" data-val="جامعة" aria-pressed="false">جامعة</button>
+        <button class="chip" data-group="stage" data-val="تأسيس" aria-pressed="false">تأسيس ومحو أمية</button>
+      </div>
+      <div class="frow" role="group" aria-label="تصفية بنوع الجمهور">
+        <span class="flabel">الجمهور</span>
+        <button class="chip" data-group="aud" data-val="all" aria-pressed="false">الكل</button>
+        <button class="chip" data-group="aud" data-val="طالب" aria-pressed="true">طالب</button>
+        <button class="chip" data-group="aud" data-val="مدرس" aria-pressed="false">مدرّس</button>
+        <button class="chip" data-group="aud" data-val="سنتر" aria-pressed="false">سنتر ومركز</button>
+      </div>
     </div>
     <div class="courses">
-      <article class="c rv" data-cat="acc" tabindex="0">
+      <article class="c rv" data-cat="acc" data-stage="ثانوي" data-aud="طالب" tabindex="0">
         <div class="top t1">مح</div>
         <div class="body"><h3>أساسيات المحاسبة المالية</h3><p>١٢ درس · مستوى مبتدئ</p>
           <div class="row"><span class="price">٨٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
       </article>
-      <article class="c rv d1" data-cat="acc" tabindex="0">
+      <article class="c rv d1" data-cat="acc" data-stage="جامعة" data-aud="طالب" tabindex="0">
         <div class="top t2">إك</div>
         <div class="body"><h3>إكسل للمحاسبين</h3><p>٩ دروس · مستوى متوسط</p>
           <div class="row"><span class="price">٦٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
       </article>
-      <article class="c rv d2" data-cat="mkt" tabindex="0">
+      <article class="c rv d2" data-cat="mkt" data-stage="جامعة" data-aud="طالب" tabindex="0">
         <div class="top t3">تس</div>
         <div class="body"><h3>التسويق الرقمي من الصفر</h3><p>١٦ درس · مستوى مبتدئ</p>
           <div class="row"><span class="price">١٬٢٠٠ ج.م <s>١٬٥٠٠</s></span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
       </article>
-      <article class="c rv" data-cat="dev" tabindex="0">
+      <article class="c rv" data-cat="dev" data-stage="جامعة" data-aud="طالب" tabindex="0">
         <div class="top t4">با</div>
         <div class="body"><h3>بايثون للمبتدئين</h3><p>٢٠ درس · مستوى مبتدئ</p>
           <div class="row"><span class="price">١٬٤٠٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
       </article>
-      <article class="c rv d1" data-cat="design" tabindex="0">
+      <article class="c rv d1" data-cat="design" data-stage="جامعة" data-aud="طالب" tabindex="0">
         <div class="top t5">ui</div>
         <div class="body"><h3>تصميم واجهات UI/UX</h3><p>١٤ درس · مستوى متوسط</p>
           <div class="row"><span class="price">١٬١٠٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
       </article>
-      <article class="c rv d2" data-cat="mkt" tabindex="0">
+      <article class="c rv d2" data-cat="mkt" data-stage="إعدادي" data-aud="طالب" tabindex="0">
         <div class="top t6">إن</div>
         <div class="body"><h3>إنجليزي للمحادثة B1</h3><p>١٨ درس · كل المستويات</p>
           <div class="row"><span class="price">٧٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
       </article>
+      <article class="c rv" data-cat="teach" data-stage="all" data-aud="مدرس" tabindex="0">
+        <div class="top t2">مس</div>
+        <div class="body"><h3>إعداد مادة تعليمية للمدرسين</h3><p>١٠ دروس · للمدرّس</p>
+          <div class="row"><span class="price">٤٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv d1" data-cat="teach" data-stage="all" data-aud="مدرس" tabindex="0">
+        <div class="top t1">مج</div>
+        <div class="body"><h3>إدارة مجموعة أونلاين</h3><p>٨ دروس · للمدرّس</p>
+          <div class="row"><span class="price">٤٠٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv d2" data-cat="center" data-stage="all" data-aud="سنتر" tabindex="0">
+        <div class="top t4">تش</div>
+        <div class="body"><h3>تشغيل سنتر تعليمي من الصفر</h3><p>١٢ درس · للسنتر</p>
+          <div class="row"><span class="price">٦٠٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv" data-cat="center" data-stage="all" data-aud="سنتر" tabindex="0">
+        <div class="top t3">مح</div>
+        <div class="body"><h3>محاسبة السنتر والاشتراكات</h3><p>٩ دروس · للسنتر</p>
+          <div class="row"><span class="price">٥٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+    </div>
+    <div class="empty" id="empty">مفيش كورسات بالفلتر ده لسه. جرّب مرحلة تانية أو شيل الفلتر.</div>
+  </div>
+</section>
+
+<section id="teachers">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <div class="eyebrow">للمدرّسين</div>
+        <h2>المدرّس بحسابه، وبكورساته</h2>
+        <p class="lead" style="font-size:16.5px;margin:12px 0 0">يدخل بحساب لوحده، يرفع حصصه المسجلة، يفتح مجموعاته، ويتابع تحصيل الاشتراك، من غير ما يبعتلك واتساب كل شوية.</p>
+        <ul class="ticks">
+          <li><i>✓</i> حساب مدرّس بصلاحيات محددة، يشوف كورساته وطلابه بس</li>
+          <li><i>✓</i> حصص مسجلة مرتبة في كورسات ودروس</li>
+          <li><i>✓</i> مجموعات لكل صف أو مستوى، بمواعيد وسعة</li>
+          <li><i>✓</i> تحصيل الاشتراك ومتابعة المتأخرات من شاشته</li>
+          <li><i>✓</i> كود دعوة يضيف بيه المدرّس نفسه للأكاديمية</li>
+        </ul>
+        <a class="btn btn-solid" href="#pricing" data-ripple>افتح حساب مدرّس</a>
+      </div>
+      <div class="mock rv d1">
+        <div class="mock-top"><span>لوحة المدرّس</span><span>أ. محمود</span></div>
+        <div class="mock-row"><div><b>مجموعة الصف الثالث الثانوي</b><small>٢٤ طالب · الأحد ٥ م</small></div><span class="pill">نشطة</span></div>
+        <div class="mock-row"><div><b>المراجعة النهائية</b><small>١٨ طالب · مسجّل</small></div><span class="pill amber">٣ حصص</span></div>
+        <div class="mock-row" style="display:block"><div style="display:flex;justify-content:space-between"><b>تحصيل الشهر</b><b style="color:var(--green)">٨٤٪</b></div><div class="bar2"><i style="width:84%"></i></div><small style="margin-top:6px">١٩ من ٢٣ طالب دفعوا</small></div>
+        <div class="mock-row" style="border-style:dashed;background:#fbf7ee"><div><b>٣ طلبات انضمام</b><small>محتاجة موافقتك</small></div><span class="pill amber">راجع</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="centers" style="padding-top:0">
+  <div class="wrap">
+    <div class="dark-panel rv">
+      <div>
+        <div class="eyebrow" style="color:var(--gold-2)">للسناتر والمراكز</div>
+        <h2>أكتر من مدرّس تحت حساب واحد</h2>
+        <p style="margin:14px 0 0;font-size:16.5px">السنتر بيدير مدرسين وطلاب واشتراكات شهرية من مكان واحد، والطالب بيدخل بكود، وولي الأمر بيشوف تقرير ابنه.</p>
+        <ul class="ticks">
+          <li><i>✓</i> صلاحيات: مدير، مشرف، مدرّس، محاسب</li>
+          <li><i>✓</i> حضور وغياب بكود QR أو كود دخول قصير</li>
+          <li><i>✓</i> اشتراك شهري لكل طالب وتنبيه للمتأخر</li>
+          <li><i>✓</i> تقرير لولي الأمر: حضور، درجات، ومدفوعات</li>
+          <li><i>✓</i> فروع متعددة وتقارير لكل فرع</li>
+        </ul>
+        <a class="btn btn-gold" href="#pricing" data-ripple>اطلب عرض للسنتر</a>
+      </div>
+      <div class="qrbox">
+        <div class="qr"><i></i></div>
+        <b>كود دخول الطالب</b>
+        <small>امسح الكود أو اكتب ٤٨٢٧<br>الحضور بيتسجل في ثانية</small>
+      </div>
     </div>
   </div>
 </section>
@@ -411,6 +552,30 @@ footer a:hover{color:var(--green)}
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>مدير حساب</li>
         </ul>
         <a class="btn btn-ghost" href="#" data-ripple>اتكلم معانا</a>
+      </div>
+    </div>
+    <div class="packst rv"><i></i><h3>باقات على قدّ حجمك</h3><i></i></div>
+    <div class="packs">
+      <div class="pack rv">
+        <div class="k">للطالب الفردي</div>
+        <h3>باكدج الطالب</h3>
+        <div class="p2">١٥٠ <small>ج.م / شهر</small></div>
+        <p>كورسات المرحلة كلها + شهادة، بيتجدد شهريًا.</p>
+        <a class="plink" href="#" data-ripple>اشترك في الباقة <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </div>
+      <div class="pack rv d1">
+        <div class="k">للسنتر · بالمدرّس</div>
+        <h3>باكدج المدرّس</h3>
+        <div class="p2">٤٥٠ <small>ج.م / مدرّس / شهر</small></div>
+        <p>كل مدرّس بحسابه ومجموعاته، والسعر بيزيد بعدد المدرسين.</p>
+        <a class="plink" href="#" data-ripple>احسب باقتك <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </div>
+      <div class="pack rv d2">
+        <div class="k">للسنتر · بالسعة</div>
+        <h3>باكدج السعة</h3>
+        <div class="p2">١٬٨٠٠ <small>ج.م / شهر</small></div>
+        <p>حتى ١٠٠ طالب و٥ مدرّسين، والزيادة بسعر الطالب.</p>
+        <a class="plink" href="#" data-ripple>اطلب عرض للسنتر <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
       </div>
     </div>
     <p class="note" style="margin-top:18px">* أرقام توضيحية للتصميم فقط، مش عرض سعر نهائي.</p>
@@ -512,16 +677,28 @@ addEventListener('scroll',()=>{clearTimeout(swT);swT=setTimeout(sweep,70)},{pass
 addEventListener('load',sweep);
 
 
-/* filters */
-$$('.chip').forEach(c=>c.onclick=()=>{
-  $$('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
-  c.setAttribute('aria-pressed','true');
-  const cat=c.dataset.cat;
+/* filters: category + stage + audience */
+const F={cat:'all',stage:'all',aud:'طالب'};
+function applyFilters(){
+  let shown=0;
   $$('.courses .c').forEach(card=>{
-    const show=cat==='all'||card.dataset.cat===cat;
+    const okCat=F.cat==='all'||card.dataset.cat===F.cat;
+    const okAud=F.aud==='all'||card.dataset.aud===F.aud;
+    const okStage=F.stage==='all'||F.aud!=='طالب'||card.dataset.stage===F.stage;
+    const show=okCat&&okAud&&okStage;
     card.classList.toggle('hide',!show);
-    if(show){card.classList.remove('in');requestAnimationFrame(()=>card.classList.add('in'))}
+    if(show){shown++;card.classList.remove('in');requestAnimationFrame(()=>card.classList.add('in'))}
   });
+  $('#empty').classList.toggle('on',shown===0);
+  $('#stageRow').classList.toggle('off',F.aud!=='all'&&F.aud!=='طالب');
+}
+applyFilters();
+$$('.chip').forEach(c=>c.onclick=()=>{
+  const g=c.dataset.group;
+  F[g]=c.dataset.val;
+  $$('.chip').forEach(x=>{if(x.dataset.group===g)x.setAttribute('aria-pressed',String(x===c))});
+  if(g==='aud'&&F.aud!=='طالب'&&F.aud!=='all'){F.cat='all';$$('.chip[data-group="cat"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.val==='all')))}
+  applyFilters();
 });
 
 /* pricing toggle */
