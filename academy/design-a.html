@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أكاديميتك — تصميم A (الواحة) | منصة الأكاديميات</title>
+<meta name="description" content="تصميم مقترح A لمنصة الأكاديميات: هوية دافئة، تخطيط تحريري، تفاعل عند التمرير، وأزرار بحالات hover وضغط واضحة.">
+<meta name="theme-color" content="#0f2a22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#10261f; --paper:#fbf7ef; --card:#fffdf8; --gold:#c0892c; --gold-2:#e2b45c;
+  --green:#12493a; --green-2:#1c6b52; --line:#e8dfca; --muted:#5f6f68; --r:18px;
+  --shadow:0 1px 2px rgba(16,38,31,.05),0 12px 34px -18px rgba(16,38,31,.35);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.brand,.num{font-family:Almarai,system-ui,sans-serif;line-height:1.3;margin:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:#f2ead7;color:#7a5a15;border:1px solid var(--line)}
+
+/* progress + rail */
+#bar{position:fixed;inset-inline:0;top:0;height:3px;background:transparent;z-index:80}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green-2));transition:width .12s linear}
+.rail{position:fixed;inset-inline-start:20px;top:50%;translate:0 -50%;z-index:70;display:flex;flex-direction:column;gap:14px}
+.rail a{width:10px;height:10px;border-radius:50%;background:#d9cfb8;transition:.35s var(--ease);position:relative}
+.rail a.on{background:var(--green);scale:1.5}
+.rail a span{position:absolute;inset-inline-start:20px;top:50%;translate:0 -50%;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;opacity:0;transition:.3s;pointer-events:none}
+.rail a:hover span{opacity:1}
+@media(max-width:1100px){.rail{display:none}}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(251,247,239,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.35s}
+header.stuck{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(16,38,31,.5)}
+.nav{display:flex;align-items:center;gap:22px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.2px}
+.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,var(--green),#0b2f25);display:grid;place-items:center;color:#f6e3b6;font-weight:800;font-size:19px;box-shadow:0 8px 18px -10px rgba(18,73,58,.9)}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{padding:9px 14px;border-radius:10px;font-weight:700;font-size:15.5px;color:#3a4a43;position:relative;transition:.25s}
+.links a::after{content:"";position:absolute;inset-inline:14px;bottom:5px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.links a:hover{color:var(--ink)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.burger{display:none;margin-inline-start:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger span+span{margin-top:5px}
+@media(max-width:900px){.links,.nav .btn{display:none}.burger{display:grid}}
+.drawer{position:fixed;inset:0;z-index:90;background:rgba(16,38,31,.45);opacity:0;pointer-events:none;transition:.3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer .panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(320px,86vw);background:var(--paper);padding:26px 22px;display:flex;flex-direction:column;gap:6px;translate:100% 0;transition:.38s var(--ease)}
+.drawer.open .panel{translate:0 0}
+.drawer .panel a{padding:14px 12px;border-radius:12px;font-weight:700;font-size:17px}
+.drawer .panel a:active{background:#f0e8d6}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:14px;font-family:inherit;font-weight:800;font-size:16px;border:0;cursor:pointer;overflow:hidden;transition:transform .18s var(--ease),box-shadow .3s,background .3s,color .3s}
+.btn:active{transform:translateY(2px) scale(.985)}
+.btn-solid{background:linear-gradient(180deg,var(--green-2),var(--green));color:#fff;box-shadow:0 14px 30px -16px rgba(18,73,58,.95)}
+.btn-solid:hover{box-shadow:0 20px 38px -16px rgba(18,73,58,.95);transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#3a2a06;box-shadow:0 14px 28px -16px rgba(192,137,44,.95)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #d8cdb4}
+.btn-ghost:hover{background:#f4ecd9;border-color:#c9bb9a}
+.btn .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(2.6);opacity:0}}
+.btn-ghost .rp{background:rgba(18,73,58,.18)}
+
+/* hero */
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-end:-160px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#f0dfb8 0%,transparent 66%);filter:blur(6px);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center;position:relative}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;letter-spacing:-1.2px}
+h1 em{font-style:normal;color:var(--green-2);position:relative}
+h1 em::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:10px;background:linear-gradient(90deg,rgba(226,180,92,.55),rgba(226,180,92,.1));z-index:-1;border-radius:4px}
+.lead{font-size:19px;color:#41544c;margin:18px 0 26px;max-width:52ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.meta{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;font-size:14.5px;color:var(--muted);font-weight:700}
+.meta b{color:var(--ink);font-family:Almarai;font-size:19px;display:block}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:30px}.hero{padding:34px 0 20px}.lead{font-size:17.5px}}
+
+/* phone mock */
+.phone{width:min(300px,80vw);aspect-ratio:9/18.6;margin-inline:auto;border-radius:38px;background:linear-gradient(160deg,#173a30,#0a211b);padding:11px;box-shadow:0 40px 70px -40px rgba(16,38,31,.8),inset 0 0 0 1px rgba(255,255,255,.08);position:relative;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-.6deg)}}
+.screen{height:100%;border-radius:28px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.sc-top{padding:16px 14px 10px;background:linear-gradient(160deg,#14503f,#0d3329);color:#fff}
+.sc-top small{opacity:.72;font-size:11.5px;font-weight:700}
+.sc-top strong{display:block;font-family:Almarai;font-size:17px;margin-top:3px}
+.sc-body{padding:12px;display:grid;gap:9px;overflow:hidden}
+.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:9px;align-items:center}
+.mini .th{width:44px;height:44px;border-radius:11px;flex:none;background:linear-gradient(140deg,#e9d9b3,#cbb076)}
+.mini .th.b{background:linear-gradient(140deg,#cfe4d8,#8fbfa7)}
+.mini .th.c{background:linear-gradient(140deg,#dfd7ee,#b3a4d6)}
+.mini strong{font-size:12.5px;display:block;font-family:Almarai}
+.mini small{font-size:11px;color:var(--muted)}
+.prog{height:6px;border-radius:6px;background:#ece5d5;overflow:hidden;margin-top:5px}
+.prog i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--gold),var(--green-2));border-radius:6px}
+
+/* stats strip */
+.strip{border-block:1px solid var(--line);background:linear-gradient(180deg,#fffdf8,#f7f1e2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:24px 0}
+.stat{text-align:center}
+.stat b{display:block;font-family:Almarai;font-size:clamp(24px,3.6vw,34px);color:var(--green);letter-spacing:-.5px}
+.stat small{font-size:13.5px;color:var(--muted);font-weight:700}
+@media(max-width:640px){.strip .wrap{grid-template-columns:repeat(2,1fr);gap:18px}}
+
+/* sections */
+section{padding:76px 0}
+@media(max-width:700px){section{padding:52px 0}}
+.sec-head{max-width:64ch;margin-bottom:34px}
+.eyebrow{font-size:13.5px;font-weight:800;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(26px,3.8vw,40px);font-weight:800;margin-top:8px;letter-spacing:-.8px}
+.sec-head p{color:#41544c;font-size:17.5px;margin:12px 0 0}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;transition:.4s var(--ease);position:relative;overflow:hidden}
+.f::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--green-2));transform:scaleY(0);transform-origin:top;transition:.4s var(--ease)}
+.f:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#dccfb1}
+.f:hover::after{transform:scaleY(1)}
+.ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#f3ead6;color:var(--green);margin-bottom:16px;transition:.4s var(--ease)}
+.f:hover .ic{background:var(--green);color:#f6e3b6;transform:rotate(-6deg) scale(1.05)}
+.f h3{font-size:19px;margin-bottom:7px}
+.f p{margin:0;color:#4a5b54;font-size:15.5px;line-height:1.7}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+
+/* courses */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1.5px solid #ddd1b6;background:#fffdf8;padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:#4b5c55;transition:.28s var(--ease)}
+.chip:hover{border-color:var(--green-2);color:var(--green)}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 10px 22px -14px rgba(18,73,58,.9)}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.45s var(--ease);cursor:pointer}
+.c:hover{transform:translateY(-8px);box-shadow:0 30px 50px -34px rgba(16,38,31,.6)}
+.c:active{transform:translateY(-3px) scale(.995)}
+.c .top{height:132px;position:relative;overflow:hidden;display:grid;place-items:center;font-family:Almarai;font-size:44px;font-weight:800;color:rgba(255,255,255,.9)}
+.c .top::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.35),transparent 60%);transition:.6s var(--ease)}
+.c:hover .top::before{transform:scale(1.6) translate(-10%,10%)}
+.t1{background:linear-gradient(140deg,#1c6b52,#0d3329)}
+.t2{background:linear-gradient(140deg,#b98a2f,#6d4c10)}
+.t3{background:linear-gradient(140deg,#3c5d8a,#16283f)}
+.t4{background:linear-gradient(140deg,#7a4f8f,#331a40)}
+.t5{background:linear-gradient(140deg,#a8543f,#4b1d13)}
+.t6{background:linear-gradient(140deg,#3f7a6a,#123a30)}
+.c .body{padding:18px}
+.c h3{font-size:17.5px;margin-bottom:6px}
+.c p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.c .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:Almarai;font-weight:800;font-size:19px;color:var(--green)}
+.price s{font-size:13px;color:#9aa79f;font-weight:400;margin-inline-start:6px}
+.c .go{font-size:13.5px;font-weight:800;color:var(--gold);display:inline-flex;gap:6px;align-items:center;transition:.3s}
+.c:hover .go{gap:11px}
+.hide{display:none!important}
+@media(max-width:900px){.courses{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.courses{grid-template-columns:1fr}}
+
+/* pricing */
+.toggle{display:inline-flex;background:#f1e9d7;border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:30px}
+.toggle button{border:0;background:transparent;font-family:inherit;font-weight:800;font-size:15px;padding:10px 20px;border-radius:999px;cursor:pointer;color:#5d6b63;transition:.3s var(--ease)}
+.toggle button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 6px 16px -10px rgba(16,38,31,.6)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;transition:.4s var(--ease);position:relative}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.plan.best{background:linear-gradient(170deg,#12493a,#0a241d);color:#f4f0e4;border-color:#12493a;box-shadow:0 40px 60px -40px rgba(18,73,58,.9)}
+.plan.best .muted,.plan.best li{color:#c8d6cf}
+.badge{position:absolute;top:-13px;inset-inline-start:22px;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#3a2a06;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px}
+.plan h3{font-size:19px;margin-bottom:4px}
+.plan .amt{font-family:Almarai;font-size:40px;font-weight:800;letter-spacing:-1.5px;margin:12px 0 2px;transition:.25s var(--ease)}
+.plan .amt small{font-size:15px;font-weight:700;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:11px;font-size:15px;color:#43544d}
+.plan li{display:flex;gap:9px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:6px;color:var(--green-2)}
+.plan.best li svg{color:var(--gold-2)}
+.plan .btn{width:100%}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.q p{margin:0 0 16px;font-size:16px;line-height:1.8}
+.who{display:flex;gap:11px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#d9c79c,#a8894e);display:grid;place-items:center;font-weight:800;color:#3a2a06;font-family:Almarai}
+.who b{display:block;font-size:15px}
+.who small{color:var(--muted);font-size:13px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:840px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s}
+details[open]{border-color:#d9caa6;box-shadow:var(--shadow)}
+summary{cursor:pointer;list-style:none;padding:19px 22px;font-weight:800;font-size:16.5px;display:flex;justify-content:space-between;gap:14px;align-items:center;font-family:Almarai}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:26px;height:26px;border-radius:50%;background:#f1e8d4;display:grid;place-items:center;flex:none;transition:.35s var(--ease);color:var(--green);font-weight:800}
+details[open] summary .pm{transform:rotate(45deg);background:var(--green);color:#fff}
+details .ans{padding:0 22px 20px;color:#46574f;font-size:15.5px;line-height:1.85;animation:sl .35s var(--ease)}
+@keyframes sl{from{opacity:0;transform:translateY(-6px)}}
+
+/* final cta */
+.final{background:linear-gradient(150deg,#12493a,#081d17);color:#f4f0e4;border-radius:26px;padding:54px 40px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(226,180,92,.35),transparent 65%);top:-180px;inset-inline-end:-120px}
+.final h2{color:#fff;font-size:clamp(24px,3.6vw,36px)}
+.final p{color:#c9d7d0;margin:14px auto 26px;max-width:52ch}
+@media(max-width:640px){.final{padding:38px 22px;border-radius:20px}}
+
+footer{padding:44px 0 100px;border-top:1px solid var(--line);margin-top:60px;color:var(--muted);font-size:14.5px}
+footer .cols{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{font-weight:700}
+footer a:hover{color:var(--green)}
+
+/* mobile sticky cta */
+.sticky{position:fixed;inset-inline:12px;bottom:12px;z-index:65;display:none;gap:10px;background:rgba(255,253,248,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(16,38,31,.7);transform:translateY(140%);transition:.45s var(--ease)}
+.sticky.show{transform:none}
+.sticky .btn{flex:1;padding:13px 14px;font-size:15px}
+@media(max-width:900px){.sticky{display:flex}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.note{font-size:13px;color:#8a9791;text-align:center;padding:0 0 10px}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+
+<nav class="rail" aria-label="تنقل سريع">
+  <a href="#top" data-rail="top" aria-label="البداية"><span>البداية</span></a>
+  <a href="#why" data-rail="why" aria-label="المزايا"><span>المزايا</span></a>
+  <a href="#courses" data-rail="courses" aria-label="الكورسات"><span>الكورسات</span></a>
+  <a href="#pricing" data-rail="pricing" aria-label="الأسعار"><span>الأسعار</span></a>
+  <a href="#faq" data-rail="faq" aria-label="الأسئلة"><span>الأسئلة</span></a>
+</nav>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">أ</span> أكاديميتك</a>
+    <div class="links">
+      <a href="#why">المزايا</a>
+      <a href="#courses">الكورسات</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
+    </div>
+    <a class="btn btn-gold" href="#pricing" data-ripple>ابدأ الآن</a>
+    <button class="burger" id="bg" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="dr">
+  <div class="panel">
+    <a class="brand" href="#top" style="margin-bottom:14px"><span class="mark">أ</span> أكاديميتك</a>
+    <a href="#why">المزايا</a>
+    <a href="#courses">الكورسات</a>
+    <a href="#pricing">الأسعار</a>
+    <a href="#faq">الأسئلة</a>
+    <a class="btn btn-solid" href="#pricing" data-ripple style="margin-top:14px">ابدأ الآن</a>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill">✦ تصميم مقترح A — «الواحة»</span>
+      <h1 style="margin-top:18px">أكاديميتك أونلاين، <em>باسمك</em>، من غير مبرمج</h1>
+      <p class="lead">أقسام وكورسات ودروس، تسجيل طلاب، دفع محلي، شهادات بكود تحقق، ولوحة تحكم كاملة. كل ده جاهز من أول يوم، وبسرعة تحميل تخلي الطالب ميفكرش يستنى.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#courses" data-ripple>شوف الكورسات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+        <a class="btn btn-ghost" href="#pricing" data-ripple>الأسعار</a>
+      </div>
+      <div class="meta">
+        <div><b>٦</b> أجزاء جاهزة</div>
+        <div><b>٤</b> أقسام</div>
+        <div><b>٧</b> كورسات في الديمو</div>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="sc-top"><small>أهلاً يا أحمد</small><strong>كورساتك</strong></div>
+        <div class="sc-body">
+          <div class="mini"><div class="th"></div><div style="flex:1"><strong>المحاسبة المالية</strong><small>١٢ درس · ٦٤٪ خلصت</small><div class="prog"><i></i></div></div></div>
+          <div class="mini"><div class="th b"></div><div style="flex:1"><strong>إكسل للمحاسبين</strong><small>٩ دروس · جديد</small><div class="prog"><i style="width:22%"></i></div></div></div>
+          <div class="mini"><div class="th c"></div><div style="flex:1"><strong>التسويق الرقمي</strong><small>١٦ درس · ٣٨٪ خلصت</small><div class="prog"><i style="width:38%"></i></div></div></div>
+          <div class="mini" style="background:linear-gradient(140deg,#12493a,#0a241d);color:#fff;border:0"><div style="flex:1"><strong style="color:#fff">شهادة جاهزة</strong><small style="color:#bcd0c7">كود تحقق: AC-2481</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>٤</b><small>أقسام رئيسية</small></div>
+    <div class="stat"><b>٧</b><small>كورسات جاهزة</small></div>
+    <div class="stat"><b>٠٪</b><small>عمولة على مبيعاتك</small></div>
+    <div class="stat"><b>١٠٠٪</b><small>واجهة عربية RTL</small></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">ليه أكاديميتك</div>
+      <h2>كل حاجة محتاجها لتبيع كورس، في مكان واحد</h2>
+      <p>مش مجرد صفحة كورسات: عزل بيانات، دفع، شهادات، مالية، وحضور بكود QR.</p>
+    </div>
+    <div class="feat">
+      <div class="f rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>عزل كامل بين الأكاديميات</h3><p>كل أكاديمية بتشوف بياناتها هي بس، والعزل متطبق على مستوى قاعدة البيانات نفسها — مش على مستوى الشاشة.</p></div>
+      <div class="f rv d1"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4"/></svg></div><h3>دفع محلي يشتغل عندنا</h3><p>فودافون كاش وإنستاباي وتحويل بنكي، والطلب يقف «قيد المراجعة» لحد ما تأكده من اللوحة فيفتح الكورس لوحده.</p></div>
+      <div class="f rv d2"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></svg></div><h3>شهادة بكود تحقق</h3><p>بتتصدر أوتوماتيك لما الطالب يخلص دروس الكورس، وليها كود أي حد يتأكد منه من صفحة عامة.</p></div>
+      <div class="f rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></div><h3>مالية أكاديميتك</h3><p>خزنة ومحفظة وبنك، دخل ومصروف من نفس الشاشة، ورصيد كل حساب وصافي الشهر بيتحسبوا تلقائي.</p></div>
+      <div class="f rv d1"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg></div><h3>أكواد QR للحضور</h3><p>كود للطالب، كود لولي الأمر يشوف بيه أولاده، كود للإيصال، وكود حضور بيتسجل بمسح واحد.</p></div>
+      <div class="f rv d2"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>سريع فعلًا</h3><p>صفحة واحدة خفيفة بدون مكتبات تقيلة، بتفتح في أقل من ثانية على موبايل شبكة متوسطة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">من داخل المنصة</div>
+      <h2>كورسات بتظهر للطالب بشكل يخليه يبدأ</h2>
+      <p>جرّب الفلاتر — كل زرار بيشتغل فعلًا، والحركة ناعمة بدون تهنيج.</p>
+    </div>
+    <div class="chips rv" role="group" aria-label="تصفية الكورسات">
+      <button class="chip" data-cat="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-cat="acc" aria-pressed="false">محاسبة</button>
+      <button class="chip" data-cat="mkt" aria-pressed="false">تسويق</button>
+      <button class="chip" data-cat="dev" aria-pressed="false">برمجة</button>
+      <button class="chip" data-cat="design" aria-pressed="false">تصميم</button>
+    </div>
+    <div class="courses">
+      <article class="c rv" data-cat="acc" tabindex="0">
+        <div class="top t1">مح</div>
+        <div class="body"><h3>أساسيات المحاسبة المالية</h3><p>١٢ درس · مستوى مبتدئ</p>
+          <div class="row"><span class="price">٨٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv d1" data-cat="acc" tabindex="0">
+        <div class="top t2">إك</div>
+        <div class="body"><h3>إكسل للمحاسبين</h3><p>٩ دروس · مستوى متوسط</p>
+          <div class="row"><span class="price">٦٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv d2" data-cat="mkt" tabindex="0">
+        <div class="top t3">تس</div>
+        <div class="body"><h3>التسويق الرقمي من الصفر</h3><p>١٦ درس · مستوى مبتدئ</p>
+          <div class="row"><span class="price">١٬٢٠٠ ج.م <s>١٬٥٠٠</s></span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv" data-cat="dev" tabindex="0">
+        <div class="top t4">با</div>
+        <div class="body"><h3>بايثون للمبتدئين</h3><p>٢٠ درس · مستوى مبتدئ</p>
+          <div class="row"><span class="price">١٬٤٠٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv d1" data-cat="design" tabindex="0">
+        <div class="top t5">ui</div>
+        <div class="body"><h3>تصميم واجهات UI/UX</h3><p>١٤ درس · مستوى متوسط</p>
+          <div class="row"><span class="price">١٬١٠٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+      <article class="c rv d2" data-cat="mkt" tabindex="0">
+        <div class="top t6">إن</div>
+        <div class="body"><h3>إنجليزي للمحادثة B1</h3><p>١٨ درس · كل المستويات</p>
+          <div class="row"><span class="price">٧٥٠ ج.م</span><span class="go">اشترك <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:linear-gradient(180deg,#f7f1e2,#fbf7ef)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">الأسعار</div>
+      <h2>خطة واضحة، بدون مفاجآت</h2>
+      <p>بدّل بين الشهري والسنوي وشوف الفرق — الأرقام بتتحرك بحركة ناعمة.</p>
+    </div>
+    <div class="toggle rv" role="group" aria-label="مدة الاشتراك">
+      <button id="m" aria-pressed="true">شهري</button>
+      <button id="y" aria-pressed="false">سنوي — وفّر ٢٠٪</button>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>البداية</h3><p style="color:var(--muted);font-size:14.5px;margin:0">لمدرّس واحد بيبدأ</p>
+        <div class="amt" data-m="٤٩٩" data-y="٤٧٩٠">٤٩٩ <small>ج.م / شهر</small></div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>كورسات ودروس غير محدودة</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>دفع يدوي + تأكيد من اللوحة</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>شهادات بكود تحقق</li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-ripple>اختار الخطة</a>
+      </div>
+      <div class="plan best rv d1">
+        <span class="badge">الأكثر اختيارًا</span>
+        <h3>النمو</h3><p style="color:#bcd0c7;font-size:14.5px;margin:0">لأكاديمية بمدرّسين كتير</p>
+        <div class="amt" data-m="٩٩٩" data-y="٩٥٩٠">٩٩٩ <small>ج.م / شهر</small></div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>صلاحيات مالك ومشرف ومدرّس</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>مالية وحضور QR</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>نطاق خاص باسمك</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>دعم واتساب</li>
+        </ul>
+        <a class="btn btn-gold" href="#" data-ripple>ابدأ تجربة ١٤ يوم</a>
+      </div>
+      <div class="plan rv d2">
+        <h3>الأعمال</h3><p style="color:var(--muted);font-size:14.5px;margin:0">أكثر من فرع أو علامة</p>
+        <div class="amt" data-m="١٩٩٩" data-y="١٩١٩٠">١٬٩٩٩ <small>ج.م / شهر</small></div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>فروع متعددة</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>تقارير متقدمة</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>مدير حساب</li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-ripple>اتكلم معانا</a>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">* أرقام توضيحية للتصميم فقط، مش عرض سعر نهائي.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">آراء</div><h2>اللي جرّبوا، قالوا إيه</h2></div>
+    <div class="quotes">
+      <div class="q rv"><p>«كنت بدفع لمبرمج كل تعديل. دلوقتي بضيف كورس ودرس من الموبايل، والشهادة بتطلع لوحدها.»</p><div class="who"><div class="av">م</div><div><b>محمود س.</b><small>مدرّس محاسبة</small></div></div></div>
+      <div class="q rv d1"><p>«أهم حاجة عندي إن الطالب يدفع فودافون كاش من غير ما يبعتلي واتساب. بقى الطلب نفسه هو الرسالة.»</p><div class="who"><div class="av">س</div><div><b>سارة ع.</b><small>سنتر تعليمي</small></div></div></div>
+      <div class="q rv d2"><p>«لوحة المالية وفرت عليّ دفتر كامل. صافي الشهر بيظهر لوحده وأنا مش بحسب.»</p><div class="who"><div class="av">أ</div><div><b>أحمد ف.</b><small>أكاديمية تدريب</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">أسئلة</div><h2>اللي بيتكرر</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>محتاج مبرمج أعدّل الكورسات؟<span class="pm">+</span></summary><div class="ans">لأ. كل حاجة من لوحة التحكم: أقسام، كورسات، دروس، أسعار، وترتيب. التعديل بيظهر للطلاب على طول.</div></details>
+      <details class="rv d1"><summary>الدفع بيشتغل إزاي؟<span class="pm">+</span></summary><div class="ans">الطالب بيحوّل على فودافون كاش أو إنستاباي ويرفع صورة التحويل، والطلب يقف «قيد المراجعة» لحد ما تأكده، ساعتها الكورس بيفتح تلقائي.</div></details>
+      <details class="rv d2"><summary>الشهادة معتمدة؟<span class="pm">+</span></summary><div class="ans">الشهادة صادرة من أكاديميتك باسمها، ومعاها كود تحقق أي حد يقدر يفتحه من صفحة عامة ويتأكد إنها حقيقية.</div></details>
+      <details class="rv"><summary>ولي الأمر بيشوف إيه؟<span class="pm">+</span></summary><div class="ans">كود خاص بولي الأمر بيفتح صفحة فيها أولاده، حضورهم، ومدفوعاتهم — من غير ما يشوف بيانات طالب تاني.</div></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>ابدأ أكاديميتك النهاردة</h2>
+      <p>رابط باسمك، كورساتك، طلابك، وشهاداتك — كل ده جاهز قبل ما تخلص قهوتك.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-gold" href="#" data-ripple>ابدأ تجربة مجانية</a>
+        <a class="btn btn-ghost" href="#" style="border-color:rgba(255,255,255,.35);color:#f4f0e4" data-ripple>شوف الديمو</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div class="brand" style="font-size:16px"><span class="mark" style="width:32px;height:32px;border-radius:10px;font-size:16px">أ</span> أكاديميتك</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="#">الخصوصية</a><a href="#">الشروط</a><a href="#">تواصل</a></div>
+    <div>تصميم A — عرض فقط، مش النسخة الحية.</div>
+  </div>
+</footer>
+
+<div class="sticky" id="stk">
+  <a class="btn btn-ghost" href="#courses" data-ripple>الكورسات</a>
+  <a class="btn btn-solid" href="#pricing" data-ripple>ابدأ الآن</a>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* progress + header + rail */
+const bar=$('#bar i'),hd=$('#hd'),stk=$('#stk');
+function onScroll(){
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  bar.style.width=(p*100)+'%';
+  hd.classList.toggle('stuck',h.scrollTop>10);
+  stk.classList.toggle('show',h.scrollTop>620);
+  let cur='top';
+  $$('main section[id],div.strip').forEach(()=>{});
+  ['top','why','courses','pricing','faq'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight*.45)cur=id;
+  });
+  $$('.rail a').forEach(a=>a.classList.toggle('on',a.dataset.rail===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* drawer */
+const dr=$('#dr'),bg=$('#bg');
+bg.onclick=()=>{const o=dr.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+dr.onclick=e=>{if(e.target===dr||e.target.tagName==='A'){dr.classList.remove('open');bg.setAttribute('aria-expanded','false')}};
+
+/* ripple */
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('[data-ripple]');if(!b)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+  const s=document.createElement('span');s.className='rp';
+  s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),620);
+});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+$$('.rv').forEach(el=>io.observe(el));
+/* safety net: anything already scrolled past shows even if the observer missed it */
+let swT;function sweep(){$$('.rv').forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight*0.92)el.classList.add('in')})}
+addEventListener('scroll',()=>{clearTimeout(swT);swT=setTimeout(sweep,70)},{passive:true});
+addEventListener('load',sweep);
+
+
+/* filters */
+$$('.chip').forEach(c=>c.onclick=()=>{
+  $$('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed','true');
+  const cat=c.dataset.cat;
+  $$('.courses .c').forEach(card=>{
+    const show=cat==='all'||card.dataset.cat===cat;
+    card.classList.toggle('hide',!show);
+    if(show){card.classList.remove('in');requestAnimationFrame(()=>card.classList.add('in'))}
+  });
+});
+
+/* pricing toggle */
+const m=$('#m'),y=$('#y');
+function setPlan(annual){
+  m.setAttribute('aria-pressed',String(!annual));y.setAttribute('aria-pressed',String(annual));
+  $$('.amt').forEach(a=>{
+    a.style.transform='translateY(-8px)';a.style.opacity='0';
+    setTimeout(()=>{
+      a.innerHTML=(annual?a.dataset.y:a.dataset.m)+' <small>ج.م / '+(annual?'سنة':'شهر')+'</small>';
+      a.style.transform='none';a.style.opacity='1';
+    },160);
+  });
+}
+m.onclick=()=>setPlan(false);y.onclick=()=>setPlan(true);
+
+/* keyboard on cards */
+$$('.courses .c').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter')c.click()}));
+</script>
+</body>
+</html>
