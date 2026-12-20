@@ -605,6 +605,7 @@ body[data-theme] .svc-item .amt{color:#8A6A2A!important}
           </div>
   </div>
 
+  <p class="hint" id="activityNotice">نسجّل نشاطك في التجربة لمدة ٣٠ يومًا برقم زيارة عشوائي، مع نوع الجهاز وموقع الشبكة التقريبي (المدينة والبلد عند توافرهما). لا نحفظ اسمك أو هاتفك أو عنوان الإنترنت (IP) أو اللي بتكتبه في السجل.</p>
   <div class="p-mid" id="viewForm">
     <div class="label-row"><div class="card-kind">بطاقة الولاء · LOYALTY CARD</div></div>
     <div class="intro">أنشئ بطاقتك الآن، ثم اضغط «أضف ختمًا» عند كل زيارة. بعد ٦ أختام تفتح المكافأة. تُحفظ البطاقة على هذا الجهاز.</div>
@@ -2976,12 +2977,15 @@ var qrcode = function() {
     <button class="close primary" id="svcSave" type="button">حفظ · Save</button>
   </div>
 </div>
+<script src="./activity.js"></script>
 <script>
 (function(){
+  function activity(ev){if(typeof window.recordDemoActivity==='function')window.recordDemoActivity(ev)}
   var KEY='almohandis_card_demo_v1', MAX=6;
   /* ---------- counters: four counts only, nothing else leaves the device ---------- */
   var COUNT_NS='almohandis-card-demo';
   function track(ev){
+    activity(ev);
     try{
       if(!window.fetch)return;
       var u='https://almohandis-counters.raminabilali.workers.dev/hit/'+COUNT_NS+'/'+ev;
@@ -3054,8 +3058,8 @@ var qrcode = function() {
   });
   function resetStamps(){card.stamps=0;save(card);render()}
   $('btnRedeem').addEventListener('click',function(){card.redeemed=(card.redeemed||0)+1;resetStamps();track('redeem')});
-  $('btnReset').addEventListener('click',function(){if(confirm('إعادة الأختام إلى الصفر؟'))resetStamps()});
-  $('btnDelete').addEventListener('click',function(){if(confirm('حذف البطاقة من هذا الجهاز؟')){card=null;try{localStorage.removeItem(KEY)}catch(e){}$('nm').value='';$('ph').value='';render()}});
+  $('btnReset').addEventListener('click',function(){if(confirm('إعادة الأختام إلى الصفر؟')){resetStamps();activity('reset')}});
+  $('btnDelete').addEventListener('click',function(){if(confirm('حذف البطاقة من هذا الجهاز؟')){card=null;try{localStorage.removeItem(KEY)}catch(e){}$('nm').value='';$('ph').value='';render();activity('delete')}});
 
   /* ---------- services / price list: editable by the card holder, saved on this device ---------- */
   var SVC_KEY='almohandis_services_demo_v1';
@@ -3121,7 +3125,7 @@ var qrcode = function() {
     if(a==='add'){openSvcSheet(gi,null);return}
     var ii=parseInt(b.getAttribute('data-i'),10);
     if(a==='edit'){openSvcSheet(gi,ii);return}
-    if(a==='del'){var it=services[gi].items[ii];if(confirm('حذف «'+it.n+'» من القائمة؟')){services[gi].items.splice(ii,1);saveSvc();renderSvc()}}
+    if(a==='del'){var it=services[gi].items[ii];if(confirm('حذف «'+it.n+'» من القائمة؟')){services[gi].items.splice(ii,1);saveSvc();renderSvc();activity('services-change')}}
   });
   $('svcSave').addEventListener('click',function(){if(!svcAt)svcAt={g:0,i:null};
     var nm=$('svcName').value.trim().replace(/\s+/g,' ');
@@ -3135,9 +3139,9 @@ var qrcode = function() {
       it.n=nm;it.p=pr;
       if(gi!==svcAt.g){services[svcAt.g].items.splice(svcAt.i,1);services[gi].items.push(it)}
     }
-    saveSvc();renderSvc();closeSvcSheet();
+    saveSvc();renderSvc();closeSvcSheet();activity('services-change');
   });
-  $('svcReset').addEventListener('click',function(){if(confirm('استعادة قائمة الخدمات التجريبية؟')){services=svcClone(SVC_DEFAULT);saveSvc();renderSvc()}});
+  $('svcReset').addEventListener('click',function(){if(confirm('استعادة قائمة الخدمات التجريبية؟')){services=svcClone(SVC_DEFAULT);saveSvc();renderSvc();activity('services-change')}});
   renderSvc();
 
 
