@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصة الأكاديمية — نسخة تجريبية | ALMOHANDIS SYSTEMS</title>
-<meta name="description" content="نسخة تجريبية من منصة الأكاديمية من ALMOHANDIS SYSTEMS: أقسام وكورسات ودروس، تسجيل طلاب، دفع فودافون كاش وإنستاباي، شهادات برقم تحقق، ولوحة تحكم.">
+<title>منصة الأكاديمية — نسخة عرض | ALMOHANDIS SYSTEMS</title>
+<meta name="description" content="نسخة عرض من منصة الأكاديمية من ALMOHANDIS SYSTEMS: أقسام وكورسات ودروس، تسجيل طلاب، دفع فودافون كاش وإنستاباي، شهادات برقم تحقق، ولوحة تحكم.">
 <link rel="canonical" href="https://almohandis-systems.github.io/academy/app/">
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="../style.css">
@@ -95,7 +95,7 @@ async function vHome(){
   if(!S.user)return `<div class="wrap" style="padding:22px 0;max-width:640px">
    <div class="card"><h1>المنصة بتفتح بحساب الأكاديمية</h1>
    <p class="muted">الأقسام والكورسات بتظهر بعد تسجيل الدخول بحساب الأكاديمية.</p>
-   <p class="muted">ولو عايز تشوف المنصة شغالة بالكامل — أقسام وكورسات ودروس ودفع وشهادات — جرّب النسخة التجريبية.</p>
+   <p class="muted">ولو عايز تشوف المنصة شغالة بالكامل — أقسام وكورسات ودروس ودفع وشهادات — جرّب نسخة العرض.</p>
    <div class="row" style="gap:8px;margin-top:12px"><a class="btn amber" href="../demo.html">جرّب الديمو</a><a class="btn ghost" href="#/login">دخول</a></div>
    </div></div>`;
   const deps=await api('/rest/v1/departments?select=id,name,parent_id,icon,color&order=sort_order');
