@@ -593,7 +593,7 @@ body[data-theme] .svc-item .amt{color:#8A6A2A!important}
 <div class="panels"><section class="panel panel-own"><div class="panel-inner">
 <div class="col-a">
   <div class="p-top">
-    <div class="p-line"><span class="tag">بطاقة تجريبية</span><span class="pill">نسخة تفاعلية</span></div>
+    <div class="p-line"><span class="tag">بطاقة نموذجية</span><span class="pill">نسخة تفاعلية</span></div>
     <div class="logo-lockup"><span class="brandmark" role="img" aria-label="ALMOHANDIS SYSTEMS"></span></div>
           <div class="themes" id="themes" role="group" aria-label="الشكل · Theme">
             <span class="lbl">THEME</span>
@@ -649,7 +649,7 @@ body[data-theme] .svc-item .amt{color:#8A6A2A!important}
   <button class="install" id="btnStamp" type="button" hidden>أضف ختمًا · Add stamp</button>
   <button class="install" id="btnRedeem" type="button" hidden>استلمت المكافأة · Redeem &amp; reset</button>
   <div class="row2" id="row2" hidden><button class="linkbtn" id="btnReset" type="button">إعادة الأختام · Reset stamps</button><button class="linkbtn" id="btnDelete" type="button">حذف البطاقة · Delete card</button></div>
-  <div class="hint" id="hint">نموذج تجريبي. لا حاجة لحساب أو كلمة مرور.</div>
+  <div class="hint" id="hint">نموذج عرض. لا حاجة لحساب أو كلمة مرور.</div>
 </div>
 
 <div class="p-services svc" id="services">
@@ -660,7 +660,7 @@ body[data-theme] .svc-item .amt{color:#8A6A2A!important}
   <div class="svc-note"><span class="svc-en">OUR SERVICES &amp; PRICES</span><span>الأسعار بالدينار الكويتي · Prices in KWD</span></div>
   <div id="svcList"></div>
   <div class="svc-foot">الأسعار لا تشمل الإضافات، وتُحسب عند الزيارة. بطاقة الولاء: بعد ٦ أختام تحصل على خصم ١٥٪ على الخدمة التالية.</div>
-  <div class="svc-reset" id="svcResetRow" hidden><button class="linkbtn" id="svcReset" type="button">استعادة القائمة التجريبية · Restore example list</button></div>
+  <div class="svc-reset" id="svcResetRow" hidden><button class="linkbtn" id="svcReset" type="button">استعادة القائمة النموذجية · Restore example list</button></div>
 </div>
 
   <div class="sig">ALMOHANDIS SYSTEMS</div>
@@ -3022,7 +3022,7 @@ var qrcode = function() {
     var has=!!card;
     $('viewForm').hidden=has;$('viewCard').hidden=!has;$('colb').hidden=!has;
     $('btnCreate').hidden=has;$('row2').hidden=!has;
-    if(!has){$('btnStamp').hidden=true;$('btnRedeem').hidden=true;$('hint').textContent='نموذج تجريبي. لا حاجة لحساب أو كلمة مرور.';return}
+    if(!has){$('btnStamp').hidden=true;$('btnRedeem').hidden=true;$('hint').textContent='نموذج عرض. لا حاجة لحساب أو كلمة مرور.';return}
     var n=Math.min(card.stamps,MAX),full=n>=MAX;
     $('mname').textContent=card.name;$('av').textContent=Array.from(card.name)[0]||'؟';
     $('mphone').textContent=card.phone||'';$('mphone').hidden=!card.phone;
@@ -3141,7 +3141,7 @@ var qrcode = function() {
     }
     saveSvc();renderSvc();closeSvcSheet();activity('services-change');
   });
-  $('svcReset').addEventListener('click',function(){if(confirm('استعادة قائمة الخدمات التجريبية؟')){services=svcClone(SVC_DEFAULT);saveSvc();renderSvc();activity('services-change')}});
+  $('svcReset').addEventListener('click',function(){if(confirm('استعادة قائمة الخدمات النموذجية؟')){services=svcClone(SVC_DEFAULT);saveSvc();renderSvc();activity('services-change')}});
   renderSvc();
 
 
