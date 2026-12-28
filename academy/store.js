@@ -169,7 +169,7 @@ window.AC = (function () {
       ],
       students: [
         { id: 'st-teacher', name: 'أ. محمد عبد الله', phone: '01000000000', email: 'teacher@noor.academy', pass: 'teacher123', role: 'instructor', date: '1 ديسمبر 2026' },
-        { id: 'st-demo', name: 'طالب تجريبي', phone: '01100000000', email: 'student@example.com', pass: '123456', role: 'student', date: '10 ديسمبر 2026' }
+        { id: 'st-demo', name: 'طالب نموذجي', phone: '01100000000', email: 'student@example.com', pass: '123456', role: 'student', date: '10 ديسمبر 2026' }
       ],
       enrollments: [],
       payments: [],
@@ -242,7 +242,7 @@ window.AC = (function () {
       notifications: 'الإشعارات', settings: 'الإعدادات', overview: 'نظرة عامة', add: 'إضافة',
       certificate: 'الشهادة', my_courses: 'كورساتي', progress: 'نسبة الإتمام', done: 'تم',
       pending: 'قيد المراجعة', confirmed: 'مؤكد', rejected: 'مرفوض', active: 'مفعّل',
-      demo_note: 'نسخة تجريبية — البيانات محفوظة على جهازك، والدفع محاكاة بدون أي مبالغ حقيقية.',
+      demo_note: 'نسخة عرض — البيانات محفوظة على جهازك، والدفع محاكاة بدون أي مبالغ حقيقية.',
       currency: 'ج.م'
     },
     en: {

@@ -242,7 +242,7 @@
     var player = '';
     if (l.type === 'video') {
       player = '<div class="player"><div class="center"><div style="font-size:46px">▶</div><div class="tiny" style="color:#CFE0EC;margin-top:6px">' +
-        (A.isEn() ? 'Video player (demo)' : 'مشغل الفيديو (نسخة تجريبية)') + '</div></div></div>';
+        (A.isEn() ? 'Video player (demo)' : 'مشغل الفيديو (نسخة عرض)') + '</div></div></div>';
     } else if (l.type === 'file') {
       player = '<div class="player filebox"><div style="font-size:40px">📎</div><b>' + e(l.fileName || 'file.pdf') + '</b>' +
         '<div class="tiny" style="color:#CFE0EC;margin:6px 0 12px">' + (A.isEn() ? 'Attached file' : 'ملف مرفق بالدرس') + '</div>' +
@@ -355,7 +355,7 @@
       '<div id="lg-err" class="tiny" style="color:var(--danger);margin-bottom:10px"></div>' +
       '<button class="btn block" type="submit">' + A.t('login') + '</button></form>' +
       '<div class="center small" style="margin-top:12px">' + (A.isEn() ? 'No account?' : 'مالكش حساب؟') + ' <a class="btn-link" href="#/register">' + (A.isEn() ? 'Sign up' : 'سجّل جديد') + '</a></div>' +
-      '<div class="tiny muted center" style="margin-top:14px">' + (A.isEn() ? 'Instructor demo: 01000000000 / teacher123' : 'حساب المدرس التجريبي: 01000000000 / teacher123') + '</div></div>';
+      '<div class="tiny muted center" style="margin-top:14px">' + (A.isEn() ? 'Instructor demo: 01000000000 / teacher123' : 'حساب المدرس النموذجي: 01000000000 / teacher123') + '</div></div>';
   }
 
   function vRegister() {
@@ -399,7 +399,7 @@
 
     app.innerHTML = header() + '<main class="page"><div class="wrap">' + body + '</div></main>' +
       '<footer class="site"><div class="wrap foot"><span>ALMOHANDIS - SYSTEMS · ' + e(D().settings.academy) + '</span>' +
-      '<span class="tiny">' + (A.isEn() ? 'Demo build — data stays on this device' : 'نسخة تجريبية — البيانات محفوظة على جهازك') + '</span></div></footer>';
+      '<span class="tiny">' + (A.isEn() ? 'Demo build — data stays on this device' : 'نسخة عرض — البيانات محفوظة على جهازك') + '</span></div></footer>';
     window.scrollTo(0, 0);
   }
 
@@ -414,7 +414,7 @@
     else if (act === 'lang') { D().lang = A.isEn() ? 'ar' : 'en'; A.save(); render(); }
     else if (act === 'logout') { D().user = null; D().admin = false; A.save(); go('/'); render(); }
     else if (act === 'print') window.print();
-    else if (act === 'dl') alert((A.isEn() ? 'Demo file: ' : 'ملف تجريبي: ') + el.getAttribute('data-f'));
+    else if (act === 'dl') alert((A.isEn() ? 'Demo file: ' : 'ملف عرض: ') + el.getAttribute('data-f'));
     else if (act === 'toggle') toggleLesson(id, parseInt(el.getAttribute('data-i'), 10));
     else if (act === 'pay') doPay(id);
     else if (window.Admin && Admin.handleClick(act, el, ev)) return;

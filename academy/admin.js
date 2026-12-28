@@ -33,7 +33,7 @@ window.Admin = (function () {
   function gate() {
     return '<div class="success"><div style="font-size:38px">🔐</div>' +
       '<h1 style="font-size:20px;color:var(--navy)">دخول لوحة التحكم</h1>' +
-      '<p class="muted small">حساب المدرس التجريبي: <b>01000000000</b> / <b>teacher123</b></p>' +
+      '<p class="muted small">حساب المدرس النموذجي: <b>01000000000</b> / <b>teacher123</b></p>' +
       '<form data-form="admin-login">' +
       '<div class="field"><label>رقم الموبايل</label><input id="ad-phone" inputmode="tel" placeholder="01xxxxxxxxx" value="01000000000"></div>' +
       '<div class="field"><label>كلمة السر</label><input id="ad-pass" type="password" value="teacher123"></div>' +
@@ -202,7 +202,7 @@ window.Admin = (function () {
         '<td style="white-space:nowrap">' + (p.status === 'pending'
           ? '<button class="btn sm teal" data-act="a-confirm" data-id="' + p.id + '">تأكيد</button> <button class="btn sm ghost" data-act="a-reject" data-id="' + p.id + '">رفض</button>'
           : '—') + '</td></tr>';
-    }).join('') || '<tr><td colspan="8" class="muted">مفيش مدفوعات لسه — اعمل اشتراك تجريبي من الموقع.</td></tr>';
+    }).join('') || '<tr><td colspan="8" class="muted">مفيش مدفوعات لسه — اعمل اشتراك نموذجي من الموقع.</td></tr>';
     var pend = D().payments.filter(function (p) { return p.status === 'pending'; }).length;
     return '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
       '<h3 style="font-size:16px;color:var(--navy);margin:0">المدفوعات والتحويلات</h3>' +
@@ -282,9 +282,9 @@ window.Admin = (function () {
       '<div class="hint">FormSubmit جاهز: https://formsubmit.co/ajax/ — أو أي مزوّد (Resend/Brevo) بيقبل POST بنفس الشكل.</div></div>' +
       '<button class="btn teal" type="submit">حفظ الإعدادات</button></form></div>' +
       '<div class="panel"><h3 style="font-size:16px;color:var(--navy);margin-bottom:10px">بيانات النسخة</h3>' +
-      '<p class="small muted">النسخة دي تجريبية وبياناتها محفوظة على المتصفح. في النسخة المسلّمة للعميل بتربط على قاعدة بيانات (Supabase) عشان كل الأجهزة تشوف نفس البيانات.</p>' +
+      '<p class="small muted">النسخة دي نسخة عرض وبياناتها محفوظة على المتصفح. في النسخة المسلّمة للعميل بتربط على قاعدة بيانات (Supabase) عشان كل الأجهزة تشوف نفس البيانات.</p>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-act="a-export">تصدير البيانات JSON</button>' +
-      '<button class="btn sm ghost" data-act="a-reset">إعادة ضبط البيانات التجريبية</button></div></div>';
+      '<button class="btn sm ghost" data-act="a-reset">إعادة ضبط البيانات النموذجية</button></div></div>';
   }
 
   /* ---------- handlers ---------- */
@@ -350,7 +350,7 @@ window.Admin = (function () {
       return true;
     }
     if (act === 'a-reset') {
-      if (!confirm('إعادة ضبط كل البيانات التجريبية؟')) return true;
+      if (!confirm('إعادة ضبط كل البيانات النموذجية؟')) return true;
       AC.reset(); App.render(); return true;
     }
     return false;
