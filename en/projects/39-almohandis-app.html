@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ALMOHANDIS SYSTEMS app | ALMOHANDIS SYSTEMS</title>
+<style>
+  :root{
+    --ink:#16283c; --ink-soft:#41546a; --gold:#c9a227; --gold-lt:#e8c766;
+    --bg:#fbf7ef; --surface:#ffffff; --line:#e6dcc6; --ok:#1e7a4c;
+    --shadow:0 18px 40px rgba(22,40,60,.12);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;
+    line-height:1.7; font-size:18px; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif; line-height:1.35; margin:0}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 24px}
+  a{color:inherit}
+
+  /* top bar */
+  .bar{position:sticky; top:0; z-index:30; background:rgba(251,247,239,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Noto Kufi Arabic",sans-serif; font-weight:700; letter-spacing:.5px; font-size:15px}
+  .brand .a{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--gold-lt),var(--gold));display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:0 6px 14px rgba(201,162,39,.35)}
+  .lang{display:flex; gap:6px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px}
+  .lang button{border:0;background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;color:var(--ink-soft)}
+  .lang button.on{background:linear-gradient(145deg,var(--gold-lt),var(--gold)); color:#fff; font-weight:700}
+
+  /* hero */
+  .hero{padding:40px 0 6px; position:relative; overflow:hidden}
+  .hero:before{content:""; position:absolute; inset:-140px -80px auto auto; width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(232,199,102,.45), rgba(232,199,102,0) 70%); pointer-events:none}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:13px; letter-spacing:.6px; color:var(--ink-soft); background:#fff; border:1px solid var(--line); padding:7px 14px; border-radius:999px}
+  .hero h1{font-size:clamp(40px,5.4vw,68px); margin:14px 0 8px}
+  .hero .lede{font-size:clamp(18px,2.2vw,23px); color:var(--ink-soft); max-width:760px; margin:0 0 18px}
+  .status{display:inline-flex; align-items:center; gap:8px; font-size:16px; font-weight:700; color:var(--ok); background:#eaf6ee; border:1px solid #c7e6d3; padding:6px 14px; border-radius:999px; margin-bottom:24px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(30,122,76,.16)}
+
+  .btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; border:0; cursor:pointer;
+    padding:15px 28px; border-radius:16px; font:inherit; font-weight:700; font-size:16px;
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease}
+  .btn-primary{color:#3a2c00; background:linear-gradient(150deg,#f3d98a,#c9a227);
+    box-shadow:0 10px 0 #a3831c, 0 18px 30px rgba(201,162,39,.35), inset 0 1px 0 rgba(255,255,255,.65)}
+  .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 12px 0 #a3831c, 0 22px 34px rgba(201,162,39,.42), inset 0 1px 0 rgba(255,255,255,.7)}
+  .btn-ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:0 8px 0 #e9e1cf, 0 14px 24px rgba(22,40,60,.08)}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap}
+
+  /* phones */
+  .phones{display:flex; gap:26px; justify-content:center; align-items:flex-end; margin:30px 0 0; flex-wrap:wrap}
+  .phone{width:268px; background:#101820; border-radius:34px; padding:10px; box-shadow:var(--shadow); position:relative}
+  .phone img{width:100%; display:block; border-radius:26px}
+  .phone:after{content:""; position:absolute; top:16px; left:50%; transform:translateX(-50%); width:74px; height:16px; border-radius:0 0 12px 12px; background:#101820}
+  .phone.small{width:228px; opacity:.96}
+  .phone .cap{position:absolute; bottom:-14px; left:50%; transform:translateX(-50%); background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:12px; white-space:nowrap; box-shadow:0 6px 16px rgba(22,40,60,.1)}
+
+  section{padding:42px 0}
+  .sec-title{font-size:clamp(28px,3.4vw,40px); margin-bottom:8px}
+  .sec-sub{color:var(--ink-soft); margin:0 0 24px; max-width:820px; font-size:18px}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:26px; box-shadow:0 10px 24px rgba(22,40,60,.05)}
+  .card h3{font-size:22px; margin-bottom:8px}
+  .card p{margin:0; color:var(--ink-soft); font-size:17px}
+  .tag{display:inline-block; font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:14px}
+  .tag.red{background:#fdeceb; color:#b23b30}
+  .tag.green{background:#eaf6ee; color:var(--ok)}
+
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  .feat{background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; display:flex; gap:16px; align-items:flex-start}
+  .feat .ic{flex:0 0 52px; height:52px; border-radius:14px; display:grid; place-items:center; font-size:20px;
+    background:linear-gradient(150deg,#fdf3d7,#f2e0a8); border:1px solid #efdfae}
+  .feat h3{font-size:19px; margin-bottom:6px}
+  .feat p{margin:0; color:var(--ink-soft); font-size:16.5px}
+
+  .video-box{background:#101820; border-radius:24px; padding:14px; box-shadow:var(--shadow)}
+  .video-box video{width:100%; display:block; border-radius:14px; background:#0d1620; aspect-ratio:16/9; object-fit:cover}
+  .video-note{color:var(--ink-soft); font-size:15px; margin-top:12px; text-align:center}
+
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:start}
+  .gallery img{width:100%; border-radius:18px; border:1px solid var(--line); box-shadow:0 10px 22px rgba(22,40,60,.1); display:block}
+
+  .honest{display:grid; grid-template-columns:1.1fr .9fr; gap:20px}
+  .honest ul{margin:10px 0 0; padding-inline-start:20px; color:var(--ink-soft)}
+  .honest li{margin-bottom:8px}
+
+  .cta-band{background:linear-gradient(135deg,#16283c,#25405c); color:#fff; border-radius:28px; padding:44px; display:flex; gap:28px; justify-content:space-between; align-items:center; flex-wrap:wrap; box-shadow:var(--shadow)}
+  .cta-band h2{font-size:clamp(26px,3.2vw,36px); color:#fff}
+  .cta-band p{margin:8px 0 0; color:#cdd8e4; max-width:640px; font-size:18px}
+  .btn-wa{background:linear-gradient(150deg,#3ddc84,#1faa59); color:#06331c; box-shadow:0 10px 0 #17864a, 0 18px 30px rgba(31,170,89,.35)}
+
+  footer{padding:28px 0 40px; color:var(--ink-soft); font-size:13.5px}
+  footer .sig{font-family:"Noto Kufi Arabic",sans-serif; letter-spacing:2px; font-weight:700; color:var(--ink); font-size:15px}
+  footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:22px}
+
+  html[dir="ltr"] body{font-family:"Segoe UI",system-ui,sans-serif}
+  html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] .brand{font-family:"Segoe UI",system-ui,sans-serif; letter-spacing:0}
+
+  @media (max-width:860px){
+    .two,.grid,.honest{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .phone{width:210px}
+    .cta-band{padding:30px}
+    section{padding:46px 0}
+  }
+
+</style>
+<script>function umamiClean(type,payload){try{var u=new URL(payload.url,location.origin);var keep=["utm_source","utm_medium","utm_campaign","utm_term","utm_content"];Array.from(u.searchParams.keys()).forEach(function(k){if(keep.indexOf(k)===-1)u.searchParams["delete"](k)});payload.url=u.pathname+(u.searchParams.toString()?"?"+u.searchParams.toString():"")}catch(e){}return payload}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="85601214-0048-4820-bd7f-a569288eccb2" data-before-send="umamiClean"></script><script>document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href^="whatsapp:"]'):null;if(a&&window.umami){window.umami.track("whatsapp")}},true);</script><meta name="description" content="The ALMOHANDIS SYSTEMS app: choose services, calculate an estimated project cost, and send the request on WhatsApp — a web build that runs on the phone.">
+<link rel="canonical" href="https://almohandis-systems.github.io/en/projects/39-almohandis-app.html">
+<link rel="alternate" hreflang="ar" href="https://almohandis-systems.github.io/projects/39-almohandis-app.html">
+<link rel="alternate" hreflang="en" href="https://almohandis-systems.github.io/en/projects/39-almohandis-app.html">
+<link rel="alternate" hreflang="x-default" href="https://almohandis-systems.github.io/en/projects/39-almohandis-app.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://almohandis-systems.github.io/#org", "name": "ALMOHANDIS SYSTEMS", "alternateName": "المهندس سيستمز", "url": "https://almohandis-systems.github.io/", "logo": "https://almohandis-systems.github.io/assets/img/01.webp", "sameAs": ["https://github.com/almohandis-systems"]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "تطبيق ALMOHANDIS SYSTEMS", "description": "تطبيق ALMOHANDIS SYSTEMS: اختيار الخدمات، حساب تكلفة تقديرية للمشروع، وإرسال الطلب على واتساب — نسخة ويب تعمل على الموبايل.", "url": "https://almohandis-systems.github.io/almohandis-site/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ar", "publisher": {"@id": "https://almohandis-systems.github.io/#org"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ALMOHANDIS SYSTEMS", "item": "https://almohandis-systems.github.io/"}, {"@type": "ListItem", "position": 2, "name": "المشروعات", "item": "https://almohandis-systems.github.io/projects/"}, {"@type": "ListItem", "position": 3, "name": "تطبيق ALMOHANDIS SYSTEMS", "item": "https://almohandis-systems.github.io/projects/39-almohandis-app.html"}]}]
+</script>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="brand"><span class="a">A</span><span>ALMOHANDIS SYSTEMS</span></div>
+    <div class="lang">
+      <button id="btn-ar" onclick="location.href='https://almohandis-systems.github.io/projects/39-almohandis-app.html'">عربي</button>
+      <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker" data-i18n="kicker">A project by ALMOHANDIS SYSTEMS</span>
+    <h1 data-i18n="title">The ALMOHANDIS SYSTEMS app</h1>
+    <p class="lede" data-i18n="lede">The company app that lists and prices the services and lets the customer build their project themselves: pick the services they need, see the estimated cost, and send the request on WhatsApp in one step.</p>
+    <div class="status"><span class="dot"></span><span data-i18n="status">A preview build of the working system</span></div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://almohandis-systems.github.io/almohandis-site/" target="_blank" rel="noopener" data-i18n="btn">Open the app ↗</a>
+      <a class="btn btn-ghost" href="#features" data-i18n="btn2">See what is inside</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="phones">
+    <div class="phone small"><img src="/projects/11-almohandis-app-01.png" alt=""><span class="cap" data-i18n="cap1">Choosing the service and the design</span></div>
+    <div class="phone"><img src="/projects/12-almohandis-app-02.png" alt=""><span class="cap" data-i18n="cap2">Building the project and the cost</span></div>
+    <div class="phone small"><img src="/projects/13-almohandis-app-03.png" alt=""><span class="cap" data-i18n="cap3">Real projects</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="whyTitle">Why this app exists</h2>
+    <p class="sec-sub" data-i18n="whySub">A customer asks “what do you do and how much” on WhatsApp twenty times a day. The app answers both questions before they type a word.</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag red" data-i18n="probTag">Before</span>
+        <h3 data-i18n="probTitle">A question and an answer for every customer</h3>
+        <p data-i18n="probBody">Every customer asks about the service and the price, the answer repeats, and the estimate is worked out on paper.</p>
+      </div>
+      <div class="card">
+        <span class="tag green" data-i18n="solTag">After</span>
+        <h3 data-i18n="solTitle">Priced services and a built project</h3>
+        <p data-i18n="solBody">The customer sees the service and its details, adds it to their project, sees the estimated cost straight away, and sends the request ready-made.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="featTitle">What is inside the app</h2>
+    <p class="sec-sub" data-i18n="featSub">Every point here is in the open build, and you can try it from the link above.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">◆</div><div><h3 data-i18n="f1t">Service catalogue</h3><p data-i18n="f1b">Every service with a photo, a description, the details and its starting price.</p></div></div><div class="feat"><div class="ic">◇</div><div><h3 data-i18n="f2t">Build the project step by step</h3><p data-i18n="f2b">The customer picks one service or more, and the system works out the estimated cost for the selection.</p></div></div><div class="feat"><div class="ic">▣</div><div><h3 data-i18n="f3t">Send the request on WhatsApp</h3><p data-i18n="f3b">The request form is sent ready-made on WhatsApp, without the customer writing anything.</p></div></div><div class="feat"><div class="ic">◈</div><div><h3 data-i18n="f4t">A gallery of real projects</h3><p data-i18n="f4b">Every project opens its own working app, so the customer sees the work for themselves.</p></div></div><div class="feat"><div class="ic">▤</div><div><h3 data-i18n="f5t">Arabic and English</h3><p data-i18n="f5b">A full language switch on the same page, without losing your place.</p></div></div><div class="feat"><div class="ic">◉</div><div><h3 data-i18n="f6t">Installs as an app</h3><p data-i18n="f6b">Runs in the browser and installs to the home screen in one tap.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="honTitle">What actually works</h2>
+    <p class="sec-sub" data-i18n="honSub">The state is written plainly so the reader knows exactly what they are looking at.</p>
+    <div class="honest">
+      <div class="card">
+        <h3 data-i18n="honOn">Working now</h3>
+        <ul><li data-i18n="hon1">The app is open and every service opens its details.</li><li data-i18n="hon2">The estimated cost calculator works on the selected services.</li><li data-i18n="hon3">The request arrives on WhatsApp as a ready message.</li></ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="honOff">In development</h3>
+        <ul><li data-i18n="hon4">Prices are estimates confirmed with the customer according to the size of the work.</li><li data-i18n="hon5">Online payment inside the app is not enabled.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 data-i18n="ctaTitle">Want an app like this for your business?</h2>
+        <p data-i18n="ctaBody">ALMOHANDIS SYSTEMS builds websites, stores, apps and management systems for any business or field, from idea to launch.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/96565704145" target="_blank" rel="noopener" data-i18n="ctaBtn">Talk to us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="sig">ALMOHANDIS SYSTEMS</div>
+      <div data-i18n="foot">Websites · Online stores · Apps · Management systems</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const T = {"ar": {"docTitle": "تطبيق ALMOHANDIS SYSTEMS | ALMOHANDIS SYSTEMS", "title": "تطبيق ALMOHANDIS SYSTEMS", "kicker": "مشروع من ALMOHANDIS SYSTEMS", "lede": "تطبيق الشركة اللي بيعرض الخدمات ويسعّرها، وبيخلي العميل يكوّن مشروعه بنفسه: يختار الخدمات اللي محتاجها، يشوف تقدير التكلفة، ويبعت الطلب على واتساب في خطوة واحدة.", "status": "نسخة معاينة من النظام الشغال", "btn": "جرّب التطبيق ↗", "btn2": "شوف اللي جواه", "cap1": "اختيار الخدمة والتصميم", "cap2": "تكوين المشروع والتكلفة", "cap3": "المشروعات الحقيقية", "whyTitle": "ليه التطبيق ده اتعمل", "whySub": "العميل بيسأل «بتعملوا إيه وبكام» على واتساب عشرين مرة في اليوم. التطبيق بيرد على السؤالين قبل ما العميل يكتب حرف.", "probTag": "قبل", "probTitle": "سؤال ورد على كل عميل", "probBody": "كل عميل يسأل عن الخدمة والسعر، والرد بيتكرر، والتقدير بيتحسب على الورق.", "solTag": "بعد", "solTitle": "خدمات مسعّرة ومشروع متكوّن", "solBody": "العميل يشوف الخدمة وتفاصيلها، يضيفها لمشروعه، ويشوف التكلفة التقديرية فورًا، ويبعت الطلب جاهز.", "featTitle": "إيه اللي جوه التطبيق", "featSub": "كل نقطة هنا موجودة في النسخة المفتوحة، وتقدر تجرّبها من اللينك فوق.", "honTitle": "إيه اللي شغال فعلًا", "honSub": "الحالة مكتوبة بصراحة عشان اللي بيقرأ يبقى عارف هو بيشوف إيه.", "honOn": "شغال دلوقتي", "honOff": "تحت التطوير", "ctaTitle": "عايز تطبيق زي ده لمشروعك؟", "ctaBody": "ALMOHANDIS SYSTEMS بتبني مواقع ومتاجر وتطبيقات وأنظمة إدارة لأي نشاط أو مجال، من الفكرة لحد التشغيل.", "ctaBtn": "تواصل معنا على واتساب", "foot": "مواقع · متاجر إلكترونية · تطبيقات · أنظمة إدارة", "f1t": "كتالوج الخدمات", "f1b": "كل خدمة بصورة ووصف وتفاصيل، وبالسعر المبدئي بتاعها.", "f2t": "تكوين المشروع خطوة بخطوة", "f2b": "العميل يختار خدمة أو أكتر، والمنظومة تحسب التكلفة التقديرية للاختيار.", "f3t": "إرسال الطلب على واتساب", "f3b": "نموذج الطلب بيتبعت جاهز على واتساب، من غير ما العميل يكتب أي حاجة.", "f4t": "معرض المشروعات الحقيقية", "f4b": "كل مشروع بيفتح على التطبيق الشغال بتاعه، عشان العميل يشوف الشغل بنفسه.", "f5t": "عربي وإنجليزي", "f5b": "تبديل لغة كامل في نفس الصفحة، من غير ما تفقد مكانك.", "f6t": "يتثبّت كتطبيق", "f6b": "يشتغل من المتصفح وينزل على الشاشة الرئيسية بضغطة.", "hon1": "التطبيق مفتوح وكل خدمة بتفتح على تفاصيلها.", "hon2": "حاسبة التكلفة التقديرية شغالة على الخدمات المختارة.", "hon3": "الطلب بيوصل على واتساب برسالة جاهزة.", "hon4": "الأسعار تقديرية بتتأكد مع العميل حسب حجم الشغل.", "hon5": "الدفع أونلاين جوه التطبيق مش مفعّل."}, "en": {"docTitle": "ALMOHANDIS SYSTEMS App | ALMOHANDIS SYSTEMS", "title": "ALMOHANDIS SYSTEMS App", "kicker": "A project by ALMOHANDIS SYSTEMS", "lede": "The company app that shows the services and their prices, and lets the customer build the project: pick what is needed, see the estimated cost, and send the request on WhatsApp in one step.", "status": "Live trial copy of the working system", "btn": "Open the app ↗", "btn2": "See what is inside", "cap1": "Service and design picker", "cap2": "Project builder and cost", "cap3": "Real projects", "whyTitle": "Why it was built", "whySub": "Customers ask \"what do you do and how much\" all day on WhatsApp. The app answers both before they type a word.", "probTag": "Before", "probTitle": "One question at a time", "probBody": "Every customer asks about the service and the price, the same reply goes out again and again, and the estimate is worked out by hand.", "solTag": "After", "solTitle": "Priced services, built project", "solBody": "The customer reads the service and its details, adds it to the project, sees the estimated cost at once, and sends a ready request.", "featTitle": "What is inside", "featSub": "Every point here exists in the live copy, and you can try it from the link above.", "honTitle": "What actually works", "honSub": "The state is written plainly so whoever reads knows exactly what they are looking at.", "honOn": "Working now", "honOff": "In development", "ctaTitle": "Want an app like this for your business?", "ctaBody": "ALMOHANDIS SYSTEMS builds websites, stores, apps and management systems for any business or field, from the idea to running it.", "ctaBtn": "Message us on WhatsApp", "foot": "Websites · E-commerce · Apps · Management systems", "f1t": "Service catalogue", "f1b": "Each service with an image, a description, its details and a starting price.", "f2t": "Step-by-step project builder", "f2b": "The customer picks one or more services and the system totals the estimate.", "f3t": "Request straight to WhatsApp", "f3b": "The request form arrives ready to send, with nothing to retype.", "f4t": "Real projects gallery", "f4b": "Each project opens its live app so the customer can see the work itself.", "f5t": "Arabic and English", "f5b": "Full language switch on the same page without losing your place.", "f6t": "Installs as an app", "f6b": "Runs in the browser and lands on the home screen in one tap.", "hon1": "The app is open and every service opens its own details.", "hon2": "The estimate calculator works on the selected services.", "hon3": "The request reaches WhatsApp as a ready message.", "hon4": "Prices are estimates confirmed with the customer by scope.", "hon5": "Online payment inside the app is not enabled."}};
+function setLang(lang){
+  const d=T[lang]; if(!d) return;
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const k=el.getAttribute('data-i18n');
+    if(d[k]!=null) el.textContent=d[k];
+  });
+  document.title=d.docTitle;
+  document.getElementById('btn-ar').classList.toggle('on', lang==='ar');
+  document.getElementById('btn-en').classList.toggle('on', lang==='en');
+}
+</script>
+</body>
+</html>
